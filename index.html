@@ -7,7 +7,6 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;500;600;700&family=Yuji+Boku&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="vendor/swiper-bundle.min.css">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -23,7 +22,7 @@
   </header>
 
   <!-- Menu overlay -->
-  <div class="menu-overlay" id="menuOverlay" hidden>
+  <div class="menu-overlay" id="menuOverlay" data-lenis-prevent hidden>
     <button class="menu-close" id="menuClose" aria-label="メニューを閉じる">×</button>
     <nav class="menu-list">
       <div class="menu-group">
@@ -49,55 +48,51 @@
     </nav>
   </div>
 
-  <!-- KV + concept cards: one self-contained vertical slider (Swiper) -->
+  <!-- Hero -->
+  <section class="hero">
+    <img class="hero-img" src="assets/maso0093.png" alt="東京媽祖廟の屋根">
+  </section>
+
+  <!-- Concept cards -->
   <section class="concept">
-    <div class="swiper concept-swiper">
-    <div class="swiper-wrapper">
-    <!-- KV -->
-    <div class="swiper-slide hero-slide">
-      <img class="hero-img" src="assets/maso0093.png" alt="東京媽祖廟の屋根">
-    </div>
 
     <!-- Card A -->
-    <div class="swiper-slide card card-a">
+    <div class="card card-a">
       <p class="card-a-lead">線香の香りのなかで、<br>神様と人の距離が<br>ふっと近くなる。</p>
       <img class="card-line" src="assets/line15.svg" alt="">
       <p class="card-a-body">東京媽祖廟は<br>仏様も、道教の神様も、<br>海の守り神の媽祖様も、<br>みんな同じ場所に並んでいる、<br>本場の台湾式の廟です。</p>
       <span class="card-a-ornament"><img src="assets/roof-ornament.png" alt=""></span>
-      <div class="card-dots" aria-hidden="true"><span class="dot active"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
     </div>
 
-    <!-- Card B -->
-    <div class="swiper-slide card card-b">
+    <!-- Card B: sits in a taller pin wrapper and sticks inside it
+         while the wrapper's extra height scrolls by (Enkouji-style);
+         the scroll progress scrubs the photo erase in script.js. -->
+    <div class="card-b-pin">
+    <div class="card card-b">
       <div class="card-b-media">
         <img class="card-img card-b-front" src="assets/maso0119.png" alt="屋根の彫刻">
         <img class="card-img card-b-alt" src="assets/IMG_8982%201.png" alt="屋根の彫刻">
       </div>
       <p class="card-b-caption">天公廟</p>
       <p class="card-b-caption card-b-caption-alt">本館</p>
-      <div class="card-dots" aria-hidden="true"><span class="dot"></span><span class="dot active"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+    </div>
     </div>
 
     <!-- Card C -->
-    <div class="swiper-slide card card-c">
+    <div class="card card-c">
       <p class="card-center-text">代表としての媽祖様は、<br>遠い昔、福建から来ました。<br>海を渡る人々が、<br>故郷の神様をそっと胸に抱いて。</p>
       <p class="card-center-text">台湾の人にとって、<br>神様は遠い存在ではありません。<br>家族の健康、仕事、恋、受験。<br>願いごとの数だけ、<br>寄り添ってくれる神様がいます。</p>
-      <div class="card-dots" aria-hidden="true"><span class="dot"></span><span class="dot"></span><span class="dot active"></span><span class="dot"></span><span class="dot"></span></div>
     </div>
 
     <!-- Card D -->
-    <div class="swiper-slide card card-d">
+    <div class="card card-d">
       <img class="card-img" src="assets/maso0163.png" alt="神様の絵">
-      <div class="card-dots" aria-hidden="true"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot active"></span><span class="dot"></span></div>
     </div>
 
     <!-- Card E -->
-    <div class="swiper-slide card card-e">
+    <div class="card card-e">
       <p class="card-center-text">線香の煙のなかで、<br>人々は静かに手を合わせます。<br>そこにあるのは、<br>むずかしい教えより、<br>海の向こうから受けついだ、<br>あたたかい祈りの心です。</p>
       <a class="text-link card-e-link" href="#">東京媽祖廟について</a>
-      <div class="card-dots" aria-hidden="true"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot active"></span></div>
-    </div>
-    </div>
     </div>
   </section>
 
@@ -186,7 +181,7 @@
   </footer>
 
 </div>
-<script src="vendor/swiper-bundle.min.js"></script>
+<script src="vendor/lenis.min.js"></script>
 <script src="script.js"></script>
 </body>
 </html>

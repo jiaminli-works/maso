@@ -5,7 +5,7 @@
   --serif:'Noto Serif JP', serif;
 }
 *{margin:0;padding:0;box-sizing:border-box;}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%;}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
 body{
   font-family:var(--serif);
   background:#e9e2dc;
@@ -19,12 +19,22 @@ body{
   --u:calc(100vw / 402);
   margin:0 auto;
   background:var(--cream);
+  /* overflow:clip, not hidden: hidden would make .page the scroll
+     container and break card B's position:sticky pin. clip gives
+     the same visual clipping without creating a scroll box.
+     hidden stays as the fallback for browsers without clip. */
   overflow:hidden;
+  overflow:clip;
 }
+/* Lenis smooth scroll: the library's recommended styles */
+html.lenis,html.lenis body{height:auto;}
+.lenis.lenis-smooth{scroll-behavior:auto !important;}
+.lenis.lenis-stopped{overflow:hidden;}
 img{display:block;max-width:100%;}
 a{color:inherit;}
 
-/* Navigation: fixed, hides scrolling down, returns scrolling up */
+/* Navigation: fixed and always visible at the top (pinned;
+   the hide-on-scroll-down behaviour was removed 2026-12-02) */
 .nav{
   position:fixed;top:0;left:50%;transform:translateX(-50%);
   width:100%;z-index:40;
@@ -36,7 +46,6 @@ a{color:inherit;}
   padding-top:calc(18 * var(--u) + env(safe-area-inset-top));
   transition:transform .35s ease,background .3s ease,box-shadow .3s ease;
 }
-.nav.nav-hidden{transform:translate(-50%,-110%);}
 .nav.scrolled{
   background:rgba(248,242,237,.92);
   -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
@@ -82,39 +91,40 @@ a{color:inherit;}
   text-decoration:underline;text-underline-offset:calc(3 * var(--u));margin-top:calc(8 * var(--u));
 }
 
-/* KV slide: the hero photo, now slide 0 of the slider below.
-   Placement as in the draft: image 565 wide at x -3; height fills
-   the slide so the photo always covers it edge to edge. */
-.hero-slide{position:relative;overflow:hidden;}
-.hero-slide .hero-img{
+/* Hero: design slot 402 x 900, image placed 565 wide at x -3 */
+.hero{position:relative;height:calc(900 * var(--u));overflow:hidden;}
+.hero-img{
   position:absolute;left:calc(-3 * var(--u));top:0;
-  width:calc(565 * var(--u));height:100%;
+  width:calc(565 * var(--u));height:calc(900 * var(--u));
   max-width:none;object-fit:cover;object-position:left top;
 }
 
-/* KV + concept cards: a self-contained vertical slider (Swiper) -
-   the hero is slide 0, then cards A-E (402 x 909 each), one slide
-   per gesture. The page never scrolls inside this section. */
+/* Concept cards: five 402 x 909 cards in normal page flow;
+   the page scrolls through them freely. Card B is the exception:
+   it sits in a wrapper one viewport taller than the card and
+   sticks (position:sticky) while that extra height scrolls by,
+   so the card stands still in the viewport during its photo
+   switch - the Enkouji gallery pattern. */
 .card{position:relative;height:calc(909 * var(--u));}
-.concept-swiper{height:max(calc(909 * var(--u)), 100vh);height:max(calc(909 * var(--u)), 100dvh);overflow:hidden;}
-.concept-swiper .card{height:100%;}
+.card-b-pin{height:calc(909 * var(--u) + 100dvh);}
+.card-b{position:sticky;top:0;}
 .card-a-lead{
-  position:absolute;top:calc(254 * var(--u));left:0;
+  position:absolute;top:calc(288 * var(--u));left:0;
   width:100%;white-space:nowrap;
   font-size:calc(26 * var(--u));font-weight:600;line-height:1.35;text-align:center;
 }
 .card-line{
-  position:absolute;top:calc(383 * var(--u));left:calc(191 * var(--u));
+  position:absolute;top:calc(434 * var(--u));left:calc(191 * var(--u));
   width:calc(20 * var(--u));
 }
 .card-a-body{
-  position:absolute;top:calc(406 * var(--u));left:0;
+  position:absolute;top:calc(480 * var(--u));left:0;
   width:100%;white-space:nowrap;
   font-size:calc(16 * var(--u));line-height:1.6875;text-align:center;
 }
 .card-a-ornament{
   display:none; /* hidden for now, per user 2026-12-02; position/crop data kept below */
-  position:absolute;top:calc(567 * var(--u));left:calc(235 * var(--u));
+  position:absolute;top:calc(641 * var(--u));left:calc(235 * var(--u));
   width:calc(71.3 * var(--u));height:calc(57.4 * var(--u));
   overflow:hidden;opacity:.36;
 }
@@ -122,15 +132,6 @@ a{color:inherit;}
   position:absolute;left:-58.96%;top:-19.46%;
   width:176.25%;height:152.46%;max-width:none;
 }
-.card-dots{
-  position:absolute;top:calc(828 * var(--u));left:50%;transform:translateX(-50%);
-  display:flex;gap:calc(6 * var(--u));
-}
-.card-dots .dot{
-  width:calc(6 * var(--u));height:calc(6 * var(--u));border-radius:50%;
-  background:#be7568;opacity:.5;
-}
-.card-dots .dot.active{opacity:1;}
 .card-img{
   position:absolute;top:calc(186 * var(--u));left:calc(19 * var(--u));
   width:calc(362 * var(--u));height:calc(482 * var(--u));object-fit:cover;
@@ -140,38 +141,36 @@ a{color:inherit;}
    not cropped. Match the draft exactly. */
 .card-b .card-img{object-fit:fill;}
 /* Card B holds two photos in the same slot: the second photo waits
-   behind the first; swiping down on card B erases the first photo from
-   the bottom up (its top stays fixed, the bottom edge rises), revealing
-   the second one underneath. */
+   behind the first. While card B is pinned (see .card-b-pin above),
+   script.js scrubs the first photo's clip-path with the scroll
+   progress, erasing it from the bottom up (its top stays fixed, the
+   bottom edge rises) and revealing the second one underneath. */
 .card-b-media{
-  position:absolute;top:calc(150 * var(--u));left:calc(19 * var(--u));
+  position:absolute;top:calc(90 * var(--u));left:calc(19 * var(--u));
   width:calc(362 * var(--u));height:calc(482 * var(--u));overflow:hidden;
 }
 .card-b-media .card-img{top:0;left:0;width:100%;height:100%;}
 .card-b-front{
   z-index:1;
   clip-path:inset(0 0 0 0);
-  transition:clip-path .65s cubic-bezier(.4,0,.2,1);
+  will-change:clip-path;
 }
-.card-b.show-alt .card-b-front{clip-path:inset(0 0 100% 0);}
 /* Captions under card B's photos, centered on the image: 天公廟 belongs
    to the front photo (maso0119), 本館 to the one behind (IMG_8982);
    they cross-fade with the photo switch. */
 .card-b-caption{
-  position:absolute;top:calc(650 * var(--u));left:calc(19 * var(--u));
+  position:absolute;top:calc(590 * var(--u));left:calc(19 * var(--u));
   width:calc(362 * var(--u));text-align:center;
   color:#BE7568;font-family:"Noto Serif JP", serif;
   font-size:calc(15 * var(--u));font-style:normal;font-weight:600;line-height:1.4;
-  transition:opacity .4s ease;
+  will-change:opacity;
 }
 .card-b-caption-alt{opacity:0;}
-.card-b.show-alt .card-b-caption{opacity:0;}
-.card-b.show-alt .card-b-caption-alt{opacity:1;}
 .card-d .card-img{left:calc(20 * var(--u));top:calc(151 * var(--u));height:calc(483 * var(--u));}
 .card-center-text{
   font-size:calc(16 * var(--u));line-height:2;text-align:center;white-space:nowrap;
 }
-.card-c{padding-top:calc(264 * var(--u));}
+.card-c{padding-top:calc(20 * var(--u));height:calc(288 * var(--u));}
 .card-c .card-center-text + .card-center-text{margin-top:calc(32 * var(--u));}
 .card-e{padding-top:calc(251 * var(--u));text-align:center;}
 .card-e-link{margin-top:calc(40 * var(--u));}
