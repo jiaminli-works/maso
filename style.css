@@ -1,0 +1,221 @@
+:root{
+  --cream:#f8f2ed;
+  --red:#bd4344;
+  --terra:#c97464;
+  --serif:'Noto Serif JP', serif;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%;}
+body{
+  font-family:var(--serif);
+  background:#e9e2dc;
+  color:var(--terra);
+}
+.page{
+  /* Design unit: 1 design px at the 402px-wide Figma frame.
+     Absolute responsive: the whole layout scales proportionally
+     with the screen width at ANY size, so the original composition
+     is preserved edge-to-edge on small phones and large screens alike. */
+  --u:calc(100vw / 402);
+  margin:0 auto;
+  background:var(--cream);
+  overflow:hidden;
+}
+img{display:block;max-width:100%;}
+a{color:inherit;}
+
+/* Navigation: fixed, hides scrolling down, returns scrolling up */
+.nav{
+  position:fixed;top:0;left:50%;transform:translateX(-50%);
+  width:100%;z-index:40;
+  display:flex;justify-content:space-between;align-items:center;
+  padding:calc(18 * var(--u)) calc(20 * var(--u));
+  transition:transform .35s ease,background .3s ease,box-shadow .3s ease;
+}
+.nav.nav-hidden{transform:translate(-50%,-110%);}
+.nav.scrolled{
+  background:rgba(248,242,237,.92);
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+}
+.logo{
+  font-family:'Yuji Boku', serif;
+  font-size:calc(25 * var(--u));color:var(--red);
+  text-decoration:none;line-height:1;white-space:nowrap;
+}
+.nav-spacer{width:calc(22 * var(--u));}
+.menu-btn{
+  background:none;border:none;cursor:pointer;
+  width:calc(22 * var(--u));
+  padding:calc(3 * var(--u)) 0;padding:round(calc(3 * var(--u)),1px) 0;
+  display:flex;flex-direction:column;
+  gap:calc(5 * var(--u));gap:round(calc(5 * var(--u)),1px);
+}
+/* Line height, gap and padding are rounded to whole pixels: at most
+   screen widths 2u is a fractional pixel (e.g. 1.96px), so the three
+   lines land on different sub-pixel offsets and anti-alias to visibly
+   different thicknesses. Whole pixels keep all three identical. */
+.menu-btn span{
+  display:block;background:var(--red);
+  height:calc(2 * var(--u));height:round(calc(2 * var(--u)),1px);
+}
+
+/* Menu overlay */
+.menu-overlay{
+  position:fixed;inset:0;z-index:50;
+  background:var(--red);color:var(--cream);
+  padding:calc(80 * var(--u)) calc(40 * var(--u)) calc(40 * var(--u));overflow-y:auto;
+}
+.menu-overlay[hidden]{display:none;}
+.menu-close{
+  position:absolute;top:calc(14 * var(--u));left:calc(20 * var(--u));
+  background:none;border:none;color:var(--cream);
+  font-size:calc(32 * var(--u));cursor:pointer;line-height:1;font-family:var(--serif);
+}
+.menu-list{display:flex;flex-direction:column;gap:calc(40 * var(--u));margin:0 auto;}
+.menu-group h3{font-size:calc(30 * var(--u));font-weight:600;line-height:1.26;margin-bottom:calc(10 * var(--u));}
+.menu-group a{
+  display:block;font-size:calc(16 * var(--u));font-weight:500;width:fit-content;
+  text-decoration:underline;text-underline-offset:calc(3 * var(--u));margin-top:calc(8 * var(--u));
+}
+
+/* KV slide: the hero photo, now slide 0 of the slider below.
+   Placement as in the draft: image 565 wide at x -3; height fills
+   the slide so the photo always covers it edge to edge. */
+.hero-slide{position:relative;overflow:hidden;}
+.hero-slide .hero-img{
+  position:absolute;left:calc(-3 * var(--u));top:0;
+  width:calc(565 * var(--u));height:100%;
+  max-width:none;object-fit:cover;object-position:left top;
+}
+
+/* KV + concept cards: a self-contained vertical slider (Swiper) -
+   the hero is slide 0, then cards A-E (402 x 909 each), one slide
+   per gesture. The page never scrolls inside this section. */
+.card{position:relative;height:calc(909 * var(--u));}
+.concept-swiper{height:max(calc(909 * var(--u)), 100vh);height:max(calc(909 * var(--u)), 100dvh);overflow:hidden;}
+.concept-swiper .card{height:100%;}
+.card-a-lead{
+  position:absolute;top:calc(254 * var(--u));left:0;
+  width:100%;white-space:nowrap;
+  font-size:calc(26 * var(--u));font-weight:600;line-height:1.35;text-align:center;
+}
+.card-line{
+  position:absolute;top:calc(383 * var(--u));left:calc(191 * var(--u));
+  width:calc(20 * var(--u));
+}
+.card-a-body{
+  position:absolute;top:calc(406 * var(--u));left:0;
+  width:100%;white-space:nowrap;
+  font-size:calc(16 * var(--u));line-height:1.6875;text-align:center;
+}
+.card-a-ornament{
+  display:none; /* hidden for now, per user 2026-12-02; position/crop data kept below */
+  position:absolute;top:calc(567 * var(--u));left:calc(235 * var(--u));
+  width:calc(71.3 * var(--u));height:calc(57.4 * var(--u));
+  overflow:hidden;opacity:.36;
+}
+.card-a-ornament img{
+  position:absolute;left:-58.96%;top:-19.46%;
+  width:176.25%;height:152.46%;max-width:none;
+}
+.card-dots{
+  position:absolute;top:calc(828 * var(--u));left:50%;transform:translateX(-50%);
+  display:flex;gap:calc(6 * var(--u));
+}
+.card-dots .dot{
+  width:calc(6 * var(--u));height:calc(6 * var(--u));border-radius:50%;
+  background:#be7568;opacity:.5;
+}
+.card-dots .dot.active{opacity:1;}
+.card-img{
+  position:absolute;top:calc(186 * var(--u));left:calc(19 * var(--u));
+  width:calc(362 * var(--u));height:calc(482 * var(--u));object-fit:cover;
+}
+/* Card B (maso0119): in the Figma draft this photo's fill mode is Fill —
+   the landscape original (1024x718) is stretched into the 362x482 box,
+   not cropped. Match the draft exactly. */
+.card-b .card-img{object-fit:fill;}
+/* Card B holds two photos in the same slot: the second photo waits
+   behind the first; swiping down on card B erases the first photo from
+   the bottom up (its top stays fixed, the bottom edge rises), revealing
+   the second one underneath. */
+.card-b-media{
+  position:absolute;top:calc(150 * var(--u));left:calc(19 * var(--u));
+  width:calc(362 * var(--u));height:calc(482 * var(--u));overflow:hidden;
+}
+.card-b-media .card-img{top:0;left:0;width:100%;height:100%;}
+.card-b-front{
+  z-index:1;
+  clip-path:inset(0 0 0 0);
+  transition:clip-path .65s cubic-bezier(.4,0,.2,1);
+}
+.card-b.show-alt .card-b-front{clip-path:inset(0 0 100% 0);}
+/* Captions under card B's photos, centered on the image: 天公廟 belongs
+   to the front photo (maso0119), 本館 to the one behind (IMG_8982);
+   they cross-fade with the photo switch. */
+.card-b-caption{
+  position:absolute;top:calc(650 * var(--u));left:calc(19 * var(--u));
+  width:calc(362 * var(--u));text-align:center;
+  color:#BE7568;font-family:"Noto Serif JP", serif;
+  font-size:calc(15 * var(--u));font-style:normal;font-weight:600;line-height:1.4;
+  transition:opacity .4s ease;
+}
+.card-b-caption-alt{opacity:0;}
+.card-b.show-alt .card-b-caption{opacity:0;}
+.card-b.show-alt .card-b-caption-alt{opacity:1;}
+.card-d .card-img{left:calc(20 * var(--u));top:calc(151 * var(--u));height:calc(483 * var(--u));}
+.card-center-text{
+  font-size:calc(16 * var(--u));line-height:2;text-align:center;white-space:nowrap;
+}
+.card-c{padding-top:calc(264 * var(--u));}
+.card-c .card-center-text + .card-center-text{margin-top:calc(32 * var(--u));}
+.card-e{padding-top:calc(251 * var(--u));text-align:center;}
+.card-e-link{margin-top:calc(40 * var(--u));}
+
+/* Content sections */
+.section-img{width:100%;height:calc(402 * var(--u));object-fit:cover;}
+.section-img-stack{position:relative;height:calc(402 * var(--u));overflow:hidden;}
+.section-img-stack img{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+}
+.section-body{padding:calc(40 * var(--u)) calc(20 * var(--u)) calc(70 * var(--u));}
+.section-label{font-size:calc(16 * var(--u));font-weight:700;}
+.section-title{
+  margin-top:calc(32 * var(--u));
+  font-size:calc(36 * var(--u));font-weight:600;line-height:1.25;
+}
+.section-title span{display:block;}
+.title-line1{padding-left:calc(20 * var(--u));}
+.title-line2{text-align:right;}
+.section-text{margin-top:calc(32 * var(--u));font-size:calc(14 * var(--u));line-height:1.5;}
+.section-text p + p{margin-top:calc(21 * var(--u));}
+.section-links{margin-top:calc(64 * var(--u));display:flex;flex-direction:column;gap:calc(11 * var(--u));align-items:flex-start;}
+.section-red{background:var(--red);color:var(--cream);}
+.section-cream{background:var(--cream);color:var(--terra);}
+
+/* Links */
+.text-link{
+  display:inline-block;font-size:calc(16 * var(--u));font-weight:500;
+  color:var(--terra);text-decoration:underline;text-underline-offset:calc(3 * var(--u));
+}
+.text-link.light{color:var(--cream);font-size:calc(15 * var(--u));}
+
+/* Footer: design height 813 */
+.footer{
+  background:var(--red);color:var(--cream);
+  /* Overlap the section above by 1px: their shared edge lands on a
+     fractional pixel, and rasterisation can leave a hairline of the
+     page background showing between the two red blocks. */
+  margin-top:-1px;
+  height:calc(813 * var(--u));
+  /* Side padding matches .section-body (20), so the footer's left
+     edge lines up with the content above it. */
+  padding:calc(79 * var(--u)) calc(20 * var(--u)) calc(30 * var(--u));
+  display:flex;flex-direction:column;
+}
+.footer-list{display:flex;flex-direction:column;gap:calc(40 * var(--u));}
+.footer-sns{width:calc(94 * var(--u));margin-top:auto;}
+.footer-copy{
+  margin-top:calc(16 * var(--u));text-align:center;
+  font-size:calc(12 * var(--u));
+}

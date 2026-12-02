@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>東京媽祖廟</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;500;600;700&family=Yuji+Boku&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="vendor/swiper-bundle.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="page">
+
+  <!-- Navigation -->
+  <header class="nav" id="nav">
+    <button class="menu-btn" id="menuBtn" aria-label="メニューを開く">
+      <span></span><span></span><span></span>
+    </button>
+    <a class="logo" href="#">東京媽祖廟</a>
+    <span class="nav-spacer"></span>
+  </header>
+
+  <!-- Menu overlay -->
+  <div class="menu-overlay" id="menuOverlay" hidden>
+    <button class="menu-close" id="menuClose" aria-label="メニューを閉じる">×</button>
+    <nav class="menu-list">
+      <div class="menu-group">
+        <h3>東京媽祖廟</h3>
+        <a href="#">東京媽祖廟について</a>
+        <a href="#">神様たち</a>
+      </div>
+      <div class="menu-group">
+        <h3>お参り</h3>
+        <a href="#">境内案内</a>
+        <a href="#">参拝手順</a>
+        <a href="#">アクセス</a>
+        <a href="#">よくある質問</a>
+      </div>
+      <div class="menu-group">
+        <h3>ご祈願</h3>
+        <a href="#">光明灯</a>
+        <a href="#">縁結び</a>
+      </div>
+      <div class="menu-group">
+        <h3>年間行事</h3>
+      </div>
+    </nav>
+  </div>
+
+  <!-- KV + concept cards: one self-contained vertical slider (Swiper) -->
+  <section class="concept">
+    <div class="swiper concept-swiper">
+    <div class="swiper-wrapper">
+    <!-- KV -->
+    <div class="swiper-slide hero-slide">
+      <img class="hero-img" src="assets/maso0093.png" alt="東京媽祖廟の屋根">
+    </div>
+
+    <!-- Card A -->
+    <div class="swiper-slide card card-a">
+      <p class="card-a-lead">線香の香りのなかで、<br>神様と人の距離が<br>ふっと近くなる。</p>
+      <img class="card-line" src="assets/line15.svg" alt="">
+      <p class="card-a-body">東京媽祖廟は<br>仏様も、道教の神様も、<br>海の守り神の媽祖様も、<br>みんな同じ場所に並んでいる、<br>本場の台湾式の廟です。</p>
+      <span class="card-a-ornament"><img src="assets/roof-ornament.png" alt=""></span>
+      <div class="card-dots" aria-hidden="true"><span class="dot active"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+    </div>
+
+    <!-- Card B -->
+    <div class="swiper-slide card card-b">
+      <div class="card-b-media">
+        <img class="card-img card-b-front" src="assets/maso0119.png" alt="屋根の彫刻">
+        <img class="card-img card-b-alt" src="assets/IMG_8982%201.png" alt="屋根の彫刻">
+      </div>
+      <p class="card-b-caption">天公廟</p>
+      <p class="card-b-caption card-b-caption-alt">本館</p>
+      <div class="card-dots" aria-hidden="true"><span class="dot"></span><span class="dot active"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+    </div>
+
+    <!-- Card C -->
+    <div class="swiper-slide card card-c">
+      <p class="card-center-text">代表としての媽祖様は、<br>遠い昔、福建から来ました。<br>海を渡る人々が、<br>故郷の神様をそっと胸に抱いて。</p>
+      <p class="card-center-text">台湾の人にとって、<br>神様は遠い存在ではありません。<br>家族の健康、仕事、恋、受験。<br>願いごとの数だけ、<br>寄り添ってくれる神様がいます。</p>
+      <div class="card-dots" aria-hidden="true"><span class="dot"></span><span class="dot"></span><span class="dot active"></span><span class="dot"></span><span class="dot"></span></div>
+    </div>
+
+    <!-- Card D -->
+    <div class="swiper-slide card card-d">
+      <img class="card-img" src="assets/maso0163.png" alt="神様の絵">
+      <div class="card-dots" aria-hidden="true"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot active"></span><span class="dot"></span></div>
+    </div>
+
+    <!-- Card E -->
+    <div class="swiper-slide card card-e">
+      <p class="card-center-text">線香の煙のなかで、<br>人々は静かに手を合わせます。<br>そこにあるのは、<br>むずかしい教えより、<br>海の向こうから受けついだ、<br>あたたかい祈りの心です。</p>
+      <a class="text-link card-e-link" href="#">東京媽祖廟について</a>
+      <div class="card-dots" aria-hidden="true"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot active"></span></div>
+    </div>
+    </div>
+    </div>
+  </section>
+
+  <!-- Mazu -->
+  <section class="section section-red mazu">
+    <div class="section-img-stack">
+      <img class="stack-back" src="assets/img8952.png" alt="">
+      <img class="stack-front" src="assets/maso0027.png" alt="媽祖様">
+    </div>
+    <div class="section-body">
+      <p class="section-label">神様:</p>
+      <h2 class="section-title"><span class="title-line1">湄洲の女性から</span><span class="title-line2">海の守護神へ</span></h2>
+      <div class="section-text">
+        <p>媽祖（マソ）は、<br>海の安全を守ってくれる神様です。</p>
+        <p>むかし、中国で生まれた女の子が、<br>人々を助けたことから神様になったといわれています。</p>
+        <p>今では、台湾や中国などで多くの人に大切にされています。</p>
+        <p>船に乗る人や旅行する人たちを見守ってくれる、やさしい神様です。</p>
+      </div>
+      <div class="section-links">
+        <a class="text-link light" href="#">媽祖について</a>
+        <a class="text-link light" href="#">神様たちのこと</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Worship -->
+  <section class="section section-cream">
+    <img class="section-img" src="assets/img9207.png" alt="香炉">
+    <div class="section-body">
+      <p class="section-label">お祈り:</p>
+      <h2 class="section-title"><span class="title-line1">五感に残る</span><span class="title-line2">参拝体験を</span></h2>
+      <div class="section-text">
+        <p>線香に火をつけて、<br>海の女神・媽祖様に願いを伝える。</p>
+        <p>ここは台湾式のお参りができる場所です。<br>作法に自信がなくても大丈夫。手ぶらで来て、気持ちひとつでOK。</p>
+        <p>縁結び、仕事、受験、健康。あなたの願いを、立ちのぼる煙にのせてみませんか？</p>
+      </div>
+      <div class="section-links">
+        <a class="text-link" href="#">参拝手順</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Grounds -->
+  <section class="section section-red">
+    <img class="section-img" src="assets/img8969.png" alt="境内の装飾">
+    <div class="section-body">
+      <p class="section-label">境内:</p>
+      <h2 class="section-title"><span class="title-line1">煙をたどって</span><span class="title-line2">三つの祈りへ</span></h2>
+      <div class="section-text">
+        <p>東京媽祖廟には、<br>本館・天公廟・済公道場の3つのお堂があります。</p>
+        <p>それぞれに違う神様、違う表情。<br>お堂ごとに、飾られているものも、流れる空気も少しずつ違います。</p>
+        <p>朱色の柱、龍の彫刻、ゆらめく灯り。細部まで作り込まれた空間で、台湾の廟の空気にふれてみてください。</p>
+      </div>
+      <div class="section-links">
+        <a class="text-link light" href="#">境内案内</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <nav class="footer-list">
+      <div class="menu-group">
+        <h3>東京媽祖廟</h3>
+        <a href="#">東京媽祖廟について</a>
+        <a href="#">神様たち</a>
+      </div>
+      <div class="menu-group">
+        <h3>お参り</h3>
+        <a href="#">境内案内</a>
+        <a href="#">参拝手順</a>
+        <a href="#">アクセス</a>
+        <a href="#">よくある質問</a>
+      </div>
+      <div class="menu-group">
+        <h3>ご祈願</h3>
+        <a href="#">光明灯</a>
+        <a href="#">縁結び</a>
+      </div>
+      <div class="menu-group">
+        <h3>年間行事</h3>
+      </div>
+    </nav>
+    <img class="footer-sns" src="assets/sns.svg" alt="SNS">
+    <p class="footer-copy">© 2026 東京媽祖廟</p>
+  </footer>
+
+</div>
+<script src="vendor/swiper-bundle.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
