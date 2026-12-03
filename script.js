@@ -24,37 +24,81 @@
   });
 })();
 
-// Card B photo switch, the Enkouji way: card B sits in a wrapper one
-// viewport taller than the card (.card-b-pin) and is position:sticky
-// inside it, so while the wrapper's extra height scrolls by, the
-// card stands still in the viewport - the page itself never locks.
-// The scroll progress through that extra height scrubs the front
-// photo's bottom-up erase directly (clip-path, top fixed, revealing
-// the second photo underneath), and the captions cross-fade on the
-// same progress. Scrolling back up reverses everything exactly.
+// Concept cards A-D: a vertical Swiper slider - TikTok-style, one
+// card per gesture, the whole card moving as a unit. Gestures hand
+// back to ordinary page scrolling at both ends (releaseOnEdges):
+// up from card A, down from card D into the sections below, and
+// scrolling back to the top of the page re-enters the slider where
+// it sits. The slider is the vendored Swiper 11 (vendor/), the
+// same library this project used for its earlier slider.
+//
+// Card C's photo switch becomes a sub-step of the slider (the
+// switch itself - bottom-up erase, captions cross-fading - is
+// unchanged): the first gesture on card C plays the switch via the
+// .switched class, the next gesture moves on to card D; on the way
+// back, the first gesture on card C undoes the switch, the next
+// moves back to card B. While card C is active the slider's own
+// touch/wheel handling is suspended and the small state machine
+// below reads the gestures instead (and keeps the page itself
+// from scrolling underneath).
 (function () {
-  var pin = document.querySelector('.card-b-pin');
-  var cardB = document.querySelector('.card-b');
-  if (!pin || !cardB) return;
-  var front = cardB.querySelector('.card-b-front');
-  var captions = cardB.querySelectorAll('.card-b-caption');
-  var capMain = captions[0];
-  var capAlt = captions[1];
-  var ticking = false;
-  function clamp01(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
-  function update() {
-    ticking = false;
-    // 0 while card B approaches and at the moment it sticks;
-    // 1 once the wrapper's extra 100dvh of scroll room has passed.
-    var p = clamp01(-pin.getBoundingClientRect().top / window.innerHeight);
-    front.style.clipPath = 'inset(0 0 ' + (p * 100).toFixed(2) + '% 0)';
-    var f = clamp01((p - 0.3) / 0.4);
-    capMain.style.opacity = String(1 - f);
-    capAlt.style.opacity = String(f);
+  var cardC = document.querySelector('.card-c');
+  var sliderEl = document.querySelector('.concept-swiper');
+  if (!cardC || !sliderEl || typeof Swiper === 'undefined') return;
+  var cSwitched = false;
+  var lastStepAt = 0;
+  var swiper = new Swiper(sliderEl, {
+    direction: 'vertical',
+    slidesPerView: 1,
+    speed: 650,
+    touchReleaseOnEdges: true,
+    mousewheel: { releaseOnEdges: true }
+  });
+  function onC() { return swiper.activeIndex === 2; }
+  function syncCMode() {
+    var c = onC();
+    swiper.allowTouchMove = !c;
+    if (c) swiper.mousewheel.disable(); else swiper.mousewheel.enable();
   }
-  window.addEventListener('scroll', function () {
-    if (!ticking) { ticking = true; requestAnimationFrame(update); }
+  function setSwitched(v) {
+    cSwitched = v;
+    cardC.classList.toggle('switched', v);
+  }
+  swiper.on('slideChange', function () {
+    if (onC()) {
+      // Coming back from card D, the second photo is already up;
+      // coming from card B, the first one is.
+      setSwitched(swiper.previousIndex === 3);
+    }
+    syncCMode();
+  });
+  function stepFromC(dir) {
+    var now = Date.now();
+    if (now - lastStepAt < 800) return;
+    lastStepAt = now;
+    if (dir > 0) {
+      if (!cSwitched) setSwitched(true); else swiper.slideNext();
+    } else {
+      if (cSwitched) setSwitched(false); else swiper.slidePrev();
+    }
+  }
+  sliderEl.addEventListener('wheel', function (e) {
+    if (!onC()) return;
+    e.preventDefault();
+    if (Math.abs(e.deltaY) > 4) stepFromC(e.deltaY > 0 ? 1 : -1);
+  }, { passive: false });
+  sliderEl.addEventListener('touchmove', function (e) {
+    if (onC()) e.preventDefault();
+  }, { passive: false });
+  var touchY = null;
+  sliderEl.addEventListener('touchstart', function (e) {
+    touchY = e.touches[0].clientY;
   }, { passive: true });
-  window.addEventListener('resize', update);
-  update();
+  sliderEl.addEventListener('touchend', function (e) {
+    if (touchY === null) return;
+    var dy = touchY - e.changedTouches[0].clientY;
+    touchY = null;
+    if (onC() && Math.abs(dy) > 48) stepFromC(dy > 0 ? 1 : -1);
+  }, { passive: true });
+  syncCMode();
 })();

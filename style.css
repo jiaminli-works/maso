@@ -5,10 +5,10 @@
   --serif:'Noto Serif JP', serif;
 }
 *{margin:0;padding:0;box-sizing:border-box;}
-html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-snap-type:y proximity;}
 body{
   font-family:var(--serif);
-  background:#e9e2dc;
+  background:var(--cream);
   color:var(--terra);
 }
 .page{
@@ -34,11 +34,13 @@ a{color:inherit;}
   position:fixed;top:0;left:50%;transform:translateX(-50%);
   width:100%;z-index:40;
   display:flex;justify-content:space-between;align-items:center;
-  padding:calc(18 * var(--u)) calc(20 * var(--u));
-  /* On notched phones the bar extends behind the status bar: its
-     translucent background + blur then cover the notch ears too,
-     so the status bar and the bar read as one surface. */
-  padding-top:calc(18 * var(--u) + env(safe-area-inset-top));
+  /* The draft's bar is 60 units tall, title and menu button
+     centred in it, menu button 20 from the left edge. On notched
+     phones the bar extends behind the status bar by the safe-area
+     inset, so its translucent background + blur cover the notch
+     ears too and the status bar and the bar read as one surface. */
+  height:calc(60 * var(--u) + env(safe-area-inset-top));
+  padding:env(safe-area-inset-top) calc(20 * var(--u)) 0;
   transition:transform .35s ease,background .3s ease,box-shadow .3s ease;
 }
 .nav.nav-hidden{transform:translate(-50%,-110%);}
@@ -48,13 +50,13 @@ a{color:inherit;}
 }
 .logo{
   font-family:'Yuji Boku', serif;
-  font-size:calc(25 * var(--u));color:var(--red);
+  font-size:calc(25 * var(--u));color:#be7568;
   text-decoration:none;line-height:1;white-space:nowrap;
 }
-.nav-spacer{width:calc(22 * var(--u));}
+.nav-spacer{width:calc(20 * var(--u));}
 .menu-btn{
   background:none;border:none;cursor:pointer;
-  width:calc(22 * var(--u));
+  width:calc(20 * var(--u));
   padding:calc(3 * var(--u)) 0;padding:round(calc(3 * var(--u)),1px) 0;
   display:flex;flex-direction:column;
   gap:calc(5 * var(--u));gap:round(calc(5 * var(--u)),1px);
@@ -87,49 +89,84 @@ a{color:inherit;}
   text-decoration:underline;text-underline-offset:calc(3 * var(--u));margin-top:calc(8 * var(--u));
 }
 
-/* Hero: design slot 402 x 900, image placed 565 wide at x -3 */
-.hero{position:relative;height:calc(900 * var(--u));overflow:hidden;}
-.hero-img{
-  position:absolute;left:calc(-3 * var(--u));top:0;
-  width:calc(565 * var(--u));height:calc(900 * var(--u));
-  max-width:none;object-fit:cover;object-position:left top;
+/* Concept cards: four 402 x 900 cards in normal page flow,
+   starting 122 units below the page top (the Figma frame leaves
+   that room for the status bar + navigation); the page scrolls
+   through them freely. Card C is the exception: it sits in a
+   wrapper one viewport taller than the card and sticks
+   (position:sticky) while that extra height scrolls by, so the
+   card stands still in the viewport during its photo switch -
+   the Enkouji gallery pattern. */
+/* Stage scaling for the concept cards: inside this section the
+   design unit is the SMALLER of the width ratio (100vw/402) and
+   the height ratio (100dvh/900), so a whole 402x900 card always
+   fits the screen completely, on any phone (see .card-stage).
+   The rest of the page keeps the width-based unit from .page.
+   Card A's distance from the nav is carried by card A's own
+   content - its text group sits 60 units lower inside the card
+   (see .card-a-lead). */
+.concept{--u:min(calc(100vw / 402), calc(100dvh / 900));}
+/* The concept cards are a vertical Swiper slider (TikTok-style
+   one card at a time; see script.js): every slide is exactly
+   one screen tall, on every device. */
+.concept-swiper{height:100dvh;}
+/* Native CSS snap at the slider's exit: the concept's top and
+   the Mazu section's top are the page's only snap points, so a
+   scroll between the last card and the Mazu section settles on
+   its own - the Mazu section slides fully up into place, or
+   falls back to the slider. Proximity (not mandatory; the user
+   tried mandatory and went back), so the sections below keep
+   scrolling freely. */
+.concept, .mazu{scroll-snap-align:start;}
+/* A slide is one full screen; the card's design canvas
+   (.card-stage, the draft's 402x900 frame) is centred inside it
+   and carries all of the card's content at design coordinates. */
+.card{position:relative;height:100dvh;display:flex;}
+.card-stage{
+  position:relative;flex:none;margin:auto;
+  width:calc(402 * var(--u));height:calc(900 * var(--u));
+  /* The stage is the card's canvas: content that extends past
+     its edges (e.g. card A's lowered bottom photo) is clipped
+     here, so nothing can bleed into the neighbouring slide. */
+  overflow:hidden;
 }
-
-/* Concept cards: five 402 x 909 cards in normal page flow;
-   the page scrolls through them freely. Card B is the exception:
-   it sits in a wrapper one viewport taller than the card and
-   sticks (position:sticky) while that extra height scrolls by,
-   so the card stands still in the viewport during its photo
-   switch - the Enkouji gallery pattern. */
-.card{position:relative;height:calc(909 * var(--u));}
-.card-b-pin{height:calc(909 * var(--u) + 100dvh);}
-.card-b{position:sticky;top:0;}
+/* Card C is a plain Swiper slide now; its photo switch is a
+   sub-step of the slider (see script.js), not a scroll pin. */
 .card-a-lead{
-  position:absolute;top:calc(254 * var(--u));left:0;
-  width:100%;white-space:nowrap;
-  font-size:calc(26 * var(--u));font-weight:600;line-height:1.35;text-align:center;
+  position:absolute;top:calc(166 * var(--u));left:0;
+  width:100%;white-space:nowrap;color:#be7568;
+  font-size:calc(20 * var(--u));font-weight:700;line-height:1.4;letter-spacing:calc(3.2 * var(--u));text-align:center;
 }
 .card-line{
-  position:absolute;top:calc(383 * var(--u));left:calc(191 * var(--u));
+  position:absolute;top:calc(272 * var(--u));left:calc(191 * var(--u));
   width:calc(20 * var(--u));
 }
 .card-a-body{
-  position:absolute;top:calc(406 * var(--u));left:0;
+  position:absolute;top:calc(290 * var(--u));left:0;
   width:100%;white-space:nowrap;
-  font-size:calc(16 * var(--u));line-height:1.6875;text-align:center;
+  font-size:calc(16 * var(--u));line-height:1.6;text-align:center;
 }
 .card-a-ornament{
-  display:none; /* hidden for now, per user 2026-12-02; position/crop data kept below */
-  position:absolute;top:calc(567 * var(--u));left:calc(235 * var(--u));
-  width:calc(71.3 * var(--u));height:calc(57.4 * var(--u));
-  overflow:hidden;opacity:.36;
+  /* Shown again in the 2026-12-03 redesign, at the draft's new
+     smaller size, with its 178.33deg rotation + vertical flip.
+     The draft centres it on the page (left 50% - 0.44). */
+  position:absolute;top:calc(429 * var(--u));left:calc(50% - (0.44 * var(--u)));
+  width:calc(43.12 * var(--u));height:calc(34.72 * var(--u));
+  overflow:hidden;opacity:.36;transform:translateX(-50%) rotate(178.33deg) scaleY(-1);
 }
 .card-a-ornament img{
   position:absolute;left:-58.96%;top:-19.46%;
   width:176.25%;height:152.46%;max-width:none;
 }
+/* Card A's bottom photo (maso0090): the draft's fill mode is Fill
+   (verified by pixel comparison against the Figma screenshot) -
+   the portrait original is stretched into the 402x417 slot. */
+.card-a-img{
+  position:absolute;top:calc(503 * var(--u));left:0;
+  width:calc(402 * var(--u));height:calc(417 * var(--u));object-fit:fill;
+}
 .card-dots{
-  position:absolute;top:calc(828 * var(--u));left:50%;transform:translateX(-50%);
+  position:absolute;top:calc(820 * var(--u));left:50%;transform:translateX(-50%);
   display:flex;gap:calc(6 * var(--u));
 }
 .card-dots .dot{
@@ -141,44 +178,50 @@ a{color:inherit;}
   position:absolute;top:calc(186 * var(--u));left:calc(19 * var(--u));
   width:calc(362 * var(--u));height:calc(482 * var(--u));object-fit:cover;
 }
-/* Card B (maso0119): in the Figma draft this photo's fill mode is Fill —
-   the landscape original (1024x718) is stretched into the 362x482 box,
-   not cropped. Match the draft exactly. */
-.card-b .card-img{object-fit:fill;}
-/* Card B holds two photos in the same slot: the second photo waits
-   behind the first. While card B is pinned (see .card-b-pin above),
-   script.js scrubs the first photo's clip-path with the scroll
-   progress, erasing it from the bottom up (its top stays fixed, the
-   bottom edge rises) and revealing the second one underneath. */
-.card-b-media{
-  position:absolute;top:calc(150 * var(--u));left:calc(19 * var(--u));
-  width:calc(362 * var(--u));height:calc(482 * var(--u));overflow:hidden;
+/* Card C (maso0119): in the Figma draft this photo's fill mode is Fill —
+   the landscape original (1024x718) is stretched into the box,
+   not cropped. Match the draft exactly. (This is the photo-switch
+   card; it was card B in the previous design and moved here in
+   the 2026-12-03 redesign - the switch itself is unchanged.) */
+.card-c .card-img{object-fit:fill;}
+/* Card C holds two photos in the same slot: the second photo waits
+   behind the first. The switch is a sub-step of the concept slider:
+   the first gesture on card C adds .switched, which runs the front
+   photo's bottom-up erase (its top stays fixed, the bottom edge
+   rises) as a timed transition and reveals the second photo
+   underneath; the captions cross-fade the same way. */
+.card-c-media{
+  position:absolute;top:calc(233 * var(--u));left:calc(38 * var(--u));
+  width:calc(326.67 * var(--u));height:calc(434.95 * var(--u));overflow:hidden;
 }
-.card-b-media .card-img{top:0;left:0;width:100%;height:100%;}
-.card-b-front{
+.card-c-media .card-img{top:0;left:0;width:100%;height:100%;}
+.card-c-front{
   z-index:1;
   clip-path:inset(0 0 0 0);
-  will-change:clip-path;
+  transition:clip-path .65s ease;
 }
-/* Captions under card B's photos, centered on the image: 天公廟 belongs
+.card-c.switched .card-c-front{clip-path:inset(0 0 100% 0);}
+/* Captions under card C's photos, centered on the image: 天公廟 belongs
    to the front photo (maso0119), 本館 to the one behind (IMG_8982);
    they cross-fade with the photo switch. */
-.card-b-caption{
-  position:absolute;top:calc(650 * var(--u));left:calc(19 * var(--u));
-  width:calc(362 * var(--u));text-align:center;
+.card-c-caption{
+  position:absolute;top:calc(686 * var(--u));left:calc(38 * var(--u));
+  width:calc(326.67 * var(--u));text-align:center;
   color:#BE7568;font-family:"Noto Serif JP", serif;
   font-size:calc(15 * var(--u));font-style:normal;font-weight:600;line-height:1.4;
-  will-change:opacity;
+  transition:opacity .45s ease;
 }
-.card-b-caption-alt{opacity:0;}
-.card-d .card-img{left:calc(20 * var(--u));top:calc(151 * var(--u));height:calc(483 * var(--u));}
+.card-c-caption-alt{opacity:0;}
+.card-c.switched .card-c-caption{opacity:0;}
+.card-c.switched .card-c-caption-alt{opacity:1;}
 .card-center-text{
-  font-size:calc(16 * var(--u));line-height:2;text-align:center;white-space:nowrap;
+  font-size:calc(16 * var(--u));line-height:1.7;text-align:center;white-space:nowrap;
 }
-.card-c{padding-top:calc(264 * var(--u));}
-.card-c .card-center-text + .card-center-text{margin-top:calc(32 * var(--u));}
-.card-e{padding-top:calc(251 * var(--u));text-align:center;}
-.card-e-link{margin-top:calc(40 * var(--u));}
+.card-b .card-stage{padding-top:calc(315 * var(--u));}
+.card-d{text-align:center;}
+.card-d .card-stage{padding-top:calc(287 * var(--u));}
+.card-d .card-center-text{font-size:calc(15 * var(--u));}
+.card-d-link{margin-top:calc(80 * var(--u));}
 
 /* Content sections */
 .section-img{width:100%;height:calc(402 * var(--u));object-fit:cover;}
