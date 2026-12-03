@@ -19,9 +19,10 @@ body{
   --u:calc(100vw / 402);
   margin:0 auto;
   background:var(--cream);
-  /* overflow:clip, not hidden: hidden would make .page the scroll
-     container and break card B's position:sticky pin. clip gives
-     the same visual clipping without creating a scroll box.
+  /* overflow:clip, not hidden: hidden would make .page a scroll
+     container, while clip only clips - so elements that bleed
+     past the page edge by design (the About page's hero photo
+     and full-width photo) cannot cause sideways scrolling.
      hidden stays as the fallback for browsers without clip. */
   overflow:hidden;
   overflow:clip;
@@ -37,17 +38,30 @@ a{color:inherit;}
   /* The draft's bar is 60 units tall, title and menu button
      centred in it, menu button 20 from the left edge. On notched
      phones the bar extends behind the status bar by the safe-area
-     inset, so its translucent background + blur cover the notch
-     ears too and the status bar and the bar read as one surface. */
+     inset, so its background covers the notch ears too and the
+     status bar and the bar read as one surface. */
   height:calc(60 * var(--u) + env(safe-area-inset-top));
   padding:env(safe-area-inset-top) calc(20 * var(--u)) 0;
-  transition:transform .35s ease,background .3s ease,box-shadow .3s ease;
+  transition:transform .35s ease;
 }
 .nav.nav-hidden{transform:translate(-50%,-110%);}
-.nav.scrolled{
-  background:rgba(248,242,237,.92);
-  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+/* Scrolled state: a plain, fully opaque cream background,
+   applied instantly - the bar carries it, with no fade-in
+   animation (the user found the fade unnecessary). Only while
+   the bar is shown, though: when it slides away (.nav-hidden)
+   it goes without the background plate, at the user's
+   direction. A backdrop blur also used to sit here; the user
+   had it removed - re-blurring the content under the moving
+   bar made its show/hide animation stutter on a real phone. */
+.nav.scrolled:not(.nav-hidden){
+  background:var(--cream);
 }
+/* At the top of the page (script.js adds .at-top there) the
+   background fades out instead of popping off - the one place
+   the user asked for a fade. It lives only in this state's
+   transition, so adding the background, and dropping it on
+   the way down, stay instant. */
+.nav.at-top{transition:transform .35s ease,background .35s ease;}
 .logo{
   font-family:'Yuji Boku', serif;
   font-size:calc(25 * var(--u));color:#be7568;
@@ -66,7 +80,10 @@ a{color:inherit;}
    lines land on different sub-pixel offsets and anti-alias to visibly
    different thicknesses. Whole pixels keep all three identical. */
 .menu-btn span{
-  display:block;background:var(--red);
+  /* The hamburger icon always takes the site title's colour
+     (the user's rule, 2026-12-03), here and in the .on-dark
+     variant below. */
+  display:block;background:#be7568;
   height:calc(2 * var(--u));height:round(calc(2 * var(--u)),1px);
 }
 
@@ -89,14 +106,6 @@ a{color:inherit;}
   text-decoration:underline;text-underline-offset:calc(3 * var(--u));margin-top:calc(8 * var(--u));
 }
 
-/* Concept cards: four 402 x 900 cards in normal page flow,
-   starting 122 units below the page top (the Figma frame leaves
-   that room for the status bar + navigation); the page scrolls
-   through them freely. Card C is the exception: it sits in a
-   wrapper one viewport taller than the card and sticks
-   (position:sticky) while that extra height scrolls by, so the
-   card stands still in the viewport during its photo switch -
-   the Enkouji gallery pattern. */
 /* Stage scaling for the concept cards: inside this section the
    design unit is the SMALLER of the width ratio (100vw/402) and
    the height ratio (real screen height / 900), so a whole 402x900
@@ -178,10 +187,10 @@ a{color:inherit;}
   background:#be7568;opacity:.5;
 }
 .card-dots .dot.active{opacity:1;}
-.card-img{
-  position:absolute;top:calc(186 * var(--u));left:calc(19 * var(--u));
-  width:calc(362 * var(--u));height:calc(482 * var(--u));object-fit:cover;
-}
+/* Card C's two photos: the slot itself (.card-c-media) gives
+   them their position and size; this only takes them out of
+   the flow. */
+.card-img{position:absolute;}
 /* Card C (maso0119): in the Figma draft this photo's fill mode is Fill —
    the landscape original (1024x718) is stretched into the box,
    not cropped. Match the draft exactly. (This is the photo-switch
@@ -274,3 +283,94 @@ a{color:inherit;}
   margin-top:calc(16 * var(--u));text-align:center;
   font-size:calc(12 * var(--u));
 }
+
+/* Nav variant for a page whose top is a dark photo (the About
+   page's hero): cream title and menu lines over the photo; once
+   the bar picks up its opaque cream background (.scrolled)
+   they take the usual colours, so they stay readable. */
+.nav.on-dark .logo{color:var(--cream);}
+.nav.on-dark .menu-btn span{background:var(--cream);}
+.nav.on-dark.scrolled:not(.nav-hidden) .logo{color:#be7568;}
+.nav.on-dark.scrolled:not(.nav-hidden) .menu-btn span{background:#be7568;}
+
+/* About page (about.html): one tall canvas at the draft's
+   coordinates (402 x 4731), like the concept cards' stages -
+   every block sits at its Figma position. The footer block is
+   the homepage's footer, placed at the draft's position. (The
+   draft also carries a stray second copyright line floating
+   inside the footer's upper area; the footer's own copyright
+   line is the real one, so the stray is not reproduced.) */
+.about{position:relative;height:calc(4731 * var(--u));}
+.about-hero{
+  position:absolute;top:0;left:0;
+  width:calc(402 * var(--u));height:calc(900 * var(--u));
+  overflow:hidden;
+}
+.about-hero img{
+  position:absolute;top:0;left:calc(-85 * var(--u));
+  width:calc(572 * var(--u));height:calc(900 * var(--u));
+  max-width:none;object-fit:fill;
+}
+.about-hero-shade{position:absolute;inset:0;background:rgba(0,0,0,.1);}
+.about-hero-title{
+  position:absolute;top:calc(344 * var(--u));left:50%;transform:translateX(-50%);
+  width:calc(322 * var(--u));text-align:center;color:#fff;font-weight:700;
+}
+.about-hero-sub{font-size:calc(24 * var(--u));line-height:1;}
+.about-hero-main{margin-top:calc(8 * var(--u));font-size:calc(64 * var(--u));line-height:1;font-weight:700;}
+.about-scroll{
+  position:absolute;top:calc(751 * var(--u));left:calc(362 * var(--u));
+  width:calc(19 * var(--u));height:calc(70 * var(--u));
+}
+.about-scroll-arrow{
+  position:absolute;top:0;left:calc(5 * var(--u));
+  width:calc(70 * var(--u));max-width:none;
+  transform:rotate(90deg);transform-origin:0 0;
+}
+.about-scroll-text{
+  position:absolute;top:calc(29 * var(--u));left:calc(13 * var(--u));
+  transform:translate(-50%,-50%) rotate(90deg);
+  font-family:'Noto Serif', serif;font-weight:600;white-space:nowrap;
+  font-size:calc(14 * var(--u));letter-spacing:calc(0.56 * var(--u));color:#fff;
+}
+.about-welcome{
+  position:absolute;top:calc(991 * var(--u));left:50%;transform:translateX(-50%);
+  width:calc(200 * var(--u));text-align:center;color:#be7568;
+  font-size:calc(16 * var(--u));font-weight:700;line-height:1.7;letter-spacing:calc(1.28 * var(--u));
+}
+.about-intro{
+  position:absolute;top:calc(1194 * var(--u));left:calc(20 * var(--u));
+  width:calc(362 * var(--u));color:#be7568;
+  font-size:calc(14 * var(--u));font-weight:500;line-height:1.7;letter-spacing:calc(1.12 * var(--u));
+}
+.about-intro .dropcap{font-size:calc(48 * var(--u));}
+.about-intro .strong{font-weight:700;}
+.about-img-full{
+  position:absolute;top:calc(1665 * var(--u));left:calc(-1 * var(--u));
+  width:calc(403 * var(--u));height:calc(403 * var(--u));max-width:none;object-fit:cover;
+}
+.about-greeting{
+  position:absolute;top:calc(2153 * var(--u));left:calc(39 * var(--u));
+  width:calc(322 * var(--u));color:#be7568;
+  font-size:calc(14 * var(--u));line-height:1.7;letter-spacing:calc(1.12 * var(--u));
+}
+.about-greeting-title{font-size:calc(18 * var(--u));font-weight:600;letter-spacing:calc(1.44 * var(--u));}
+.about-greeting .w500{font-weight:500;}
+.about-img-square{
+  position:absolute;top:calc(2529 * var(--u));left:calc(77 * var(--u));
+  width:calc(245 * var(--u));height:calc(245 * var(--u));object-fit:cover;
+}
+.about-chairman{
+  position:absolute;top:calc(2857 * var(--u));left:calc(39 * var(--u));
+  width:calc(322 * var(--u));color:#be7568;
+  font-size:calc(14 * var(--u));font-weight:500;line-height:1.7;letter-spacing:calc(1.12 * var(--u));
+}
+.about-links{
+  position:absolute;top:calc(3651 * var(--u));left:50%;transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:calc(26 * var(--u));
+}
+.about-links a{
+  font-size:calc(16 * var(--u));font-weight:500;color:var(--terra);
+  text-decoration:underline;text-underline-offset:calc(3 * var(--u));
+}
+.about .footer{position:absolute;top:calc(3918 * var(--u));left:0;width:100%;margin-top:0;}

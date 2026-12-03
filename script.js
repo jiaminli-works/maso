@@ -31,16 +31,37 @@
   }
 })();
 
-// Nav: hide on scroll down, show on scroll up; solid background after scrolling
+// Nav: hide on scroll down, show on scroll up. The bar carries
+// its opaque background only while it is shown over scrolled
+// content: scrolling down never adds it - with the old rule
+// (background past 40px, hide past 140px) every downward scroll
+// flashed the background on for the stretch just before the
+// bar started hiding, which is what the user flagged - while
+// scrolling up brings the bar back with its background on, and
+// at the top of the page the background fades out (the .at-top
+// state in style.css) instead of popping off. The 2px anchor
+// keeps tiny direction jitters from toggling anything.
 (function () {
   var nav = document.getElementById('nav');
-  var lastY = window.scrollY;
+  var anchorY = window.scrollY;
   window.addEventListener('scroll', function () {
     var y = window.scrollY;
-    nav.classList.toggle('scrolled', y > 40);
-    if (y > 140 && y > lastY) nav.classList.add('nav-hidden');
-    else nav.classList.remove('nav-hidden');
-    lastY = y;
+    if (y <= 40) {
+      nav.classList.add('at-top');
+      nav.classList.remove('scrolled');
+      nav.classList.remove('nav-hidden');
+      anchorY = y;
+    } else if (y > anchorY + 2) {
+      nav.classList.remove('at-top');
+      nav.classList.remove('scrolled');
+      if (y > 140) nav.classList.add('nav-hidden');
+      anchorY = y;
+    } else if (y < anchorY - 2) {
+      nav.classList.remove('at-top');
+      nav.classList.remove('nav-hidden');
+      nav.classList.add('scrolled');
+      anchorY = y;
+    }
   }, { passive: true });
 })();
 
