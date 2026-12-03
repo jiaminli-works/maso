@@ -99,17 +99,21 @@ a{color:inherit;}
    the Enkouji gallery pattern. */
 /* Stage scaling for the concept cards: inside this section the
    design unit is the SMALLER of the width ratio (100vw/402) and
-   the height ratio (100dvh/900), so a whole 402x900 card always
-   fits the screen completely, on any phone (see .card-stage).
-   The rest of the page keeps the width-based unit from .page.
-   Card A's distance from the nav is carried by card A's own
-   content - its text group sits 60 units lower inside the card
-   (see .card-a-lead). */
-.concept{--u:min(calc(100vw / 402), calc(100dvh / 900));}
+   the height ratio (real screen height / 900), so a whole 402x900
+   card always fits the screen completely, on any phone (see
+   .card-stage). The rest of the page keeps the width-based unit
+   from .page. Card A's distance from the nav is carried by card
+   A's own content - its text group sits 60 units lower inside
+   the card (see .card-a-lead).
+   The height is --app-h, measured by script.js from the real
+   visible viewport: 100dvh under-reported it on the user's
+   iPhone 16e (cards small and narrow, the next section peeking
+   in below), so dvh remains only as the pre-JS fallback. */
+.concept{--u:min(calc(100vw / 402), calc(var(--app-h, 100dvh) / 900));}
 /* The concept cards are a vertical Swiper slider (TikTok-style
    one card at a time; see script.js): every slide is exactly
    one screen tall, on every device. */
-.concept-swiper{height:100dvh;}
+.concept-swiper{height:var(--app-h, 100dvh);}
 /* Native CSS snap at the slider's exit: the concept's top and
    the Mazu section's top are the page's only snap points, so a
    scroll between the last card and the Mazu section settles on
@@ -121,7 +125,7 @@ a{color:inherit;}
 /* A slide is one full screen; the card's design canvas
    (.card-stage, the draft's 402x900 frame) is centred inside it
    and carries all of the card's content at design coordinates. */
-.card{position:relative;height:100dvh;display:flex;}
+.card{position:relative;height:var(--app-h, 100dvh);display:flex;}
 .card-stage{
   position:relative;flex:none;margin:auto;
   width:calc(402 * var(--u));height:calc(900 * var(--u));

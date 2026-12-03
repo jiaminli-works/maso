@@ -1,3 +1,36 @@
+// Real visible viewport height, published as the CSS length
+// --app-h on the root element. 100dvh under-reports the visible
+// height on some phones and in-app browsers - on the user's
+// iPhone 16e the concept cards came out small and narrow, with
+// the Mazu section peeking in below them - so the concept slider
+// and its stage scaling use this measured height instead (see
+// .concept in style.css), with 100dvh as the pre-JS fallback.
+// Re-measured when the width changes (rotation, a real resize);
+// browser toolbars showing/hiding only change the height, and
+// re-measuring then would resize the slider mid-scroll.
+(function () {
+  var root = document.documentElement;
+  var lastWidth = 0;
+  function measure() {
+    var vv = window.visualViewport;
+    var h = (vv && Math.abs(vv.scale - 1) < 0.01) ? vv.height : window.innerHeight;
+    root.style.setProperty('--app-h', Math.round(h) + 'px');
+    lastWidth = window.innerWidth;
+  }
+  measure();
+  window.addEventListener('resize', function () {
+    if (window.innerWidth !== lastWidth) measure();
+  });
+  window.addEventListener('orientationchange', function () {
+    setTimeout(measure, 150);
+  });
+  if (window.visualViewport) {
+    window.visualViewport.addEventListener('resize', function () {
+      if (window.innerWidth !== lastWidth) measure();
+    });
+  }
+})();
+
 // Nav: hide on scroll down, show on scroll up; solid background after scrolling
 (function () {
   var nav = document.getElementById('nav');
