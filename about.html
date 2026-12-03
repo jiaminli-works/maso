@@ -22,31 +22,40 @@
     <span class="nav-spacer"></span>
   </header>
 
-  <!-- Menu overlay -->
+  <div class="menu-dim" id="menuDim"></div>
+
+  <!-- Menu overlay: the user's opened-menu design (Figma
+       692:794) - cream ground, terra text, chevron groups -->
   <div class="menu-overlay" id="menuOverlay" hidden>
-    <button class="menu-close" id="menuClose" aria-label="メニューを閉じる">×</button>
     <nav class="menu-list">
-      <div class="menu-group">
-        <h3>東京媽祖廟</h3>
-        <a href="#">東京媽祖廟について</a>
-        <a href="#">神様たち</a>
+      <div class="menu-group closed">
+        <h3>東京媽祖廟<img class="menu-chev" src="assets/menu-chevron.svg" alt=""></h3>
+        <div class="menu-links"><div class="menu-links-in">
+          <a href="about.html">東京媽祖廟について</a>
+          <a href="gods.html">神様たち</a>
+          <a href="#">よくある質問</a>
+          <a href="#">アクセス</a>
+        </div></div>
       </div>
-      <div class="menu-group">
-        <h3>お参り</h3>
-        <a href="#">境内案内</a>
-        <a href="#">参拝手順</a>
-        <a href="#">アクセス</a>
-        <a href="#">よくある質問</a>
+      <div class="menu-group closed">
+        <h3>お参り<img class="menu-chev" src="assets/menu-chevron.svg" alt=""></h3>
+        <div class="menu-links"><div class="menu-links-in">
+          <a href="#">境内案内</a>
+          <a href="#">参拝手順</a>
+        </div></div>
       </div>
-      <div class="menu-group">
-        <h3>ご祈願</h3>
-        <a href="#">光明灯</a>
-        <a href="#">縁結び</a>
+      <div class="menu-group g3 closed">
+        <h3>ご祈願<img class="menu-chev" src="assets/menu-chevron.svg" alt=""></h3>
+        <div class="menu-links"><div class="menu-links-in">
+          <a href="#">縁結び</a>
+          <a href="#">光明灯</a>
+        </div></div>
       </div>
-      <div class="menu-group">
-        <h3>年間行事</h3>
+      <div class="menu-group solo">
+        <h3><a href="#">年間行事</a></h3>
       </div>
     </nav>
+    <div class="menu-sns"><img src="assets/sns-menu.svg" alt="SNS"></div>
   </div>
 
   <!-- About page: one tall canvas at the draft's coordinates
@@ -54,7 +63,7 @@
   <main class="about">
 
     <div class="about-hero">
-      <img src="assets/maso0119-hero.png" alt="屋根の彫刻">
+      <img src="assets/maso0119-hero.webp" alt="屋根の彫刻">
       <div class="about-hero-shade"></div>
     </div>
     <div class="about-hero-title">
@@ -78,7 +87,7 @@
       <p class="strong">ここは、誰にとっても「ただいま」と言える場所でありたい。そんな思いで、今日も扉を開けています。</p>
     </div>
 
-    <img class="about-img-full" src="assets/img8960.png" alt="東京媽祖廟">
+    <img class="about-img-full" src="assets/img8960.webp" alt="東京媽祖廟">
 
     <div class="about-greeting">
       <h2 class="about-greeting-title">ご挨拶</h2>
@@ -88,7 +97,7 @@
       <p class="w500">その媽祖信仰 が最も篤い台湾では、900余りの媽祖廟が存在し、 信徒数は1500万人以上います。このように媽祖信 仰が篤いのは、媽祖様の究極の慈悲の心と、優美 な伝統的文化が融合した結果と言えましょう。</p>
     </div>
 
-    <img class="about-img-square" src="assets/img8952.png" alt="東京媽祖廟">
+    <img class="about-img-square" src="assets/img8952.webp" alt="東京媽祖廟">
 
     <div class="about-chairman">
       <p>日本における台湾の華僑は、ここ30数年来ずっと 媽祖廟建設を願ってきましたが、このたび多くの ご縁をいただき、皆様のお陰で念願の東京媽祖廟 が誕生いたしました。</p>
@@ -104,7 +113,7 @@
     </div>
 
     <nav class="about-links">
-      <a href="#">神様たち</a>
+      <a href="gods.html">神様たち</a>
       <a href="#">よくある質問</a>
       <a href="#">アクセス</a>
     </nav>
@@ -112,24 +121,24 @@
     <!-- Footer (same as the homepage's, at the draft's position) -->
     <footer class="footer">
       <nav class="footer-list">
-        <div class="menu-group">
+        <div class="fgroup">
           <h3>東京媽祖廟</h3>
-          <a href="#">東京媽祖廟について</a>
-          <a href="#">神様たち</a>
+          <a href="about.html">東京媽祖廟について</a>
+          <a href="gods.html">神様たち</a>
         </div>
-        <div class="menu-group">
+        <div class="fgroup">
           <h3>お参り</h3>
           <a href="#">境内案内</a>
           <a href="#">参拝手順</a>
           <a href="#">アクセス</a>
           <a href="#">よくある質問</a>
         </div>
-        <div class="menu-group">
+        <div class="fgroup">
           <h3>ご祈願</h3>
           <a href="#">光明灯</a>
           <a href="#">縁結び</a>
         </div>
-        <div class="menu-group">
+        <div class="fgroup">
           <h3>年間行事</h3>
         </div>
       </nav>

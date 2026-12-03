@@ -22,31 +22,40 @@
     <span class="nav-spacer"></span>
   </header>
 
-  <!-- Menu overlay -->
+  <div class="menu-dim" id="menuDim"></div>
+
+  <!-- Menu overlay: the user's opened-menu design (Figma
+       692:794) - cream ground, terra text, chevron groups -->
   <div class="menu-overlay" id="menuOverlay" hidden>
-    <button class="menu-close" id="menuClose" aria-label="メニューを閉じる">×</button>
     <nav class="menu-list">
-      <div class="menu-group">
-        <h3>東京媽祖廟</h3>
-        <a href="#">東京媽祖廟について</a>
-        <a href="#">神様たち</a>
+      <div class="menu-group closed">
+        <h3>東京媽祖廟<img class="menu-chev" src="assets/menu-chevron.svg" alt=""></h3>
+        <div class="menu-links"><div class="menu-links-in">
+          <a href="about.html">東京媽祖廟について</a>
+          <a href="gods.html">神様たち</a>
+          <a href="#">よくある質問</a>
+          <a href="#">アクセス</a>
+        </div></div>
       </div>
-      <div class="menu-group">
-        <h3>お参り</h3>
-        <a href="#">境内案内</a>
-        <a href="#">参拝手順</a>
-        <a href="#">アクセス</a>
-        <a href="#">よくある質問</a>
+      <div class="menu-group closed">
+        <h3>お参り<img class="menu-chev" src="assets/menu-chevron.svg" alt=""></h3>
+        <div class="menu-links"><div class="menu-links-in">
+          <a href="#">境内案内</a>
+          <a href="#">参拝手順</a>
+        </div></div>
       </div>
-      <div class="menu-group">
-        <h3>ご祈願</h3>
-        <a href="#">光明灯</a>
-        <a href="#">縁結び</a>
+      <div class="menu-group g3 closed">
+        <h3>ご祈願<img class="menu-chev" src="assets/menu-chevron.svg" alt=""></h3>
+        <div class="menu-links"><div class="menu-links-in">
+          <a href="#">縁結び</a>
+          <a href="#">光明灯</a>
+        </div></div>
       </div>
-      <div class="menu-group">
-        <h3>年間行事</h3>
+      <div class="menu-group solo">
+        <h3><a href="#">年間行事</a></h3>
       </div>
     </nav>
+    <div class="menu-sns"><img src="assets/sns-menu.svg" alt="SNS"></div>
   </div>
 
   <!-- Concept cards (2026-12-03 redesign: no hero, four cards;
@@ -62,8 +71,8 @@
       <p class="card-a-lead">線香の香りが<br>神様と人の距離を<br>そっと近づけてくれる</p>
       <img class="card-line" src="assets/line15.svg" alt="">
       <p class="card-a-body">仏様も、道教の神様も<br>海の守り神の媽祖様も<br>さまざまな神様が集う<br>台湾式の祈りの場所</p>
-      <span class="card-a-ornament"><img src="assets/roof-ornament.png" alt=""></span>
-      <img class="card-a-img" src="assets/maso0090.png" alt="金の彫刻">
+      <span class="card-a-ornament"><img src="assets/roof-ornament.webp" alt=""></span>
+      <img class="card-a-img" src="assets/maso0090.webp" alt="金の彫刻">
       </div>
     </div>
 
@@ -82,8 +91,8 @@
     <div class="card card-c swiper-slide">
       <div class="card-stage">
       <div class="card-c-media">
-        <img class="card-img card-c-front" src="assets/maso0119.png" alt="屋根の彫刻">
-        <img class="card-img card-c-alt" src="assets/IMG_8982%201.png" alt="屋根の彫刻">
+        <img class="card-img card-c-front" src="assets/maso0119.webp" alt="屋根の彫刻">
+        <img class="card-img card-c-alt" src="assets/IMG_8982%201.webp" alt="屋根の彫刻">
       </div>
       <p class="card-c-caption">天公廟</p>
       <p class="card-c-caption card-c-caption-alt">本館</p>
@@ -106,8 +115,8 @@
   <!-- Mazu -->
   <section class="section section-red mazu">
     <div class="section-img-stack">
-      <img src="assets/img8952.png" alt="">
-      <img src="assets/maso0027.png" alt="媽祖様">
+      <img src="assets/img8952.webp" alt="">
+      <img src="assets/maso0027.webp" alt="媽祖様">
     </div>
     <div class="section-body">
       <p class="section-label">神様:</p>
@@ -127,7 +136,7 @@
 
   <!-- Worship -->
   <section class="section section-cream">
-    <img class="section-img" src="assets/img9207.png" alt="香炉">
+    <img class="section-img" src="assets/img9207.webp" alt="香炉">
     <div class="section-body">
       <p class="section-label">お祈り:</p>
       <h2 class="section-title"><span class="title-line1">五感に残る</span><span class="title-line2">参拝体験を</span></h2>
@@ -144,7 +153,7 @@
 
   <!-- Grounds -->
   <section class="section section-red">
-    <img class="section-img" src="assets/img8969.png" alt="境内の装飾">
+    <img class="section-img" src="assets/img8969.webp" alt="境内の装飾">
     <div class="section-body">
       <p class="section-label">境内:</p>
       <h2 class="section-title"><span class="title-line1">煙をたどって</span><span class="title-line2">三つの祈りへ</span></h2>
@@ -162,24 +171,24 @@
   <!-- Footer -->
   <footer class="footer">
     <nav class="footer-list">
-      <div class="menu-group">
+      <div class="fgroup">
         <h3>東京媽祖廟</h3>
-        <a href="#">東京媽祖廟について</a>
-        <a href="#">神様たち</a>
+        <a href="about.html">東京媽祖廟について</a>
+        <a href="gods.html">神様たち</a>
       </div>
-      <div class="menu-group">
+      <div class="fgroup">
         <h3>お参り</h3>
         <a href="#">境内案内</a>
         <a href="#">参拝手順</a>
         <a href="#">アクセス</a>
         <a href="#">よくある質問</a>
       </div>
-      <div class="menu-group">
+      <div class="fgroup">
         <h3>ご祈願</h3>
         <a href="#">光明灯</a>
         <a href="#">縁結び</a>
       </div>
-      <div class="menu-group">
+      <div class="fgroup">
         <h3>年間行事</h3>
       </div>
     </nav>

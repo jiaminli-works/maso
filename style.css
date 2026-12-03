@@ -33,7 +33,10 @@ a{color:inherit;}
 /* Navigation: fixed, hides scrolling down, returns scrolling up */
 .nav{
   position:fixed;top:0;left:50%;transform:translateX(-50%);
-  width:100%;z-index:40;
+  /* Above the menu overlay (50): while the menu is open the
+     bar's button stays on top and morphs into the close x
+     (see the menu-open rules below the button's own rules). */
+  width:100%;z-index:60;
   display:flex;justify-content:space-between;align-items:center;
   /* The draft's bar is 60 units tall, title and menu button
      centred in it, menu button 20 from the left edge. On notched
@@ -85,26 +88,139 @@ a{color:inherit;}
      variant below. */
   display:block;background:#be7568;
   height:calc(2 * var(--u));height:round(calc(2 * var(--u)),1px);
+  transition:transform .5s cubic-bezier(.65,0,.35,1),opacity .3s ease,background-color .5s ease;
+}
+/* While the menu is open, the nav rides above the overlay
+   with everything but its button neutralised, and the
+   button's lines fold into the close x - one button morphing
+   in place, instead of a hamburger and a separate close
+   button trading places (the user's request). The travel
+   distance is the lines' own rounded height plus gap, so the
+   strokes meet exactly in the middle. */
+body.menu-open .nav{pointer-events:none;}
+body.menu-open .nav.scrolled:not(.nav-hidden){background:transparent;}
+body.menu-open .nav .logo,
+body.menu-open .nav .nav-spacer{opacity:0;}
+.nav .logo,.nav .nav-spacer{transition:opacity .3s ease;}
+body.menu-open .nav .menu-btn{pointer-events:auto;}
+body.menu-open .menu-btn span:nth-child(1){
+  transform:translateY(calc(round(calc(2 * var(--u)),1px) + round(calc(5 * var(--u)),1px))) rotate(45deg);
+  background:var(--terra);
+}
+body.menu-open .menu-btn span:nth-child(2){opacity:0;}
+body.menu-open .menu-btn span:nth-child(3){
+  transform:translateY(calc(-1 * (round(calc(2 * var(--u)),1px) + round(calc(5 * var(--u)),1px)))) rotate(-45deg);
+  background:var(--terra);
 }
 
-/* Menu overlay */
+/* While the menu unfolds, the page behind it dims slightly
+   (the user's request): a warm dark layer under the overlay
+   that fades with the same timing as the unfold, so the
+   not-yet-covered part of the page darkens as the menu comes
+   down, and lightens again as it folds away. */
+.menu-dim{
+  position:fixed;inset:0;z-index:49;
+  background:rgba(43,30,25,1);
+  opacity:0;visibility:hidden;
+  transition:opacity .8s cubic-bezier(.65,0,.35,1),visibility 0s linear .8s;
+}
+.menu-dim.on{
+  opacity:1;visibility:visible;
+  transition:opacity .8s cubic-bezier(.65,0,.35,1);
+}
+
+/* Menu overlay: the user's opened-menu design (Figma 692:794)
+   replaces the old red overlay - a cream #fbf8f6 ground with
+   terra text, the hamburger morphing into the close x (see
+   the nav rules), three chevron
+   groups and a lone heading link at the draft's coordinates,
+   and the SNS icons at the bottom left (their own terra
+   variant, assets/sns-menu.svg; the footer's cream variant
+   stays in the footer). */
 .menu-overlay{
   position:fixed;inset:0;z-index:50;
-  background:var(--red);color:var(--cream);
-  padding:calc(80 * var(--u)) calc(40 * var(--u)) calc(40 * var(--u));padding-top:calc(80 * var(--u) + env(safe-area-inset-top));overflow-y:auto;
+  background:#fbf8f6;color:var(--terra);
+  /* No tap highlight flash anywhere in the menu (the user's
+     request) - taps on the chevrons, links and close button
+     stay visually quiet. */
+  -webkit-tap-highlight-color:transparent;
+  /* The menu unfolds from the top (the user's request): the
+     clip starts fully folded to the top edge and opens
+     downward; closing folds it back up the same way, and the
+     visibility flip waits for the fold to finish. script.js
+     drives it through the .open class. */
+  clip-path:inset(0 0 100% 0);
+  visibility:hidden;
+  transition:clip-path .8s cubic-bezier(.65,0,.35,1),visibility 0s linear .8s;
+}
+.menu-overlay.open{
+  clip-path:inset(0 0 0% 0);
+  visibility:visible;
+  transition:clip-path .8s cubic-bezier(.65,0,.35,1);
 }
 .menu-overlay[hidden]{display:none;}
-.menu-close{
-  position:absolute;top:calc(14 * var(--u) + env(safe-area-inset-top));left:calc(20 * var(--u));
-  background:none;border:none;color:var(--cream);
-  font-size:calc(32 * var(--u));cursor:pointer;line-height:1;font-family:var(--serif);
+.menu-list{
+  position:absolute;left:calc(20 * var(--u));top:calc(122 * var(--u));
+  width:calc(376 * var(--u));
 }
-.menu-list{display:flex;flex-direction:column;gap:calc(40 * var(--u));margin:0 auto;}
-.menu-group h3{font-size:calc(30 * var(--u));font-weight:600;line-height:1.26;margin-bottom:calc(10 * var(--u));}
-.menu-group a{
-  display:block;font-size:calc(16 * var(--u));font-weight:500;width:fit-content;
-  text-decoration:underline;text-underline-offset:calc(3 * var(--u));margin-top:calc(8 * var(--u));
+.menu-group{margin-top:calc(33 * var(--u));transition:margin-top .35s ease;}
+.menu-group:first-child{margin-top:0;}
+.menu-group.g3,.menu-group.solo{margin-top:calc(35 * var(--u));}
+/* A closed group leaves less air under it, so with every
+   group folded the headings stack at a tighter rhythm (the
+   expanded-state gaps looked too wide then). */
+.menu-group.closed + .menu-group{margin-top:calc(20 * var(--u));}
+.menu-group h3{
+  position:relative;cursor:pointer;
+  font-size:calc(22 * var(--u));font-weight:600;line-height:1.26;
 }
+.menu-group h3 a{color:inherit;text-decoration:none;}
+/* The draft's chevron vector points left; rotated and flipped
+   it reads as the downward chevron shown in the design. Its
+   centre sits on the heading text's visual centre line, and
+   its right edge on the content's right margin (20 from the
+   screen edge) - the draft's own placement sat lower and
+   tighter to the edge than looked right (the user's fixes).
+   A closed group turns it to point right. */
+.menu-chev{
+  position:absolute;left:calc(355 * var(--u));top:calc(14 * var(--u));
+  width:calc(8.49 * var(--u));height:calc(14.99 * var(--u));
+  transform:translate(-50%,-50%) rotate(90deg) scaleX(-1);
+  transition:transform .3s ease;
+  cursor:pointer;-webkit-user-select:none;user-select:none;
+}
+.menu-group.closed .menu-chev{transform:translate(-50%,-50%) rotate(0deg) scaleX(-1);}
+/* Each group's links sit in a collapsible wrapper: the groups
+   are accordions (see script.js) that start closed (the user's
+   choice - the design shows them open) and unfold to their
+   full height when the chevron is tapped. */
+.menu-links{
+  display:grid;grid-template-rows:1fr;
+  transition:grid-template-rows .35s ease,margin-top .35s ease;
+  margin-top:calc(23 * var(--u));margin-left:calc(20 * var(--u));
+}
+.menu-group:first-child .menu-links{margin-top:calc(33 * var(--u));}
+.menu-group.g3 .menu-links{margin-top:calc(22 * var(--u));}
+/* Closed: the fold takes the wrapper's top margin with it -
+   left in place, that margin lingered as dead space above the
+   next heading (the first group's 33 was the largest, which
+   is why the first gap looked bigger than the rest). */
+.menu-group.closed .menu-links{grid-template-rows:0fr;margin-top:0;}
+.menu-links-in{overflow:hidden;min-height:0;}
+.menu-links a{
+  display:block;width:fit-content;
+  font-size:calc(16 * var(--u));font-weight:500;line-height:1.44;
+  color:var(--terra);text-decoration:none;
+  margin-top:calc(10 * var(--u));
+}
+.menu-links a:first-child{margin-top:0;}
+.menu-group.g3 .menu-links a{margin-top:calc(8 * var(--u));}
+.menu-group.g3 .menu-links a:first-child{margin-top:0;}
+.menu-sns{
+  position:absolute;left:calc(20 * var(--u));bottom:calc(66.5 * var(--u));
+  width:calc(77.61 * var(--u));height:calc(26.5 * var(--u));
+}
+.menu-sns img{width:100%;height:100%;display:block;}
 
 /* Stage scaling for the concept cards: inside this section the
    design unit is the SMALLER of the width ratio (100vw/402) and
@@ -257,10 +373,12 @@ a{color:inherit;}
 .section-red{background:var(--red);color:var(--cream);}
 .section-cream{background:var(--cream);color:var(--terra);}
 
-/* Links */
+/* Links - the underline line is set to 1 unit thick
+   everywhere (the browser's auto thickness reads too
+   heavy at these sizes; user direction 2026-12-03). */
 .text-link{
   display:inline-block;font-size:calc(16 * var(--u));font-weight:500;
-  color:var(--terra);text-decoration:underline;text-underline-offset:calc(3 * var(--u));
+  color:var(--terra);text-decoration:underline;text-decoration-thickness:calc(1 * var(--u));text-underline-offset:calc(3 * var(--u));
 }
 .text-link.light{color:var(--cream);font-size:calc(15 * var(--u));}
 
@@ -278,6 +396,16 @@ a{color:inherit;}
   display:flex;flex-direction:column;
 }
 .footer-list{display:flex;flex-direction:column;gap:calc(40 * var(--u));}
+/* The footer's link groups used to share the menu's
+   .menu-group styles; when the menu became an accordion the
+   two had to be separated (the menu's new rules broke the
+   footer's layout), so the footer has its own class carrying
+   the original styling. */
+.fgroup h3{font-size:calc(30 * var(--u));font-weight:600;line-height:1.26;margin-bottom:calc(10 * var(--u));}
+.fgroup a{
+  display:block;font-size:calc(16 * var(--u));font-weight:500;width:fit-content;
+  text-decoration:underline;text-decoration-thickness:calc(1 * var(--u));text-underline-offset:calc(3 * var(--u));margin-top:calc(8 * var(--u));
+}
 .footer-sns{width:calc(94 * var(--u));margin-top:auto;}
 .footer-copy{
   margin-top:calc(16 * var(--u));text-align:center;
@@ -313,7 +441,7 @@ a{color:inherit;}
 }
 .about-hero-shade{position:absolute;inset:0;background:rgba(0,0,0,.1);}
 .about-hero-title{
-  position:absolute;top:calc(344 * var(--u));left:50%;transform:translateX(-50%);
+  position:absolute;top:calc(264 * var(--u));left:50%;transform:translateX(-50%);
   width:calc(322 * var(--u));text-align:center;color:#fff;font-weight:700;
 }
 .about-hero-sub{font-size:calc(24 * var(--u));line-height:1;}
@@ -371,6 +499,291 @@ a{color:inherit;}
 }
 .about-links a{
   font-size:calc(16 * var(--u));font-weight:500;color:var(--terra);
-  text-decoration:underline;text-underline-offset:calc(3 * var(--u));
+  text-decoration:underline;text-decoration-thickness:calc(1 * var(--u));text-underline-offset:calc(3 * var(--u));
 }
 .about .footer{position:absolute;top:calc(3918 * var(--u));left:0;width:100%;margin-top:0;}
+
+/* Gods page (gods.html): one tall canvas at the draft's
+   coordinates (402 x 9526), same construction as the About
+   page. Each god's parts (head / photo / text)
+   sit at their Figma positions; the gh/gp/gd/gl numbered
+   classes carry the per-god tops. (The draft also carries a
+   stray IMG_8952 layer at y122, fully hidden behind the hero
+   photo; it is not reproduced.) */
+.gods{
+  position:relative;
+  /* Accordion shifts, in design units: each open accordion
+     sets its variable (--s2 the 2F list collapse, --s3 the
+     媽祖殿 expansion, --s4 the 仏教諸尊 expansion, --s5 the
+     道教諸神・天公廟 expansion, --s6 the 済公道場 expansion) and the
+     canvas height and the links/footer transforms are
+     computed from the sum, so the accordions compose in
+     any combination. */
+  --s2:0;--s3:0;--s4:0;--s5:0;--s6:0;
+  height:calc((9526 + var(--s2) + var(--s3) + var(--s4) + var(--s5) + var(--s6)) * var(--u));
+}
+.gods.list-closed{--s2:-6683;}
+.gods.f3-open{--s3:4504;}
+.gods.f4-open{--s4:5182;}
+.gods.tg-open{--s5:4179;}
+.gods.jg-open{--s6:2698;}
+.gods-hero{
+  position:absolute;top:0;left:0;
+  width:calc(402 * var(--u));height:calc(900 * var(--u));
+  overflow:hidden;
+}
+.gods-hero img{
+  position:absolute;top:0;left:calc(-99 * var(--u));
+  width:calc(600 * var(--u));height:calc(900 * var(--u));
+  max-width:none;object-fit:fill;
+}
+.gods-hero-shade{position:absolute;inset:0;background:rgba(0,0,0,.1);}
+.gods-hero-title{
+  position:absolute;top:calc(264 * var(--u));left:50%;transform:translateX(-50%);
+  width:calc(256 * var(--u));text-align:center;color:#fff;font-weight:700;
+}
+.gods-hero-sub{font-size:calc(24 * var(--u));line-height:1;}
+.gods-hero-main{margin-top:calc(8 * var(--u));font-size:calc(64 * var(--u));line-height:1;font-weight:700;white-space:nowrap;}
+.gods-scroll{
+  position:absolute;top:calc(751 * var(--u));left:calc(362 * var(--u));
+  width:calc(19 * var(--u));height:calc(70 * var(--u));
+}
+.gods-scroll-arrow{
+  position:absolute;top:0;left:calc(5 * var(--u));
+  width:calc(70 * var(--u));max-width:none;
+  transform:rotate(90deg);transform-origin:0 0;
+}
+.gods-scroll-text{
+  position:absolute;top:calc(29 * var(--u));left:calc(13 * var(--u));
+  transform:translate(-50%,-50%) rotate(90deg);
+  font-family:'Noto Serif', serif;font-weight:600;white-space:nowrap;
+  font-size:calc(14 * var(--u));letter-spacing:calc(0.56 * var(--u));color:#fff;
+}
+.gods-lead span{
+  position:absolute;transform:translateX(-50%);white-space:nowrap;
+  color:#be7568;font-size:calc(16 * var(--u));font-weight:700;
+  line-height:1.7;letter-spacing:calc(1.28 * var(--u));
+}
+.gods-lead-1{left:calc(174.5 * var(--u));top:calc(994 * var(--u));}
+.gods-lead-2{left:calc(245 * var(--u));top:calc(1025 * var(--u));}
+.gods-intro{
+  position:absolute;top:calc(1106 * var(--u));left:calc(20 * var(--u));
+  width:calc(362 * var(--u));color:#be7568;
+  font-size:calc(14 * var(--u));font-weight:500;line-height:1.7;letter-spacing:calc(1.12 * var(--u));
+}
+.gods-intro .dropcap{font-size:calc(48 * var(--u));}
+/* Floor header above the gods list */
+.gods-floor-top{
+  position:absolute;top:calc(1377 * var(--u));left:calc(20 * var(--u));
+  width:calc(362 * var(--u));height:calc(60 * var(--u));
+}
+.gods-floor-line{position:absolute;top:0;left:0;width:calc(362 * var(--u));}
+.gods-floor-name{
+  position:absolute;top:calc(9 * var(--u));left:calc(20 * var(--u));
+  color:var(--terra);font-size:calc(16 * var(--u));font-weight:700;
+  line-height:1.4;letter-spacing:calc(1.2 * var(--u));
+}
+.gods-floor-sub{display:block;font-size:calc(14 * var(--u));font-weight:400;}
+.gods-floor-chev{
+  position:absolute;top:calc(18 * var(--u));left:calc(323 * var(--u));
+  width:calc(24 * var(--u));height:calc(24 * var(--u));
+}
+/* The nine gods */
+.god-head{
+  position:absolute;left:calc(40 * var(--u));width:calc(322 * var(--u));
+  color:#be7568;font-weight:700;
+}
+.god-catch{font-size:calc(14 * var(--u));line-height:1.7;letter-spacing:calc(1.12 * var(--u));}
+.god-name{margin-top:calc(5 * var(--u));font-size:calc(42 * var(--u));line-height:1;font-weight:700;}
+.god-photo{
+  position:absolute;left:calc(40 * var(--u));
+  width:calc(322 * var(--u));height:calc(322 * var(--u));object-fit:cover;
+}
+.god-desc{
+  position:absolute;left:calc(40 * var(--u));width:calc(322 * var(--u));
+  color:#be7568;font-weight:500;letter-spacing:calc(1.12 * var(--u));
+}
+.god-lead{font-size:calc(15 * var(--u));font-weight:700;line-height:1.4;letter-spacing:calc(1.2 * var(--u));}
+.god-body{margin-top:calc(24 * var(--u));font-size:calc(14 * var(--u));line-height:1.7;}
+.god-line{position:absolute;left:calc(40 * var(--u));width:calc(200 * var(--u));}
+.god-tag{
+  position:absolute;top:calc(4308 * var(--u));left:calc(40 * var(--u));
+  font-size:calc(16 * var(--u));font-weight:500;color:var(--terra);
+  text-decoration:underline;text-decoration-thickness:calc(1 * var(--u));text-underline-offset:calc(3 * var(--u));white-space:nowrap;
+}
+.gh1{top:calc(1498 * var(--u));}.gh2{top:calc(2208 * var(--u));}.gh3{top:calc(2918 * var(--u));}
+.gh4{top:calc(3654 * var(--u));}.gh5{top:calc(4451 * var(--u));}.gh6{top:calc(5148 * var(--u));}
+.gh7{top:calc(5893 * var(--u));}.gh8{top:calc(6641 * var(--u));}.gh9{top:calc(7389 * var(--u));}
+.gp1{top:calc(1587 * var(--u));}.gp2{top:calc(2299 * var(--u));}.gp3{top:calc(3006 * var(--u));}
+.gp4{top:calc(3762 * var(--u));}.gp5{top:calc(4535 * var(--u));}.gp6{top:calc(5232 * var(--u));}
+.gp7{top:calc(5977 * var(--u));}.gp8{top:calc(6725 * var(--u));}.gp9{top:calc(7515 * var(--u));}
+.gd1{top:calc(1927 * var(--u));}.gd2{top:calc(2640 * var(--u));}.gd3{top:calc(3349 * var(--u));}
+.gd4{top:calc(4097 * var(--u));}.gd5{top:calc(4867 * var(--u));}.gd6{top:calc(5567 * var(--u));}
+.gd7{top:calc(6312 * var(--u));}.gd8{top:calc(7060 * var(--u));}.gd9{top:calc(7850 * var(--u));}
+.gl1{top:calc(2148 * var(--u));}.gl2{top:calc(2855 * var(--u));}.gl3{top:calc(3592 * var(--u));}
+.gl4{top:calc(4396 * var(--u));}.gl5{top:calc(5089 * var(--u));}.gl6{top:calc(5831 * var(--u));}
+.gl7{top:calc(6581 * var(--u));}.gl8{top:calc(7327 * var(--u));}
+/* Floor menu: each floor is a 60-unit header row (divider
+   line, centred name + floor, chevron). The 媽祖殿 header is
+   a button: it opens the 3rd floor's god list (Figma
+   692:1123) in a grid body under the row while the links and
+   footer below slide down by the list's height (the .f3-open
+   rules at the end of this section) - the other floors get
+   the same treatment as their designs arrive. */
+.gods-floors{
+  position:absolute;top:calc(8120 * var(--u));left:calc(20 * var(--u));
+  width:calc(362 * var(--u));
+}
+.gfloor-head{position:relative;height:calc(60 * var(--u));}
+#floor3fHead,#floor4fHead,#floorTgHead,#floorJgHead{cursor:pointer;-webkit-tap-highlight-color:transparent;}
+.gfloor-line{position:absolute;top:0;left:0;width:calc(362 * var(--u));}
+.gods-floors-bottom{position:relative;}
+.gfloor-texts{
+  position:absolute;top:calc(11 * var(--u));left:calc(20 * var(--u));
+  color:var(--terra);letter-spacing:calc(1.2 * var(--u));
+}
+.gfloor-rname{font-size:calc(16 * var(--u));font-weight:700;line-height:1.2;}
+.gfloor-rname.sm{font-size:calc(15 * var(--u));}
+.gfloor-rsub{font-size:calc(14 * var(--u));font-weight:400;line-height:1.4;}
+.gfloor-chev{
+  position:absolute;top:calc(18 * var(--u));left:calc(323 * var(--u));
+  width:calc(24 * var(--u));height:calc(24 * var(--u));
+  transition:transform .5s ease;
+}
+.gfloor.open .gfloor-chev{transform:rotate(90deg);}
+.gfloor-body{
+  display:grid;grid-template-rows:0fr;
+  transition:grid-template-rows .9s cubic-bezier(.65,0,.35,1);
+}
+.gfloor-body-in{overflow:hidden;min-height:0;}
+.gfloor.open .gfloor-body{grid-template-rows:1fr;}
+/* The 3rd floor's god list (Figma 692:1123): the draft frame
+   is the expanded area itself - the list starts 54 under the
+   媽祖殿 row and the area is 4504 tall. Entries reuse the 2F
+   type styles (.god-catch / .god-name); their text is two
+   plain paragraphs (no bold lead) and there are no divider
+   lines. 粉面の媽祖's photo slot is an empty white box in
+   the draft (no photo placed yet), reproduced as drawn. */
+.f3-area{
+  position:relative;left:calc(20 * var(--u));
+  width:calc(322 * var(--u));height:calc(4504 * var(--u));
+}
+.f3-head,.f4-head,.tg-head{
+  position:absolute;left:0;width:calc(322 * var(--u));
+  color:#be7568;font-weight:700;white-space:nowrap;
+}
+.f3-photo,.f4-photo,.tg-photo,.jg-photo{
+  position:absolute;left:0;width:calc(322 * var(--u));height:calc(322 * var(--u));
+  object-fit:cover;
+}
+.f3-white{
+  position:absolute;left:0;width:calc(322 * var(--u));height:calc(322 * var(--u));
+  background:#fff;
+}
+.f3-desc,.f4-desc,.tg-desc,.jg-desc{
+  position:absolute;left:0;width:calc(322 * var(--u));
+  color:#be7568;font-size:calc(14 * var(--u));font-weight:500;
+  line-height:1.7;letter-spacing:calc(1.12 * var(--u));
+}
+.fh1{top:calc(54 * var(--u));}.fp1{top:calc(140 * var(--u));}.fd1{top:calc(477 * var(--u));}
+.fh2{top:calc(741 * var(--u));}.fp2{top:calc(827 * var(--u));}.fd2{top:calc(1164 * var(--u));}
+.fw3{top:calc(1485 * var(--u));}.fd3{top:calc(1818 * var(--u));}.fh3{top:calc(1428 * var(--u));}
+.fh4{top:calc(2082 * var(--u));}.fp4{top:calc(2168 * var(--u));}.fd4{top:calc(2505 * var(--u));}
+.fh5{top:calc(2745 * var(--u));}.fp5{top:calc(2830 * var(--u));}.fd5{top:calc(3166 * var(--u));}
+.fh6{top:calc(3406 * var(--u));}.fp6a{top:calc(3491 * var(--u));}.fp6b{top:calc(3827 * var(--u));}.fd6{top:calc(4163 * var(--u));}
+/* The 4th floor's god list (Figma 692:1161), same
+   construction: the draft frame is the expanded area, the
+   list starts 49 under the 仏教諸尊 row, area 5182 tall. */
+.f4-area{
+  position:relative;left:calc(20 * var(--u));
+  width:calc(322 * var(--u));height:calc(5182 * var(--u));
+}
+.h41{top:calc(49 * var(--u));}.p41{top:calc(135 * var(--u));}.d41{top:calc(472 * var(--u));}
+.h42{top:calc(712 * var(--u));}.p42{top:calc(798 * var(--u));}.d42{top:calc(1135 * var(--u));}
+.h43{top:calc(1351 * var(--u));}.p43{top:calc(1437 * var(--u));}.d43{top:calc(1774 * var(--u));}
+.h44{top:calc(2014 * var(--u));}.p44{top:calc(2100 * var(--u));}.d44{top:calc(2437 * var(--u));}
+.h45{top:calc(2677 * var(--u));}.p45{top:calc(2762 * var(--u));}.d45{top:calc(3098 * var(--u));}
+.h46{top:calc(3338 * var(--u));}.p46{top:calc(3416 * var(--u));}.d46{top:calc(3746 * var(--u));}
+.h47{top:calc(3986 * var(--u));}.p47{top:calc(4072 * var(--u));}.d47{top:calc(4408 * var(--u));}
+.h48{top:calc(4624 * var(--u));}.p48{top:calc(4710 * var(--u));}.d48{top:calc(5047 * var(--u));}
+/* The 天公廟 god list (Figma 692:1211), same construction:
+   the draft frame is the expanded area, the list starts 47
+   under the 道教諸神 row, area 4179 tall. */
+.tg-area{
+  position:relative;left:calc(20 * var(--u));
+  width:calc(322 * var(--u));height:calc(4179 * var(--u));
+}
+.ht1{top:calc(47 * var(--u));}.pt1{top:calc(136 * var(--u));}.dt1{top:calc(476 * var(--u));}
+.ht2{top:calc(860 * var(--u));}.pt2{top:calc(947 * var(--u));}.dt2{top:calc(1287 * var(--u));}
+.ht3{top:calc(1671 * var(--u));}.pt3{top:calc(1757 * var(--u));}.dt3{top:calc(2094 * var(--u));}
+.ht4{top:calc(2454 * var(--u));}.pt4{top:calc(2540 * var(--u));}.dt4{top:calc(2876 * var(--u));}
+.ht5{top:calc(3212 * var(--u));}.pt5{top:calc(3298 * var(--u));}.dt5{top:calc(3635 * var(--u));}
+/* The 済公道場 god list (Figma 692:1243), same construction:
+   the draft frame is the expanded area, the list starts 51
+   under the 済公道場 row, area 2698 tall. Its heads differ
+   from the other floors: the names are terra (the catches
+   stay #be7568), the first two names are 40px not 42, and
+   each description has a blank line between its paragraphs. */
+.jg-area{
+  position:relative;left:calc(20 * var(--u));
+  width:calc(322 * var(--u));height:calc(2698 * var(--u));
+}
+.jg-head{
+  position:absolute;left:0;width:calc(322 * var(--u));
+  color:#c97464;font-weight:700;white-space:nowrap;
+}
+.jg-head .god-catch{color:#be7568;}
+.jg-name{font-size:calc(40 * var(--u));}
+.hj1{top:calc(51 * var(--u));}.pj1{top:calc(135 * var(--u));}.dj1{top:calc(474 * var(--u));}
+.hj2{top:calc(954 * var(--u));}.pj2{top:calc(1038 * var(--u));}.dj2{top:calc(1377 * var(--u));}
+.hj3{top:calc(1833 * var(--u));}.pj3{top:calc(1917 * var(--u));}.dj3{top:calc(2253 * var(--u));}
+.gods-links{
+  position:absolute;top:calc(8464 * var(--u));left:50%;transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:calc(26 * var(--u));
+}
+.gods-links a{
+  font-size:calc(16 * var(--u));font-weight:500;color:var(--terra);
+  text-decoration:underline;text-decoration-thickness:calc(1 * var(--u));text-underline-offset:calc(3 * var(--u));white-space:nowrap;
+}
+.gods .footer{position:absolute;top:calc(8713 * var(--u));left:0;width:100%;margin-top:0;}
+/* The floor header is an accordion button for the gods list.
+   The list sits in a full-page wrapper (.gods-list) whose
+   height is the collapse: it shrinks from the list's bottom
+   (8035) to its top (1498), clipping the gods away from the
+   bottom up - the same squeeze as the menu's link lists -
+   while the floor menu, links and footer below slide up in
+   step and the canvas height shrinks to match. Everything
+   below shifts by 6683, which lands the floor menu's top
+   line exactly 60 under the header's line: closed, the
+   header reads as the first of five equal 60-unit rows (its
+   own text and chevron are centred in that band, like the
+   floor rows below). The wrapper shrinks by the same 6683
+   (8035 to 1352), keeping its clip edge a constant 85 above
+   the menu's top. */
+.gods{transition:height .9s cubic-bezier(.65,0,.35,1);}
+.gods-floor-top{cursor:pointer;-webkit-tap-highlight-color:transparent;}
+.gods-floor-chev{transition:transform .5s ease;}
+.gods-floors,.gods-links,.gods .footer{transition:transform .9s cubic-bezier(.65,0,.35,1);}
+.gods-list{
+  position:absolute;left:0;top:0;width:100%;
+  height:calc(8035 * var(--u));overflow:hidden;pointer-events:none;
+  transition:height .9s cubic-bezier(.65,0,.35,1);
+}
+.gods-list .god-tag{pointer-events:auto;}
+.gods.list-closed .gods-list{height:calc(1352 * var(--u));}
+.gods.list-closed .god-head,
+.gods.list-closed .god-photo,
+.gods.list-closed .god-desc,
+.gods.list-closed .god-line,
+.gods.list-closed .god-tag{visibility:hidden;transition:visibility 0s .9s;}
+.gods.list-closed .gods-floor-chev{transform:rotate(-90deg);}
+.gods.list-closed .gods-floors{transform:translateY(calc(-6683 * var(--u)));}
+/* The links and footer ride the summed accordion shifts
+   (the variables on .gods); the links keep their -50% X
+   centring alongside. */
+.gods-links{transform:translateX(-50%) translateY(calc((var(--s2) + var(--s3) + var(--s4) + var(--s5) + var(--s6)) * var(--u)));}
+.gods .footer{transform:translateY(calc((var(--s2) + var(--s3) + var(--s4) + var(--s5) + var(--s6)) * var(--u)));}
+/* The floor expansions (.f3-open / .f4-open / .tg-open / .jg-open) only set their
+   shift variables on .gods (see the .gods rule); the canvas
+   height and the links/footer transforms above are computed
+   from the sum. */

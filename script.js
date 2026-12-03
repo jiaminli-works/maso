@@ -46,6 +46,9 @@
   var anchorY = window.scrollY;
   window.addEventListener('scroll', function () {
     var y = window.scrollY;
+    // While the menu is open the bar stays put - its button is
+    // the menu's close button for the duration.
+    if (document.body.classList.contains('menu-open')) return;
     if (y <= 40) {
       nav.classList.add('at-top');
       nav.classList.remove('scrolled');
@@ -65,16 +68,63 @@
   }, { passive: true });
 })();
 
-// Menu overlay
+// Menu overlay: opens with a top-to-bottom unfold (the .open
+// class in style.css) and folds back up on close; the hidden
+// attribute is only restored once the fold has finished. One
+// button does both jobs: while the menu is open the hamburger
+// stays on top of the overlay and its lines morph into the
+// close x (the body.menu-open rules in style.css), so opening
+// and closing are one smooth switch.
 (function () {
   var overlay = document.getElementById('menuOverlay');
-  document.getElementById('menuBtn').addEventListener('click', function () {
+  var dim = document.getElementById('menuDim');
+  var btn = document.getElementById('menuBtn');
+  var closeTimer = null;
+  function openMenu() {
+    if (closeTimer) { clearTimeout(closeTimer); closeTimer = null; }
+    dim.classList.add('on');
     overlay.hidden = false;
+    // A reflow between unhiding and adding .open, so the unfold
+    // transition starts from the folded state instead of
+    // jumping straight to open.
+    void overlay.offsetWidth;
+    overlay.classList.add('open');
+    document.body.classList.add('menu-open');
+    document.getElementById('nav').classList.remove('nav-hidden');
+    btn.setAttribute('aria-label', 'メニューを閉じる');
+    btn.setAttribute('aria-expanded', 'true');
     document.body.style.overflow = 'hidden';
-  });
-  document.getElementById('menuClose').addEventListener('click', function () {
-    overlay.hidden = true;
+  }
+  function closeMenu() {
+    overlay.classList.remove('open');
+    dim.classList.remove('on');
+    document.body.classList.remove('menu-open');
+    btn.setAttribute('aria-label', 'メニューを開く');
+    btn.setAttribute('aria-expanded', 'false');
     document.body.style.overflow = '';
+    closeTimer = setTimeout(function () {
+      overlay.hidden = true;
+      closeTimer = null;
+    }, 820);
+  }
+  btn.addEventListener('click', function () {
+    if (overlay.classList.contains('open')) closeMenu();
+    else openMenu();
+  });
+  // The chevron groups are accordions: tapping the heading
+  // (its chevron included) folds its link list away or brings
+  // it back; they start closed (the user's choice - the design
+  // shows them open), and the chevron turns right when closed.
+  // The lone heading has no chevron and no list, so it is
+  // skipped - its own link takes the tap instead.
+  overlay.querySelectorAll('.menu-group').forEach(function (group) {
+    var head = group.querySelector('h3');
+    if (!head || !group.querySelector('.menu-chev')) return;
+    head.setAttribute('aria-expanded', String(!group.classList.contains('closed')));
+    head.addEventListener('click', function () {
+      var closed = group.classList.toggle('closed');
+      head.setAttribute('aria-expanded', String(!closed));
+    });
   });
 })();
 
@@ -155,4 +205,44 @@
     if (onC() && Math.abs(dy) > 48) stepFromC(dy > 0 ? 1 : -1);
   }, { passive: true });
   syncCMode();
+})();
+
+// Gods page: the floor header （民間信仰の神々 本館２階, with the
+// chevron at its right) is an accordion button for the gods
+// list under it. Tapping it folds the list away; the blocks
+// below slide up and the canvas shrinks (the .list-closed
+// rules in style.css). It starts open, as designed.
+(function () {
+  var main = document.querySelector('.gods');
+  var head = document.querySelector('.gods-floor-top');
+  if (!main || !head) return;
+  head.setAttribute('role', 'button');
+  head.setAttribute('aria-expanded', 'true');
+  head.addEventListener('click', function () {
+    var closed = main.classList.toggle('list-closed');
+    head.setAttribute('aria-expanded', String(!closed));
+  });
+  // The floor headers with a body （媽祖殿 3F, Figma 692:1123;
+  // 仏教諸尊 4F, Figma 692:1161; 道教諸神・天公廟, Figma
+  // 692:1211; 済公道場, Figma 692:1243) open their floors'
+  // god lists:
+  // the .open class unfolds the grid body inside the floor
+  // menu, and the matching .fN-open class on the page sets
+  // the shift variable that slides the links and footer down
+  // and grows the canvas (see the .gods rule in style.css).
+  // They start closed, and each works in any combination
+  // with the others and with the 2F collapse above.
+  [['floor3f', 'floor3fHead', 'f3-open'],
+   ['floor4f', 'floor4fHead', 'f4-open'],
+   ['floorTg', 'floorTgHead', 'tg-open'],
+   ['floorJg', 'floorJgHead', 'jg-open']].forEach(function (cfg) {
+    var floor = document.getElementById(cfg[0]);
+    var fHead = document.getElementById(cfg[1]);
+    if (!floor || !fHead) return;
+    fHead.addEventListener('click', function () {
+      var open = floor.classList.toggle('open');
+      main.classList.toggle(cfg[2], open);
+      fHead.setAttribute('aria-expanded', String(open));
+    });
+  });
 })();

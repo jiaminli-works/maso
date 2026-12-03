@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>神様たち | 東京媽祖廟</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;500;600;700&family=Noto+Serif:wght@600&family=Yuji+Boku&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="page">
+
+  <!-- Navigation: over this page's dark hero photo the bar starts
+       out light (see .nav.on-dark in style.css) -->
+  <header class="nav on-dark" id="nav">
+    <button class="menu-btn" id="menuBtn" aria-label="メニューを開く">
+      <span></span><span></span><span></span>
+    </button>
+    <a class="logo" href="index.html">東京媽祖廟</a>
+    <span class="nav-spacer"></span>
+  </header>
+
+  <div class="menu-dim" id="menuDim"></div>
+
+  <!-- Menu overlay: the user's opened-menu design (Figma
+       692:794) - cream ground, terra text, chevron groups -->
+  <div class="menu-overlay" id="menuOverlay" hidden>
+    <nav class="menu-list">
+      <div class="menu-group closed">
+        <h3>東京媽祖廟<img class="menu-chev" src="assets/menu-chevron.svg" alt=""></h3>
+        <div class="menu-links"><div class="menu-links-in">
+          <a href="about.html">東京媽祖廟について</a>
+          <a href="gods.html">神様たち</a>
+          <a href="#">よくある質問</a>
+          <a href="#">アクセス</a>
+        </div></div>
+      </div>
+      <div class="menu-group closed">
+        <h3>お参り<img class="menu-chev" src="assets/menu-chevron.svg" alt=""></h3>
+        <div class="menu-links"><div class="menu-links-in">
+          <a href="#">境内案内</a>
+          <a href="#">参拝手順</a>
+        </div></div>
+      </div>
+      <div class="menu-group g3 closed">
+        <h3>ご祈願<img class="menu-chev" src="assets/menu-chevron.svg" alt=""></h3>
+        <div class="menu-links"><div class="menu-links-in">
+          <a href="#">縁結び</a>
+          <a href="#">光明灯</a>
+        </div></div>
+      </div>
+      <div class="menu-group solo">
+        <h3><a href="#">年間行事</a></h3>
+      </div>
+    </nav>
+    <div class="menu-sns"><img src="assets/sns-menu.svg" alt="SNS"></div>
+  </div>
+
+  <!-- Gods page: one tall canvas at the draft's coordinates
+       (402 x 9526); every block sits at its Figma position.
+       (The draft also carries a stray IMG_8952 layer at y122,
+       fully hidden behind the hero photo; it is not
+       reproduced.) -->
+  <main class="gods">
+
+    <div class="gods-hero">
+      <img src="assets/maso0170.webp" alt="神様">
+      <div class="gods-hero-shade"></div>
+    </div>
+    <div class="gods-hero-title">
+      <p class="gods-hero-sub">東京媽祖廟</p>
+      <h1 class="gods-hero-main">神様たち</h1>
+    </div>
+    <div class="gods-scroll" aria-hidden="true">
+      <img class="gods-scroll-arrow" src="assets/scroll-arrow.svg" alt="">
+      <span class="gods-scroll-text">SCROLL</span>
+    </div>
+
+    <h2 class="gods-lead">
+      <span class="gods-lead-1">さまざまな神様が、</span>
+      <span class="gods-lead-2">ひとつの場所に</span>
+    </h2>
+
+    <div class="gods-intro">
+      <p><span class="dropcap">台</span>湾の廟（ビョウ）には、道教や仏教、民間信仰など、さまざまな背景を持つ神様が祀られています。生まれも役割も異なる神様たちが、同じお寺に集まり、人々の願いや暮らしを見守っています。</p>
+      <p class="blank">&#8203;</p>
+      <p>そんな台湾ならではの、懐の深い信仰文化に触れてみませんか？</p>
+    </div>
+
+    <!-- Floor header for the list below (2F gods) -->
+    <div class="gods-floor-top">
+      <img class="gods-floor-line" src="assets/line9.svg" alt="">
+      <p class="gods-floor-name">民間信仰の神々<span class="gods-floor-sub">本館２階</span></p>
+      <img class="gods-floor-chev" src="assets/expand-down.svg" alt="">
+    </div>
+
+    <!-- The nine gods of the 2nd floor (in the .gods-list
+         wrapper whose height is the floor header's collapse
+         animation - see style.css) -->
+    <div class="gods-list">
+    <div class="god-head gh1">
+      <p class="god-catch">三国の武将から忠義の神へ</p>
+      <h3 class="god-name">関聖帝君</h3>
+    </div>
+    <img class="god-photo gp1" src="assets/maso0015.webp" alt="関聖帝君">
+    <div class="god-desc gd1">
+      <p class="god-lead">関聖帝君（グアンシェンディジュン）は、約束は絶対に守る、ひげがトレードマークの「最強の義理堅い武将」の神様。</p>
+      <p class="god-body">三国時代の蜀漢の武将・関羽（字は雲長）が原型。忠義と信義で知られ、武聖として正義と誠実な商いを守ります。</p>
+    </div>
+
+    <div class="god-head gh2">
+      <p class="god-catch">形にとらわれない慈悲の僧</p>
+      <h3 class="god-name">済公</h3>
+    </div>
+    <img class="god-photo gp2" src="assets/maso0017.webp" alt="済公">
+    <div class="god-desc gd2">
+      <p class="god-lead">済公（ジーゴン）はボロボロの服で、お酒も肉もOK。でも困っている人は絶対に見捨てない、「ヤバいお坊さん」の神様。</p>
+      <p class="god-body">南宋の僧・道済(俗名・李修縁)が原型。杭州の霊隠寺や浄慈寺にゆかりがあり、善を勧め弱者を助けた慈悲の物語が伝わります。</p>
+    </div>
+
+    <div class="god-head gh3">
+      <p class="god-catch">土地と暮らしの守護</p>
+      <h3 class="god-name">福徳正神</h3>
+    </div>
+    <img class="god-photo gp3" src="assets/maso0096.webp" alt="福徳正神">
+    <div class="god-desc gd3">
+      <p class="god-lead">福徳正神（フードゥージョンシェン）は、台湾の街角でおなじみ、あなたの町を見守る「ご近所の神様」。</p>
+      <p class="god-body">台湾では「土地公（トゥーディーゴン）」の名で親しまれ、地域や家庭、毎日の暮らしを守ってくれます。東京の福徳正神は、台湾・南投県にある竹山紫南宮から分霊されました。</p>
+    </div>
+
+    <div class="god-head gh4">
+      <p class="god-catch">赤い糸の縁・<br>台北霞海城隍廟からの分霊</p>
+      <h3 class="god-name">月下老人</h3>
+    </div>
+    <img class="god-photo gp4" src="assets/maso0016.webp" alt="月下老人">
+    <div class="god-desc gd4">
+      <p class="god-lead">月下老人（ユエシアラオレン）、略して月老（ユエラオ）は、運命の人と赤い糸で結んでくれる、台湾・中国の「縁結びの神様」。</p>
+      <p class="god-body">結婚や人との縁を司り、月老の赤い糸は人と人とのつながりを表します。東京の月下老人は、台湾・台北の霞海城隍廟から分霊されました。</p>
+    </div>
+    <a class="god-tag" href="#">東京媽祖廟・縁結び</a>
+
+    <div class="god-head gh5">
+      <p class="god-catch">黒虎に乗る玄壇元帥</p>
+      <h3 class="god-name">武財神</h3>
+    </div>
+    <img class="god-photo gp5" src="assets/maso0005.webp" alt="武財神">
+    <div class="god-desc gd5">
+      <p class="god-lead">武財神（ウーツァイシェン）は、黒い顔にムチ、さらに黒い虎にまたがる、見た目が最強の「お金の神様」。</p>
+      <p class="god-body">一般に趙公明（別名・玄壇元帥）を指します。財運を守り、仕事や取引では勇気・正直さ・信用を大切にする人を応援します。</p>
+    </div>
+
+    <div class="god-head gh6">
+      <p class="god-catch">蓮華から蘇った哪吒太子</p>
+      <h3 class="god-name">中壇大元帥</h3>
+    </div>
+    <img class="god-photo gp6" src="assets/maso0101.webp" alt="中壇大元帥">
+    <div class="god-desc gd6">
+      <p class="god-lead">中壇大元帥（ジョンタン・ダーユエンシュアイ）こと哪吒太子（ナージャー・タイヅー）は、火の車輪で空を駆ける、大人気の「少年ヒーロー」の神様。</p>
+      <p class="god-body">仏教の守護神と民間伝承が重なって生まれた存在です。風火輪（ふうかりん）と火尖槍（かせんそう）を手にした少年の神将で、勇気、行動力、守る力の象徴とされています。</p>
+    </div>
+
+    <div class="god-head gh7">
+      <p class="god-catch">神卓の下を守る虎爺</p>
+      <h3 class="god-name">地虎将軍</h3>
+    </div>
+    <img class="god-photo gp7" src="assets/maso0008.webp" alt="地虎将軍">
+    <div class="god-desc gd7">
+      <p class="god-lead">地虎将軍（ディーフー・ジャンジュン）は、神様の足元で静かに見守る、台湾で大人気の「トラの神様」。</p>
+      <p class="god-body">台湾で広く信仰されている虎爺（フーイエ）の一つの姿で、神卓の下に祀られることから「下壇将軍」とも呼ばれます。トラの強さで邪気を追い払い、参拝者とお寺の敷地を守ってくれます。</p>
+    </div>
+
+    <div class="god-head gh8">
+      <p class="god-catch">六十年で巡る年の神</p>
+      <h3 class="god-name">太歳星君</h3>
+    </div>
+    <img class="god-photo gp8" src="assets/maso0104.webp" alt="太歳星君">
+    <div class="god-desc gd8">
+      <p class="god-lead">太歳星君（タイスイ・シンジュン）は、1年ごとに担当が入れ替わる、60人チームの「その年の守り神」。</p>
+      <p class="god-body">特定の1柱ではなく、60年で一巡する干支（六十干支）に合わせて、毎年別の神様が当番になります。年ごとの巡りを見守り、無事を祈るとともに、毎日を慎重に過ごす心も促してくれます。</p>
+    </div>
+
+    <div class="god-head gh9">
+      <p class="god-catch">五雷を統べ衆生を導く雷祖</p>
+      <h3 class="god-name">九天應元雷聲<br>普化天尊</h3>
+    </div>
+    <img class="god-photo gp9" src="assets/maso0103.webp" alt="九天應元雷聲普化天尊">
+    <div class="god-desc gd9">
+      <p class="god-lead">民間で雷祖（レイズー）とも呼ばれ、雷をまとめて操る、道教の「雷のボス」の神様。</p>
+      <p class="god-body">道教で雷の神様として仰がれ、神霄雷法という教えで雷霆（らいてい）を率いる重要な天尊です。雷は、威厳・邪気払い・天地の秩序の象徴とされています。</p>
+    </div>
+    </div>
+
+    <!-- Floor menu: each floor is a 60-unit header row; the
+         媽祖殿 (Figma 692:1123), 仏教諸尊 (692:1161),
+         道教諸神・天公廟 (692:1211) and 済公道場 (692:1243)
+         headers open their god lists underneath them -->
+    <div class="gods-floors">
+      <div class="gfloor" id="floor3f">
+        <div class="gfloor-head" id="floor3fHead" role="button" aria-expanded="false">
+          <img class="gfloor-line" src="assets/line9.svg" alt="">
+          <div class="gfloor-texts">
+            <p class="gfloor-rname">媽祖殿</p>
+            <p class="gfloor-rsub">本館３階</p>
+          </div>
+          <img class="gfloor-chev" src="assets/expand-right.svg" alt="">
+        </div>
+        <div class="gfloor-body"><div class="gfloor-body-in">
+          <div class="f3-area">
+            <div class="f3-head fh1">
+              <p class="god-catch">湄洲の女性から海の守護神へ</p>
+              <h3 class="god-name">天上聖母（媽祖）</h3>
+            </div>
+            <img class="f3-photo fp1" src="assets/maso0044.webp" alt="天上聖母（媽祖）">
+            <div class="f3-desc fd1">
+              <p>媽祖（マソ）信仰は、北宋期の福建・湄洲に生きた林氏の女性、後に林黙または林黙娘と呼ばれた人物に由来すると広く伝えられます。</p>
+              <p>媽祖は福建・湄洲の林黙娘に由来し、海で遭難した人を救った伝承から、旅人と家族を守る神として敬われます。</p>
+            </div>
+
+            <div class="f3-head fh2">
+              <p class="god-catch">台湾・南方澳南天宮からの分霊</p>
+              <h3 class="god-name">金面の媽祖</h3>
+            </div>
+            <img class="f3-photo fp2" src="assets/maso0027.webp" alt="金面の媽祖">
+            <div class="f3-desc fd2">
+              <p>東京の金面媽祖（ジンミエマソ）は台湾の宜蘭・南方澳南天宮から分霊されました。金色は聖なる光、尊さ、不変性を表します。</p>
+              <p>金面媽祖の金色の顔は神聖さと荘厳さを表します。ここで紹介する分霊の系譜は南方澳南天宮につながります</p>
+            </div>
+
+            <div class="f3-white fw3"></div>
+            <div class="f3-desc fd3">
+              <p>人の肌に近い色で林黙娘の穏やかさを表します。東京の粉面媽祖（フェンミエマソ）は中国の湄洲と泉州天后宮の香脈を受け継ぎます。</p>
+              <p>粉面媽祖の柔和な顔は人々に寄り添う姿を示し、ここで紹介する系譜は湄洲と泉州につながります。</p>
+            </div>
+            <div class="f3-head fh3">
+              <p class="god-catch">湄洲・泉州天后宮からの分霊</p>
+              <h3 class="god-name">粉面の媽祖</h3>
+            </div>
+
+            <div class="f3-head fh4">
+              <p class="god-catch">台湾・北港朝天宮からの分霊</p>
+              <h3 class="god-name">黒面の媽祖</h3>
+            </div>
+            <img class="f3-photo fp4" src="assets/maso0038.webp" alt="黒面の媽祖">
+            <div class="f3-desc fd4">
+              <p>東京の黒面媽祖（ヘイミエンマソ）は台湾の北港朝天宮から分霊されました。黒い顔は長年の香煙と荘厳な威徳を思わせます。</p>
+              <p>黒面媽祖は香煙や巡行の守護と結びつき、ここで紹介する系譜は北港朝天宮につながります。</p>
+            </div>
+
+            <div class="f3-head fh5">
+              <p class="god-catch">東西南北と中央を守る神軍</p>
+              <h3 class="god-name">五営将軍</h3>
+            </div>
+            <img class="f3-photo fp5" src="assets/maso0034.webp" alt="五営将軍">
+            <div class="f3-desc fd5">
+              <p>五営将軍（ウーインジャンジュン）は五営神将、五営兵馬とも呼ばれ、廟と集落の五方を守る護衛体系です。</p>
+              <p>五営の神将は東西南北と中央を分担し、廟と地域の平安を守ります。</p>
+            </div>
+
+            <div class="f3-head fh6">
+              <p class="god-catch">媽祖を助け世を見聞きする神将</p>
+              <h3 class="god-name">千里眼・順風耳</h3>
+            </div>
+            <img class="f3-photo fp6a" src="assets/maso0036.webp" alt="千里眼">
+            <img class="f3-photo fp6b" src="assets/maso0023.webp" alt="順風耳">
+            <div class="f3-desc fd6">
+              <p>千里眼（チエンリーイエン）は千里の彼方を見る力、順風耳（シュンフォンアル）は風に乗る遠い声を聴く力を表す、媽祖を代表する二柱の護法神将です。</p>
+              <p>千里眼は遠くを見、順風耳は遠くを聞き、媽祖とともに危難を察して人々を助ける護法です。</p>
+            </div>
+          </div>
+        </div></div>
+      </div>
+      <div class="gfloor" id="floor4f">
+        <div class="gfloor-head" id="floor4fHead" role="button" aria-expanded="false">
+          <img class="gfloor-line" src="assets/line9.svg" alt="">
+          <div class="gfloor-texts">
+            <p class="gfloor-rname">仏教諸尊</p>
+            <p class="gfloor-rsub">本館４階</p>
+          </div>
+          <img class="gfloor-chev" src="assets/expand-right.svg" alt="">
+        </div>
+        <div class="gfloor-body"><div class="gfloor-body-in">
+          <div class="f4-area">
+            <div class="f4-head h41">
+              <p class="god-catch">世の苦しみを聴く慈悲</p>
+              <h3 class="god-name">観世音菩薩</h3>
+            </div>
+            <img class="f4-photo p41" src="assets/maso0081.webp" alt="観世音菩薩">
+            <div class="f4-desc d41">
+              <p>観世音はサンスクリット Avalokiteśvara の漢訳名の一つで、大乗仏教の深い慈悲を表します。</p>
+              <p>観世音菩薩は人々の苦しみを聴き、必要に応じて救う慈悲の象徴です。</p>
+            </div>
+
+            <div class="f4-head h42">
+              <p class="god-catch">清浄無垢の仏母</p>
+              <h3 class="god-name">準提仏母菩薩</h3>
+            </div>
+            <img class="f4-photo p42" src="assets/maso0075.webp" alt="準提仏母菩薩">
+            <div class="f4-desc d42">
+              <p>準提の梵名は Cundī。清浄無垢を意味するとされ、準提仏母、七倶胝仏母とも呼ばれます。</p>
+              <p>準提仏母は密教の尊格で、多くの腕はさまざまな智慧と方法で人々を助けることを表します。</p>
+            </div>
+
+            <div class="f4-head h43">
+              <p class="god-catch">毒を守護の力へ変える明王</p>
+              <h3 class="god-name">孔雀明王菩薩</h3>
+            </div>
+            <img class="f4-photo p43" src="assets/maso0064.webp" alt="孔雀明王菩薩">
+            <div class="f4-desc d43">
+              <p>孔雀明王、梵名 Mahāmāyūrī は、忿怒相ではなく慈悲相を示す珍しい明王です。</p>
+              <p>伝説と由来</p>
+              <p>孔雀明王は孔雀が毒を食べる姿にちなみ、毒や病、災いを鎮める願いを表します。</p>
+            </div>
+
+            <div class="f4-head h44">
+              <p class="god-catch">最も苦しい場所へ赴く大願</p>
+              <h3 class="god-name">地蔵王菩薩</h3>
+            </div>
+            <img class="f4-photo p44" src="assets/maso0080.webp" alt="地蔵王菩薩">
+            <div class="f4-desc d44">
+              <p>地蔵、梵名 Kṣitigarbha は、大地のように受け止め、宝蔵のように功徳を宿す意味を持ちます。</p>
+              <p>地蔵王菩薩は苦しむ人々を救う大願で知られ、親への思いと亡き人の供養にも結びつきます。</p>
+            </div>
+
+            <div class="f4-head h45">
+              <p class="god-catch">寺院と仏法を守る将軍</p>
+              <h3 class="god-name">韋駄菩薩</h3>
+            </div>
+            <img class="f4-photo p45" src="assets/maso0072.webp" alt="韋駄菩薩">
+            <div class="f4-desc d45">
+              <p>韋駄菩薩、または韋駄天は、漢伝仏教寺院で甲冑を着け金剛杵を持つ護法として表されます。</p>
+              <p>伝説と由来</p>
+              <p>韋駄菩薩は甲冑をまとった仏教の護法で、寺院、僧団、仏法を守ります。</p>
+            </div>
+
+            <div class="f4-head h46">
+              <p class="god-catch">僧団の園を守る護法</p>
+              <h3 class="god-name">伽藍菩薩</h3>
+            </div>
+            <img class="f4-photo p46" src="assets/maso0069.webp" alt="伽藍菩薩">
+            <div class="f4-desc d46">
+              <p>「伽藍」は梵語 saṃghārāma に由来し、僧団が暮らし修行する園を意味します。伽藍菩薩は寺院を守る護法の総称です。</p>
+              <p>伽藍菩薩は寺院と僧団を守り、漢伝仏教では関羽もこの護法として祀られます。</p>
+            </div>
+
+            <div class="f4-head h47">
+              <p class="god-catch">十二大願で身心を癒やす仏</p>
+              <h3 class="god-name">薬師瑠璃光如来</h3>
+            </div>
+            <img class="f4-photo p47" src="assets/maso0065.webp" alt="薬師瑠璃光如来">
+            <div class="f4-desc d47">
+              <p>薬師如来は東方浄瑠璃世界の教主で、大医王仏、十二願王とも呼ばれます。</p>
+              <p>薬師如来は十二の大願で人々の病苦に寄り添い、身心の癒やしと澄んだ智慧を表します。</p>
+            </div>
+
+            <div class="f4-head h48">
+              <p class="god-catch">陽光の前を進む護法</p>
+              <h3 class="god-name">摩利支天菩薩</h3>
+            </div>
+            <img class="f4-photo p48" src="assets/maso0077.webp" alt="摩利支天菩薩">
+            <div class="f4-desc d48">
+              <p>摩利支天、梵名 Mārīcī は、光線や陽炎を意味する密教の光明守護尊です。</p>
+              <p>摩利支天は陽光に結びつく守護尊で、旅の安全、危難からの保護、障害の克服を願います。</p>
+            </div>
+          </div>
+        </div></div>
+      </div>
+      <div class="gfloor" id="floorTg">
+        <div class="gfloor-head" id="floorTgHead" role="button" aria-expanded="false">
+          <img class="gfloor-line" src="assets/line9.svg" alt="">
+          <div class="gfloor-texts">
+            <p class="gfloor-rname sm">道教諸神</p>
+            <p class="gfloor-rsub">天公廟</p>
+          </div>
+          <img class="gfloor-chev" src="assets/expand-right.svg" alt="">
+        </div>
+        <div class="gfloor-body"><div class="gfloor-body-in">
+          <div class="tg-area">
+            <div class="tg-head ht1">
+              <p class="god-catch">天公廟の主神</p>
+              <h3 class="god-name">玉皇大帝</h3>
+            </div>
+            <img class="tg-photo pt1" src="assets/maso0143.webp" alt="玉皇大帝">
+            <div class="tg-desc dt1">
+              <p>玉皇上帝とも呼ばれ、台湾では「天公」と尊称される、天界と天地の秩序を統べる最高神です。</p>
+              <p>2019年4月、東京媽祖廟代表が台南開基玉皇宮の玉帝前で五つの聖筊を得て、玉皇大帝、玉皇四殿下、玉皇三公主、南斗星君、北斗星君の五尊を東京へ分霊する許しを受けました。感染症流行で迎駕と建殿は遅れましたが、2022年に祖廟から台湾ヒノキの扁額「玉皇光澤」を受け、その後、凌霄宝殿への奉迎と安座が行われました。同宮初の五尊の海外分霊です。</p>
+            </div>
+
+            <div class="tg-head ht2">
+              <p class="god-catch">善悪を巡察し、邪を退け民を守る</p>
+              <h3 class="god-name">玉皇四殿下</h3>
+            </div>
+            <img class="tg-photo pt2" src="assets/maso0144.webp" alt="玉皇四殿下">
+            <div class="tg-desc dt2">
+              <p>玉皇四太子とも呼ばれ、台南開基玉皇宮の地域伝承では巡察と護民を担う重要な神です。</p>
+              <p>同宮沿革では、1624年頃、福建泉州からの移民が玉皇上帝と玉皇三公主の香火、玉皇四太子の木像を台湾へ携えました。1670年に台南で正式に建廟した時は「玉皇太子宮」と称し、四太子が信仰の中心でした。1800年の修廟後に開基玉皇宮へ改称し、「玉皇四殿下」と尊称されます。2019年、他の四尊とともに東京への分霊が認められました。これは地域宮廟の伝承で、道教全体に共通する系譜ではありません。</p>
+            </div>
+
+            <div class="tg-head ht3">
+              <p class="god-catch">天女信仰・衆生の守護</p>
+              <h3 class="god-name">玉皇三公主</h3>
+            </div>
+            <img class="tg-photo pt3" src="assets/maso0142.webp" alt="玉皇三公主">
+            <div class="tg-desc dt3">
+              <p>三公主娘、玉皇天女とも尊称され、開基玉皇宮で重要な陪祀神として祀られます。</p>
+              <p>同宮の地域沿革では、三公主の香火は玉皇上帝の香火と玉皇四太子像とともに、17世紀初頭に泉州移民によって台南へ迎えられました。1800年の修廟後に像が造られ、同宮の系譜となりました。台湾各地では異なる霊験譚や神格が発展しており、混同はできません。東京の三公主は台南開基玉皇宮の香脈を受け、2019年に五尊の一柱として分霊を認められました。</p>
+            </div>
+
+            <div class="tg-head ht4">
+              <p class="god-catch">南斗注生・福寿延長</p>
+              <h3 class="god-name">南斗星君</h3>
+            </div>
+            <img class="tg-photo pt4" src="assets/maso0145.webp" alt="南斗星君">
+            <div class="tg-desc dt4">
+              <p>北斗星君と対をなし、道教の星辰信仰で生命を司るとされる重要な神です。</p>
+              <p>南斗は六星からなり、道教儀礼では生命力、福禄、寿命と結びつきます。「南斗は生を記し、北斗は死を記す」という伝承は、両者が人の命籍を司ることを表します。天体観察にとどまらず、生命と善行を省みる宗教的象徴です。東京の南斗星君は玉皇大帝らとともに台南開基玉皇宮から分霊されました。</p>
+            </div>
+
+            <div class="tg-head ht5">
+              <p class="god-catch">災厄除け・命の守護</p>
+              <h3 class="god-name">北斗星君</h3>
+            </div>
+            <img class="tg-photo pt5" src="assets/maso0150.webp" alt="北斗星君">
+            <div class="tg-desc dt5">
+              <p>北斗七星を神格の基礎とし、道教では命籍、災厄、延命祈願と深く結びつく神です。</p>
+              <p>古代には北斗で方角と季節を知り、道教では七星を生命秩序を守る聖なる力と捉えました。「北斗は死を記し、南斗は生を記す」と対で語られますが、礼斗は単なる不死の祈願ではありません。星を礼拝し、経を誦し、善行を重ねて消災と延生を願います。東京の北斗星君も2019年に台南開基玉皇宮から分霊を認められた五尊の一柱です。</p>
+            </div>
+          </div>
+        </div></div>
+      </div>
+      <div class="gfloor" id="floorJg">
+        <div class="gfloor-head" id="floorJgHead" role="button" aria-expanded="false">
+          <img class="gfloor-line" src="assets/line9.svg" alt="">
+          <div class="gfloor-texts">
+            <p class="gfloor-rname sm">済公道場</p>
+            <p class="gfloor-rsub">別棟</p>
+          </div>
+          <img class="gfloor-chev" src="assets/expand-right.svg" alt="">
+        </div>
+        <div class="gfloor-body"><div class="gfloor-body-in">
+          <div class="jg-area">
+            <div class="jg-head hj1">
+              <p class="god-catch">濟公道場 · 東京濟佛慈悲道場主神</p>
+              <h3 class="god-name jg-name">濟公活佛</h3>
+            </div>
+            <img class="jg-photo pj1" src="assets/maso0184.webp" alt="濟公活佛">
+            <div class="jg-desc dj1">
+              <p>東京慈府慈悲寺は本堂の隣に位置し、活仏・慈公を祀っています。本堂2階にある慈公神社とは別のガイドツアー会場となります。</p>
+              <p>​</p>
+              <p>済公の伝説は、南宋時代の僧侶道基に由来する。道基は、ぼろぼろの帽子、壊れた扇子、型破りな宗教的慣習といったイメージで知られているが、物語の中ではしばしば困窮者を助け、悪を罰し、善を広めることから、「生きた仏、済公」という称号を得ている。公記録によると、東京道場は2023年頃に設立され、新北市淡水市の興天武聖寺の分寺であり、済公の金色の像と日本式の祠が安置されている。歓迎、開眼、および奉納の正確な日付は、両寺院からの確認待ちである。</p>
+            </div>
+
+            <div class="jg-head hj2">
+              <p class="god-catch">濟公道場 · 濟公道場陪祀神</p>
+              <h3 class="god-name jg-name">玉皇四殿下</h3>
+            </div>
+            <img class="jg-photo pj2" src="assets/maso0176.webp" alt="玉皇四殿下">
+            <div class="jg-desc dj2">
+              <p>東京にある済公慈悲寺では、玉皇大帝の四皇子が生き仏である済公の傍らに祀られており、天帝信仰と済公寺を結びつけている。</p>
+              <p>​</p>
+              <p>台南の開地玉皇寺の伝統では、第四皇子は巡回、民の保護、善行の奨励と結びついており、東京の天宮にも彼の霊の分派が祀られています。済公道寺は第四皇子がここにも祀られていることを公に認めていますが、この像が開地玉皇寺から直接運ばれてきたのか、淡水星天武聖寺を経由してきたのか、あるいは他の手続きを経てきたのかは、既存の情報では明確に示されていないため、独断で判断するのは適切ではありません。</p>
+            </div>
+
+            <div class="jg-head hj3">
+              <p class="god-catch">濟公道場 · 濟公道場陪祀神</p>
+              <h3 class="god-name">天上聖母・媽祖</h3>
+            </div>
+            <img class="jg-photo pj3" src="assets/maso0178.webp" alt="天上聖母・媽祖">
+            <div class="jg-desc dj3">
+              <p>媽祖は慈公寺において副神として祀られており、同寺と東京媽祖寺の信仰の中核を結びつける役割を果たしていた。</p>
+              <p>​</p>
+              <p>媽祖の伝説は、福建省梅州市の林茂娘に由来する。媽祖は、海で遭難した人々を救い、航海を守り、あらゆる生き物の祈りを聞き届けることで知られている。彼女への信仰は、移民や海上貿易を通じて台湾、日本、そして世界の他の地域へと広まった。東京媽祖廟の建立も、住職が媽祖から夢のお告げを受け、日本に寺院を建立することを誓ったという伝承に基づいている。済公寺には確かに媽祖が祀られているが、この媽祖の霊の特定の系統の具体的な起源は公には明確に記録されていないため、寺院自身による公式な説明が必要である。</p>
+            </div>
+          </div>
+        </div></div>
+      </div>
+      <img class="gfloor-line gods-floors-bottom" src="assets/line9.svg" alt="">
+    </div>
+
+    <nav class="gods-links">
+      <a href="about.html">東京媽祖廟について</a>
+      <a href="#">よくある質問</a>
+      <a href="#">アクセス</a>
+    </nav>
+
+    <!-- Footer (same as the homepage's, at the draft's position) -->
+    <footer class="footer">
+      <nav class="footer-list">
+        <div class="fgroup">
+          <h3>東京媽祖廟</h3>
+          <a href="about.html">東京媽祖廟について</a>
+          <a href="gods.html">神様たち</a>
+        </div>
+        <div class="fgroup">
+          <h3>お参り</h3>
+          <a href="#">境内案内</a>
+          <a href="#">参拝手順</a>
+          <a href="#">アクセス</a>
+          <a href="#">よくある質問</a>
+        </div>
+        <div class="fgroup">
+          <h3>ご祈願</h3>
+          <a href="#">光明灯</a>
+          <a href="#">縁結び</a>
+        </div>
+        <div class="fgroup">
+          <h3>年間行事</h3>
+        </div>
+      </nav>
+      <img class="footer-sns" src="assets/sns.svg" alt="SNS">
+      <p class="footer-copy">© 2026 東京媽祖廟</p>
+    </footer>
+
+  </main>
+
+</div>
+<script src="script.js"></script>
+</body>
+</html>
