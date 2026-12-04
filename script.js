@@ -291,10 +291,11 @@
   // and grows the canvas (see the .gods rule in style.css).
   // They start closed, and each works in any combination
   // with the others and with the 2F collapse above.
-  [['floor3f', 'floor3fHead', 'f3-open'],
+  var floorCfgs = [['floor3f', 'floor3fHead', 'f3-open'],
    ['floor4f', 'floor4fHead', 'f4-open'],
    ['floorTg', 'floorTgHead', 'tg-open'],
-   ['floorJg', 'floorJgHead', 'jg-open']].forEach(function (cfg) {
+   ['floorJg', 'floorJgHead', 'jg-open']];
+  floorCfgs.forEach(function (cfg) {
     var floor = document.getElementById(cfg[0]);
     var fHead = document.getElementById(cfg[1]);
     if (!floor || !fHead) return;
@@ -304,6 +305,26 @@
       fHead.setAttribute('aria-expanded', String(open));
     });
   });
+  // Arriving with a floor's hash (the homepage's 媽祖について
+  // link points at gods.html#floor3f) opens that floor: the
+  // floors start closed, so without this the jump would land
+  // on a collapsed row instead of the floor's gods. Opening a
+  // floor never moves its own top - only what is below it
+  // slides - so the browser's hash jump stays on target.
+  if (window.location.hash.length > 1) {
+    var target = document.getElementById(window.location.hash.slice(1));
+    var targetFloor = target && target.closest('.gfloor');
+    if (targetFloor && !targetFloor.classList.contains('open')) {
+      floorCfgs.forEach(function (cfg) {
+        if (cfg[0] === targetFloor.id) {
+          targetFloor.classList.add('open');
+          main.classList.add(cfg[2]);
+          document.getElementById(cfg[1]).setAttribute('aria-expanded', 'true');
+          targetFloor.scrollIntoView();
+        }
+      });
+    }
+  }
 })();
 
 // FAQ page: each question row toggles its answer. The motion
