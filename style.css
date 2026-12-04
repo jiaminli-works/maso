@@ -69,6 +69,7 @@ a{color:inherit;}
    transition, so adding the background, and dropping it on
    the way down, stay instant. */
 .nav.at-top{transition:transform .35s ease,background .35s ease;}
+.logo-h{margin:0;font-size:inherit;font-weight:inherit;line-height:1;display:flex;align-items:center;}
 .logo{
   font-family:'Yuji Boku', serif;
   font-size:calc(25 * var(--u));color:#be7568;
@@ -103,10 +104,19 @@ a{color:inherit;}
    strokes meet exactly in the middle. */
 body.menu-open .nav{pointer-events:none;}
 body.menu-open .nav.scrolled:not(.nav-hidden){background:transparent;}
-body.menu-open .nav .logo,
 body.menu-open .nav .nav-spacer{opacity:0;}
+/* The title stays while the menu is open (the user's
+   direction, 2026-12-04): it is not faded out with the
+   spacer, and it takes the accent colour so it stays
+   readable on the menu's cream ground even on the
+   on-dark pages, where it starts out cream. */
+body.menu-open .nav .logo{color:#be7568;}
 .nav .logo,.nav .nav-spacer{transition:opacity .3s ease;}
 body.menu-open .nav .menu-btn{pointer-events:auto;}
+/* The title is a working home link in every state (the
+   user's direction, 2026-12-04), including from the open
+   menu, so it takes pointer events there too. */
+body.menu-open .nav .logo{pointer-events:auto;}
 body.menu-open .menu-btn span:nth-child(1){
   transform:translateY(calc(round(calc(2 * var(--u)),1px) + round(calc(5 * var(--u)),1px))) rotate(45deg);
   background:var(--terra);
@@ -155,7 +165,12 @@ body.menu-open .menu-btn span:nth-child(3){
      visible bottom edge instead of below it. overflow-y:auto
      is the safety net for screens too short for the list. */
   height:100vh;height:100lvh;
-  padding-bottom:calc(100lvh - 100dvh);
+  /* The +20 units lift the whole content column (list and
+     SNS row alike) a touch higher, per the user's direction
+     on 2026-12-04; the nav's close button is not part of the
+     overlay and does not move. .menu-list's top margin drops
+     by the same 20 so the shift is uniform. */
+  padding-bottom:calc(100lvh - 100dvh + (20 * var(--u)));
   overflow-y:auto;
   /* Column layout: the list flows from the top and the SNS
      row is pushed to the bottom by its auto top margin, so
@@ -165,9 +180,7 @@ body.menu-open .menu-btn span:nth-child(3){
   display:flex;flex-direction:column;
   background:#fbf8f6;color:var(--terra);
   /* No tap highlight flash anywhere in the menu (the user's
-     request) - taps on the chevrons, links and close button
-     stay visually quiet. */
-  -webkit-tap-highlight-color:transparent;
+     request): the global * rule suppresses it. */
   /* The menu unfolds from the top (the user's request): the
      clip starts fully folded to the top edge and opens
      downward; closing folds it back up the same way, and the
@@ -184,7 +197,7 @@ body.menu-open .menu-btn span:nth-child(3){
 }
 .menu-overlay[hidden]{display:none;}
 .menu-list{
-  margin:calc(122 * var(--u)) 0 calc(48 * var(--u)) calc(20 * var(--u));
+  margin:calc(102 * var(--u)) 0 calc(48 * var(--u)) calc(20 * var(--u));
   width:calc(376 * var(--u));flex:none;
 }
 .menu-group{margin-top:calc(33 * var(--u));transition:margin-top .35s ease;}
@@ -199,6 +212,10 @@ body.menu-open .menu-btn span:nth-child(3){
   font-size:calc(22 * var(--u));font-weight:600;line-height:1.26;
 }
 .menu-group h3 a{color:inherit;text-decoration:none;}
+.menu-group h3 button{
+  display:block;width:100%;margin:0;padding:0;border:0;background:none;
+  font:inherit;color:inherit;text-align:left;cursor:pointer;appearance:none;
+}
 /* The draft's chevron vector points left; rotated and flipped
    it reads as the downward chevron shown in the design. Its
    centre sits on the heading text's visual centre line, and
@@ -692,6 +709,8 @@ body.menu-open .menu-btn span:nth-child(3){
 .gods-floor-top{
   position:absolute;top:calc(1377 * var(--u));left:calc(20 * var(--u));
   width:calc(362 * var(--u));height:calc(60 * var(--u));
+  margin:0;padding:0;border:0;background:none;appearance:none;
+  font:inherit;color:inherit;text-align:left;cursor:pointer;
 }
 .gods-floor-line{position:absolute;top:0;left:0;width:calc(362 * var(--u));}
 .gods-floor-name{
@@ -721,7 +740,6 @@ body.menu-open .menu-btn span:nth-child(3){
 }
 .god-lead{font-size:calc(15 * var(--u));font-weight:700;line-height:1.4;letter-spacing:calc(1.2 * var(--u));}
 .god-body{margin-top:calc(24 * var(--u));font-size:calc(14 * var(--u));line-height:1.7;}
-.god-line{position:absolute;left:calc(40 * var(--u));width:calc(200 * var(--u));}
 .god-tag{
   position:absolute;top:calc(4308 * var(--u));left:calc(40 * var(--u));
   font-size:calc(16 * var(--u));font-weight:500;color:var(--terra);
@@ -750,17 +768,22 @@ body.menu-open .menu-btn span:nth-child(3){
   position:absolute;top:calc(8120 * var(--u));left:calc(20 * var(--u));
   width:calc(362 * var(--u));
 }
-.gfloor-head{position:relative;height:calc(60 * var(--u));}
-#floor3fHead,#floor4fHead,#floorTgHead,#floorJgHead{cursor:pointer;-webkit-tap-highlight-color:transparent;}
+.gfloor-head{
+  position:relative;width:100%;height:calc(60 * var(--u));
+  margin:0;padding:0;border:0;background:none;appearance:none;
+  font:inherit;color:inherit;text-align:left;cursor:pointer;
+}
 .gfloor-line{position:absolute;top:0;left:0;width:calc(362 * var(--u));}
 .gods-floors-bottom{position:relative;}
 .gfloor-texts{
   position:absolute;top:calc(11 * var(--u));left:calc(20 * var(--u));
   color:var(--terra);letter-spacing:calc(1.2 * var(--u));
 }
-.gfloor-rname{font-size:calc(16 * var(--u));font-weight:700;line-height:1.2;}
-.gfloor-rname.sm{font-size:calc(15 * var(--u));}
-.gfloor-rsub{font-size:calc(14 * var(--u));font-weight:400;line-height:1.4;}
+.gfloor-rname{display:block;font-size:calc(15 * var(--u));font-weight:700;line-height:1.2;}
+.gfloor-rsub{display:block;font-size:calc(14 * var(--u));font-weight:400;line-height:1.4;}
+/* In the draft, the 天公廟 / 別棟 subs carry a slightly
+   tighter tracking than the other rows: 1.12, not 1.2. */
+.gfloor-rsub.sm{letter-spacing:calc(1.12 * var(--u));}
 .gfloor-chev{
   position:absolute;top:calc(18 * var(--u));left:calc(323 * var(--u));
   width:calc(24 * var(--u));height:calc(24 * var(--u));
@@ -877,7 +900,6 @@ body.menu-open .menu-btn span:nth-child(3){
    (8035 to 1352), keeping its clip edge a constant 85 above
    the menu's top. */
 .gods{transition:height .9s cubic-bezier(.65,0,.35,1);}
-.gods-floor-top{cursor:pointer;-webkit-tap-highlight-color:transparent;}
 .gods-floor-chev{transition:transform .5s ease;}
 .gods-floors,.gods-links,.gods .footer{transition:transform .9s cubic-bezier(.65,0,.35,1);}
 .gods-list{
@@ -890,7 +912,6 @@ body.menu-open .menu-btn span:nth-child(3){
 .gods.list-closed .god-head,
 .gods.list-closed .god-photo,
 .gods.list-closed .god-desc,
-.gods.list-closed .god-line,
 .gods.list-closed .god-tag{visibility:hidden;transition:visibility 0s .9s;}
 .gods.list-closed .gods-floor-chev{transform:rotate(-90deg);}
 .gods.list-closed .gods-floors{transform:translateY(calc(-6683 * var(--u)));}
@@ -947,7 +968,6 @@ body.menu-open .menu-btn span:nth-child(3){
   border:calc(1 * var(--u)) solid #be7568;color:#be7568;
   font-size:calc(14 * var(--u));font-weight:600;letter-spacing:calc(1.12 * var(--u));
   display:flex;align-items:center;justify-content:center;text-decoration:none;
-  -webkit-tap-highlight-color:transparent;
 }
 .access-line{position:absolute;left:calc(40 * var(--u));width:calc(200 * var(--u));}
 .access-line.l1{top:calc(1711 * var(--u));}
@@ -1205,3 +1225,234 @@ body.menu-open .menu-btn span:nth-child(3){
   text-decoration:underline;text-decoration-thickness:calc(1 * var(--u));text-underline-offset:calc(3 * var(--u));white-space:nowrap;
 }
 .komyo .footer{position:absolute;top:calc(3074 * var(--u));left:0;width:100%;margin-top:0;}
+
+/* Enmusubi page (enmusubi.html): the Figma 縁結び祈願 draft
+   (692:910, canvas 402 x 2751 of content - the draft frame is
+   5010 with trailing blank and a stray copyright text at
+   4121, neither reproduced). Same family as the Komyo page:
+   hero with the draft's own manual crop (the maso0160 image
+   at 178.17% x 119.4% of the frame, offset -29.43% / -14.4%,
+   kept as percentages), black-10% shade, hero title at 284
+   (the settled detail-page height; the draft's own is 350),
+   the staggered lead, and an intro whose drop cap is the
+   48-unit 「運」 (the opening 「 stays at body size, as
+   drawn). The long blank between the intro and the bottom
+   link is the draft's own - nothing is drawn there. The
+   bottom link's rendered text is 「光明灯」 (its layer name
+   says よくある質問; the rendered text is followed, as
+   before) and points to komyo.html. */
+.enmusubi{position:relative;height:calc(2751 * var(--u));}
+.enmusubi-hero{
+  position:absolute;top:0;left:0;
+  width:calc(402 * var(--u));height:calc(900 * var(--u));
+  overflow:hidden;
+}
+.enmusubi-hero img{
+  position:absolute;left:-29.43%;top:-14.4%;
+  width:178.17%;height:119.4%;max-width:none;
+}
+.enmusubi-hero-shade{position:absolute;inset:0;background:rgba(0,0,0,.1);}
+.enmusubi-hero-title{
+  position:absolute;top:calc(284 * var(--u));left:50%;transform:translateX(-50%);
+  width:calc(192 * var(--u));text-align:center;color:#fff;font-weight:700;
+}
+.enmusubi-hero-sub{font-size:calc(24 * var(--u));line-height:1;}
+.enmusubi-hero-main{margin-top:calc(8 * var(--u));font-size:calc(64 * var(--u));line-height:1;font-weight:700;}
+.enmusubi-lead{
+  position:absolute;top:calc(988 * var(--u));left:0;width:100%;
+  color:#be7568;font-size:calc(16 * var(--u));font-weight:700;line-height:1.7;letter-spacing:calc(1.28 * var(--u));
+}
+.enmusubi-lead-a{position:absolute;left:calc(93 * var(--u));}
+.enmusubi-lead-b{position:absolute;top:calc(31 * var(--u));left:calc(155 * var(--u));}
+.enmusubi-intro{
+  position:absolute;top:calc(1089 * var(--u));left:calc(20 * var(--u));
+  width:calc(362 * var(--u));color:#be7568;
+  font-size:calc(14 * var(--u));font-weight:500;line-height:1.7;letter-spacing:calc(1.12 * var(--u));
+}
+.enmusubi-intro .dropcap{font-size:calc(48 * var(--u));}
+.enmusubi-links{
+  position:absolute;top:calc(1796 * var(--u));left:50%;transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;
+}
+.enmusubi-links a{
+  font-size:calc(16 * var(--u));font-weight:700;color:var(--terra);
+  text-decoration:underline;text-decoration-thickness:calc(1 * var(--u));text-underline-offset:calc(3 * var(--u));white-space:nowrap;
+}
+.enmusubi .footer{position:absolute;top:calc(1938 * var(--u));left:0;width:100%;margin-top:0;}
+
+/* Annual events page (events.html): the Figma お知らせ
+   draft (692:943) - the frame is named お知らせ but its hero
+   title is 年間行事, and that is the page's subject (the
+   menu's solo 年間行事 link leads here). Content canvas
+   402 x 2508 (footer at 1695); the draft frame is 3343 with
+   a stray copyright text at 4121, neither reproduced. Hero
+   = IMG_9219 in the draft's own manual crop (223.53% x
+   149.8% of the frame, offset -28.29% / -11.38%),
+   black-10% shade, the single 64-unit title at 284 (the
+   settled detail-page height; the draft's own is 386). The
+   body is the draft's own placeholder text -
+   「コンテンツ / 準備中」 in two centred lines - with the
+   draft's blank kept below it. */
+.events{position:relative;height:calc(2508 * var(--u));}
+.events-hero{
+  position:absolute;top:0;left:0;
+  width:calc(402 * var(--u));height:calc(900 * var(--u));
+  overflow:hidden;
+}
+.events-hero img{
+  position:absolute;left:-28.29%;top:-11.38%;
+  width:223.53%;height:149.8%;max-width:none;
+}
+.events-hero-shade{position:absolute;inset:0;background:rgba(0,0,0,.1);}
+.events-hero-title{
+  position:absolute;top:calc(284 * var(--u));left:50%;transform:translateX(-50%);
+  text-align:center;color:#fff;font-size:calc(64 * var(--u));font-weight:700;line-height:1;white-space:nowrap;
+}
+.events-note{
+  position:absolute;top:calc(1133 * var(--u));left:50%;transform:translateX(-50%);
+  text-align:center;color:#be7568;
+  font-size:calc(14 * var(--u));font-weight:500;line-height:1.7;letter-spacing:calc(1.12 * var(--u));
+}
+.events .footer{position:absolute;top:calc(1695 * var(--u));left:0;width:100%;margin-top:0;}
+
+/* FAQ page (faq.html): the Figma よくある質問 draft
+   (692:959). The hero is the maso0158 photo (217.39% x
+   145.69% of the frame, offset -44.2% / -22.79%) plus the
+   black-10% shade - the draft also stacked a maso0090
+   layer under it, which the user said was a leftover they
+   forgot to delete, so it is not used; title at 284 (the settled
+   detail-page height; the draft's own is 343), its main
+   title on two lines as drawn （よくある / 質問）. Below the
+   intro the page is a FLOW list, not an absolute canvas:
+   each question is an accordion in the gods page's manner
+   (the answer's wrapper unfolds on a grid row, 0fr/1fr, .9s easeInOutCubic
+   and everything below slides in step; the chevron points
+   down while open and rotates to point right while closed;
+   items start CLOSED and open on tap, the user's direction
+   on 2026-12-04). Items 1-2 are the user's own
+   text; items 3-8 are the questions from the draft's memo
+   list (692:955) with answers drafted by Muse at the
+   user's request, awaiting the user's revision. The
+   draft's links trio sits after the list and the shared
+   footer after that (draft gaps: list-to-links as drawn on
+   the other pages, links-to-footer 125). The stray
+   copyright text (692:960) is not reproduced. The 1146
+   offset to the list is main's padding-top, NOT the list's
+   margin-top: a first-child margin collapses through main
+   (everything above the list is absolutely positioned) and
+   shoves the whole page down by the full offset, hero
+   included — that bug shipped on 2026-12-04 and was caught
+   on the user's screen; padding does not collapse. */
+.faq{position:relative;padding-top:calc(1146 * var(--u));}
+.faq-hero{
+  position:absolute;top:0;left:0;
+  width:calc(402 * var(--u));height:calc(900 * var(--u));
+  overflow:hidden;
+}
+.faq-hero img{
+  position:absolute;left:-44.2%;top:-22.79%;
+  width:217.39%;height:145.69%;max-width:none;
+}
+.faq-hero-shade{position:absolute;inset:0;background:rgba(0,0,0,.1);}
+.faq-hero-title{
+  position:absolute;top:calc(284 * var(--u));left:50%;transform:translateX(-50%);
+  width:calc(256 * var(--u));text-align:center;color:#fff;font-weight:700;
+}
+.faq-hero-sub{font-size:calc(24 * var(--u));line-height:1;}
+.faq-hero-main{margin-top:calc(8 * var(--u));font-size:calc(64 * var(--u));line-height:1;font-weight:700;}
+.faq-intro{
+  position:absolute;top:calc(982 * var(--u));left:50%;transform:translateX(-50%);
+  width:calc(200 * var(--u));text-align:center;color:#be7568;
+  font-size:calc(16 * var(--u));font-weight:700;line-height:1.7;letter-spacing:calc(1.28 * var(--u));
+}
+.faq-list{position:relative;}
+.faq-line{display:block;width:calc(362 * var(--u));margin-left:calc(20 * var(--u));}
+.faq-head{
+  display:flex;align-items:flex-start;width:100%;
+  padding:calc(14 * var(--u)) calc(40 * var(--u)) 0;
+  margin:0;border:0;background:none;appearance:none;
+  font:inherit;color:inherit;text-align:left;
+  cursor:pointer;
+}
+/* The question row never moves when an item toggles - the
+   gods page's accordion model: the header is fixed and only
+   what sits below it glides. So the closed state's balancing
+   air lives UNDER the answer wrapper, as the item's own
+   bottom padding: closed, the question (14 above it) is
+   centred between the divider lines by the matching 14
+   below; open, that padding is gone and the answer's own
+   spacing rules the layout. The padding transition runs on
+   the same curve as the answer's height animation, so the
+   blocks below slide in step instead of jumping. */
+.faq-item{transition:padding-bottom .9s cubic-bezier(.65,0,.35,1);}
+.faq-item.closed{padding-bottom:calc(14 * var(--u));}
+.faq-q{
+  flex:1;font-size:calc(13 * var(--u));font-weight:700;color:var(--terra);
+  line-height:1.4;letter-spacing:calc(1.2 * var(--u));
+}
+.faq-chev{
+  width:calc(24 * var(--u));height:calc(24 * var(--u));flex:none;
+  margin-left:calc(14 * var(--u));transition:transform .5s ease;
+}
+.faq-item.closed .faq-chev{transform:rotate(-90deg);}
+/* The answer unfolds on a grid row, 0fr to 1fr - the gods
+   page's floor-body mechanism, pure CSS. (It used to be a JS
+   px-height animation: the measured inline height fought the
+   class rule, so opening snapped and then crept - the jitter
+   the user flagged on 2026-12-04.) The grid item is the
+   padding-free .faq-a-in, exactly like gods' .gfloor-body-in:
+   a grid row cannot shrink below its item's own padding, so
+   with the answer's 14+23 padding on the item itself the
+   closed row stuck at 37 units and every answer stayed
+   half-visible (the user's report, 2026-12-04). */
+.faq-a-wrap{display:grid;grid-template-rows:1fr;transition:grid-template-rows .9s cubic-bezier(.65,0,.35,1);}
+.faq-item.closed .faq-a-wrap{grid-template-rows:0fr;}
+.faq-a-in{overflow:hidden;min-height:0;}
+.faq-a{
+  padding:calc(14 * var(--u)) calc(40 * var(--u)) calc(23 * var(--u));
+  font-size:calc(13 * var(--u));font-weight:500;color:#be7568;
+  line-height:1.25;letter-spacing:calc(1.04 * var(--u));
+}
+.faq-links{
+  margin-top:calc(150 * var(--u));
+  display:flex;flex-direction:column;align-items:center;gap:calc(26 * var(--u));
+}
+.faq-links a{
+  font-size:calc(16 * var(--u));font-weight:700;color:var(--terra);
+  text-decoration:underline;text-decoration-thickness:calc(1 * var(--u));text-underline-offset:calc(3 * var(--u));white-space:nowrap;
+}
+.faq .footer{margin-top:calc(125 * var(--u));}
+
+/* Detail pages: on load, the hero title rises in - the
+   homepage entrance's motion (24 up while fading in, 1.4s
+   on the same curve), the sub line leading and the main
+   title following it. The animation runs on the sub/main
+   children, never on the title container: the containers
+   centre themselves with translateX(-50%), which a
+   transform animation would override. The events page's
+   title is a single centred element, so it uses a centred
+   variant of the keyframes. */
+@keyframes hero-rise{
+  from{opacity:0;transform:translateY(calc(24 * var(--u)));}
+  to{opacity:1;transform:translateY(0);}
+}
+@keyframes hero-rise-c{
+  from{opacity:0;transform:translate(-50%,calc(24 * var(--u)));}
+  to{opacity:1;transform:translate(-50%,0);}
+}
+.about-hero-sub,.gods-hero-sub,.access-hero-sub,.grounds-hero-sub,
+.steps-hero-sub,.komyo-hero-sub,.enmusubi-hero-sub,.faq-hero-sub{
+  animation:hero-rise 1.4s cubic-bezier(.22,.61,.36,1) .1s both;
+}
+.about-hero-main,.gods-hero-main,.access-hero-main,.grounds-hero-main,
+.steps-hero-main,.komyo-hero-main,.enmusubi-hero-main,.faq-hero-main{
+  animation:hero-rise 1.4s cubic-bezier(.22,.61,.36,1) .3s both;
+}
+.events-hero-title{animation:hero-rise-c 1.4s cubic-bezier(.22,.61,.36,1) .1s both;}
+@media (prefers-reduced-motion: reduce){
+  .about-hero-sub,.gods-hero-sub,.access-hero-sub,.grounds-hero-sub,
+  .steps-hero-sub,.komyo-hero-sub,.enmusubi-hero-sub,.faq-hero-sub,
+  .about-hero-main,.gods-hero-main,.access-hero-main,.grounds-hero-main,
+  .steps-hero-main,.komyo-hero-main,.enmusubi-hero-main,.faq-hero-main,
+  .events-hero-title{animation:none;}
+}

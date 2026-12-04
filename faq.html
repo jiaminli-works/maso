@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>よくある質問 | 東京媽祖廟</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;500;600;700&family=Noto+Serif:wght@600&family=Yuji+Boku&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="page">
+
+  <!-- Navigation: over this page's dark hero photo the bar starts
+       out light (see .nav.on-dark in style.css) -->
+  <header class="nav on-dark" id="nav">
+    <button type="button" class="menu-btn" id="menuBtn" aria-label="メニューを開く">
+      <span></span><span></span><span></span>
+    </button>
+    <a class="logo" href="index.html">東京媽祖廟</a>
+    <span class="nav-spacer"></span>
+  </header>
+
+  <div class="menu-dim" id="menuDim"></div>
+
+  <!-- Menu overlay: the user's opened-menu design (Figma
+       692:794) - cream ground, terra text, chevron groups -->
+  <div class="menu-overlay" id="menuOverlay" hidden>
+    <nav class="menu-list" aria-label="メニュー">
+      <div class="menu-group">
+        <h3><button type="button" aria-expanded="true">東京媽祖廟<img class="menu-chev" src="assets/menu-chevron.svg" alt=""></button></h3>
+        <div class="menu-links"><div class="menu-links-in">
+          <a href="about.html">東京媽祖廟について</a>
+          <a href="gods.html">神様たち</a>
+          <a href="faq.html">よくある質問</a>
+          <a href="access.html">アクセス</a>
+        </div></div>
+      </div>
+      <div class="menu-group">
+        <h3><button type="button" aria-expanded="true">お参り<img class="menu-chev" src="assets/menu-chevron.svg" alt=""></button></h3>
+        <div class="menu-links"><div class="menu-links-in">
+          <a href="grounds.html">境内案内</a>
+          <a href="steps.html">参拝手順</a>
+        </div></div>
+      </div>
+      <div class="menu-group g3">
+        <h3><button type="button" aria-expanded="true">ご祈願<img class="menu-chev" src="assets/menu-chevron.svg" alt=""></button></h3>
+        <div class="menu-links"><div class="menu-links-in">
+          <a href="enmusubi.html">縁結び</a>
+          <a href="komyo.html">光明灯</a>
+        </div></div>
+      </div>
+      <div class="menu-group solo">
+        <h3><a href="events.html">年間行事</a></h3>
+      </div>
+    </nav>
+    <div class="menu-sns"><img src="assets/sns-menu.svg" alt="SNS"></div>
+  </div>
+
+    <!-- FAQ page: the Figma よくある質問 draft (692:959),
+       re-verified against the draft and re-implemented on
+       2026-12-04 (the user had deleted the draft's leftover
+       maso0090 hero layer in Figma itself; the hero is the
+       single maso0158 photo, its crop checked against the
+       draft's own hero screenshot). The hero title sits at
+       284, the settled detail-page height
+       (the draft's own is 343). Items 1-2 are the user's own
+       Q&A from the draft; items 3-8 are the questions from
+       the draft's memo list (692:955), with answers drafted
+       by Muse at the user's request - the last question was
+       cut off in the memo (開門の時間は) and is completed
+       as 開門の時間は何時ですか？. Every item is an
+       accordion in the gods page's manner; all items start
+       CLOSED and open on tap (the user's direction,
+       2026-12-04 - the draft drew the first two open). The
+       draft's hero also stacked a maso0090 layer under the
+       maso0158 photo; the user said that layer was a
+       leftover they forgot to delete, so only maso0158 is
+       used here. -->
+  <main class="faq">
+
+    <div class="faq-hero">
+      <img src="assets/maso0158.webp" alt="よくある質問">
+      <div class="faq-hero-shade"></div>
+    </div>
+    <div class="faq-hero-title">
+      <p class="faq-hero-sub">お参り</p>
+      <h1 class="faq-hero-main">よくある<br>質問</h1>
+    </div>
+    <div class="about-scroll" aria-hidden="true">
+      <img class="about-scroll-arrow" src="assets/scroll-arrow.svg" alt="">
+      <span class="about-scroll-text">SCROLL</span>
+    </div>
+
+    <div class="faq-intro">
+      <p>東京媽祖廟について</p>
+      <p>よく寄せられる質問を掲載しております。</p>
+    </div>
+
+    <div class="faq-list">
+
+      <div class="faq-item closed">
+        <img class="faq-line" src="assets/line9.svg" alt="">
+        <button type="button" class="faq-head" aria-expanded="false">
+          <span class="faq-q">誰でも自由に参拝できますか？</span>
+          <img class="faq-chev" src="assets/expand-faq.svg" alt="">
+        </button>
+        <div class="faq-a-wrap"><div class="faq-a-in"><p class="faq-a">・はじめてでも、ひとりでも、見学でも、気軽に回って見てください</p></div></div>
+      </div>
+
+      <div class="faq-item closed">
+        <img class="faq-line" src="assets/line9.svg" alt="">
+        <button type="button" class="faq-head" aria-expanded="false">
+          <span class="faq-q">お参りするときに、お賽銭は必要ですか？</span>
+          <img class="faq-chev" src="assets/expand-faq.svg" alt="">
+        </button>
+        <div class="faq-a-wrap"><div class="faq-a-in"><p class="faq-a">・お参りは無料です。</p></div></div>
+      </div>
+
+      <div class="faq-item closed">
+        <img class="faq-line" src="assets/line9.svg" alt="">
+        <button type="button" class="faq-head" aria-expanded="false">
+          <span class="faq-q">どのような願い事をすることができますか？</span>
+          <img class="faq-chev" src="assets/expand-faq.svg" alt="">
+        </button>
+        <div class="faq-a-wrap"><div class="faq-a-in"><p class="faq-a">・縁結びや家内安全、無病息災、商売繁盛など、さまざまな願い事を祈願できます。詳しくは受付でご相談ください。</p></div></div>
+      </div>
+
+      <div class="faq-item closed">
+        <img class="faq-line" src="assets/line9.svg" alt="">
+        <button type="button" class="faq-head" aria-expanded="false">
+          <span class="faq-q">おみくじやお守りを購入できますか？</span>
+          <img class="faq-chev" src="assets/expand-faq.svg" alt="">
+        </button>
+        <div class="faq-a-wrap"><div class="faq-a-in"><p class="faq-a">・はい、受付でお求めいただけます。お守りやおみくじの種類は、時期によって変わります。</p></div></div>
+      </div>
+
+      <div class="faq-item closed">
+        <img class="faq-line" src="assets/line9.svg" alt="">
+        <button type="button" class="faq-head" aria-expanded="false">
+          <span class="faq-q">どのような行事が行われますか？</span>
+          <img class="faq-chev" src="assets/expand-faq.svg" alt="">
+        </button>
+        <div class="faq-a-wrap"><div class="faq-a-in"><p class="faq-a">・媽祖様のご生誕祭など、旧暦に合わせた行事を年間を通して行っています。</p></div></div>
+      </div>
+
+      <div class="faq-item closed">
+        <img class="faq-line" src="assets/line9.svg" alt="">
+        <button type="button" class="faq-head" aria-expanded="false">
+          <span class="faq-q">写真や動画を撮影してもいいですか？</span>
+          <img class="faq-chev" src="assets/expand-faq.svg" alt="">
+        </button>
+        <div class="faq-a-wrap"><div class="faq-a-in"><p class="faq-a">・境内での撮影は可能ですが、参拝中の方への配慮をお願いします。祈願中の撮影はご遠慮ください。</p></div></div>
+      </div>
+
+      <div class="faq-item closed">
+        <img class="faq-line" src="assets/line9.svg" alt="">
+        <button type="button" class="faq-head" aria-expanded="false">
+          <span class="faq-q">車椅子やベビーカーでも参拝できますか？</span>
+          <img class="faq-chev" src="assets/expand-faq.svg" alt="">
+        </button>
+        <div class="faq-a-wrap"><div class="faq-a-in"><p class="faq-a">・はい、参拝できます。段差のある場所ではスタッフがお手伝いしますので、お声がけください。</p></div></div>
+      </div>
+
+      <div class="faq-item closed">
+        <img class="faq-line" src="assets/line9.svg" alt="">
+        <button type="button" class="faq-head" aria-expanded="false">
+          <span class="faq-q">開門の時間は何時ですか？</span>
+          <img class="faq-chev" src="assets/expand-faq.svg" alt="">
+        </button>
+        <div class="faq-a-wrap"><div class="faq-a-in"><p class="faq-a">・開門は午前9時、閉門は午後5時30分です。</p></div></div>
+      </div>
+
+      <img class="faq-line" src="assets/line9.svg" alt="">
+
+    </div>
+
+    <nav class="faq-links" aria-label="関連ページ">
+      <a href="gods.html">神様たち</a>
+      <a href="about.html">東京媽祖廟</a>
+      <a href="access.html">アクセス</a>
+    </nav>
+
+    <footer class="footer">
+      <nav class="footer-list" aria-label="フッター">
+        <div class="fgroup">
+          <h3>東京媽祖廟</h3>
+          <a href="about.html">東京媽祖廟について</a>
+          <a href="gods.html">神様たち</a>
+        </div>
+        <div class="fgroup">
+          <h3>お参り</h3>
+          <a href="grounds.html">境内案内</a>
+          <a href="steps.html">参拝手順</a>
+          <a href="access.html">アクセス</a>
+          <a href="faq.html">よくある質問</a>
+        </div>
+        <div class="fgroup">
+          <h3>ご祈願</h3>
+          <a href="komyo.html">光明灯</a>
+          <a href="enmusubi.html">縁結び</a>
+        </div>
+        <div class="fgroup">
+          <h3>年間行事</h3>
+        </div>
+      </nav>
+      <img class="footer-sns" src="assets/sns.svg" alt="SNS">
+      <p class="footer-copy">© 2026 東京媽祖廟</p>
+    </footer>
+
+  </main>
+
+</div>
+<script src="script.js"></script>
+</body>
+</html>

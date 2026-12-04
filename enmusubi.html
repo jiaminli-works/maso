@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>縁結び | 東京媽祖廟</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;500;600;700&family=Noto+Serif:wght@600&family=Yuji+Boku&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="page">
+
+  <!-- Navigation: over this page's dark hero photo the bar starts
+       out light (see .nav.on-dark in style.css) -->
+  <header class="nav on-dark" id="nav">
+    <button type="button" class="menu-btn" id="menuBtn" aria-label="メニューを開く">
+      <span></span><span></span><span></span>
+    </button>
+    <a class="logo" href="index.html">東京媽祖廟</a>
+    <span class="nav-spacer"></span>
+  </header>
+
+  <div class="menu-dim" id="menuDim"></div>
+
+  <!-- Menu overlay: the user's opened-menu design (Figma
+       692:794) - cream ground, terra text, chevron groups -->
+  <div class="menu-overlay" id="menuOverlay" hidden>
+    <nav class="menu-list" aria-label="メニュー">
+      <div class="menu-group">
+        <h3><button type="button" aria-expanded="true">東京媽祖廟<img class="menu-chev" src="assets/menu-chevron.svg" alt=""></button></h3>
+        <div class="menu-links"><div class="menu-links-in">
+          <a href="about.html">東京媽祖廟について</a>
+          <a href="gods.html">神様たち</a>
+          <a href="faq.html">よくある質問</a>
+          <a href="access.html">アクセス</a>
+        </div></div>
+      </div>
+      <div class="menu-group">
+        <h3><button type="button" aria-expanded="true">お参り<img class="menu-chev" src="assets/menu-chevron.svg" alt=""></button></h3>
+        <div class="menu-links"><div class="menu-links-in">
+          <a href="grounds.html">境内案内</a>
+          <a href="steps.html">参拝手順</a>
+        </div></div>
+      </div>
+      <div class="menu-group g3">
+        <h3><button type="button" aria-expanded="true">ご祈願<img class="menu-chev" src="assets/menu-chevron.svg" alt=""></button></h3>
+        <div class="menu-links"><div class="menu-links-in">
+          <a href="enmusubi.html">縁結び</a>
+          <a href="komyo.html">光明灯</a>
+        </div></div>
+      </div>
+      <div class="menu-group solo">
+        <h3><a href="events.html">年間行事</a></h3>
+      </div>
+    </nav>
+    <div class="menu-sns"><img src="assets/sns-menu.svg" alt="SNS"></div>
+  </div>
+
+    <!-- Enmusubi page: the Figma 縁結び祈願 draft (692:910) at
+       its own coordinates - content canvas 402 x 2751 (the
+       draft frame runs to 5010 with trailing blank and a
+       stray copyright text, neither reproduced). The hero
+       title sits at 284, the settled detail-page height
+       (the draft's own is 350). The long blank between the
+       intro and the bottom link is the draft's own. -->
+  <main class="enmusubi">
+
+    <div class="enmusubi-hero">
+      <img src="assets/maso0160.webp" alt="縁結び">
+      <div class="enmusubi-hero-shade"></div>
+    </div>
+    <div class="enmusubi-hero-title">
+      <p class="enmusubi-hero-sub">ご祈願</p>
+      <h1 class="enmusubi-hero-main">縁結び</h1>
+    </div>
+    <div class="about-scroll" aria-hidden="true">
+      <img class="about-scroll-arrow" src="assets/scroll-arrow.svg" alt="">
+      <span class="about-scroll-text">SCROLL</span>
+    </div>
+
+    <div class="enmusubi-lead">
+      <p class="enmusubi-lead-a">赤い糸の神様に、</p>
+      <p class="enmusubi-lead-b">ご縁をお願いする。</p>
+    </div>
+
+    <p class="enmusubi-intro">「<span class="dropcap">運</span>命の赤い糸」の由来となった縁結びの神様・月下老人に、良いご縁を祈る祈願です。初めての方も、流れに沿って進めば大丈夫。東京で、本場の縁結びを体験できます。</p>
+
+    <nav class="enmusubi-links" aria-label="関連ページ">
+      <a href="komyo.html">光明灯</a>
+    </nav>
+
+    <footer class="footer">
+      <nav class="footer-list" aria-label="フッター">
+        <div class="fgroup">
+          <h3>東京媽祖廟</h3>
+          <a href="about.html">東京媽祖廟について</a>
+          <a href="gods.html">神様たち</a>
+        </div>
+        <div class="fgroup">
+          <h3>お参り</h3>
+          <a href="grounds.html">境内案内</a>
+          <a href="steps.html">参拝手順</a>
+          <a href="access.html">アクセス</a>
+          <a href="faq.html">よくある質問</a>
+        </div>
+        <div class="fgroup">
+          <h3>ご祈願</h3>
+          <a href="komyo.html">光明灯</a>
+          <a href="enmusubi.html">縁結び</a>
+        </div>
+        <div class="fgroup">
+          <h3>年間行事</h3>
+        </div>
+      </nav>
+      <img class="footer-sns" src="assets/sns.svg" alt="SNS">
+      <p class="footer-copy">© 2026 東京媽祖廟</p>
+    </footer>
+
+  </main>
+
+</div>
+<script src="script.js"></script>
+</body>
+</html>

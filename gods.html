@@ -15,7 +15,7 @@
   <!-- Navigation: over this page's dark hero photo the bar starts
        out light (see .nav.on-dark in style.css) -->
   <header class="nav on-dark" id="nav">
-    <button class="menu-btn" id="menuBtn" aria-label="メニューを開く">
+    <button type="button" class="menu-btn" id="menuBtn" aria-label="メニューを開く">
       <span></span><span></span><span></span>
     </button>
     <a class="logo" href="index.html">東京媽祖廟</a>
@@ -27,32 +27,32 @@
   <!-- Menu overlay: the user's opened-menu design (Figma
        692:794) - cream ground, terra text, chevron groups -->
   <div class="menu-overlay" id="menuOverlay" hidden>
-    <nav class="menu-list">
+    <nav class="menu-list" aria-label="メニュー">
       <div class="menu-group">
-        <h3>東京媽祖廟<img class="menu-chev" src="assets/menu-chevron.svg" alt=""></h3>
+        <h3><button type="button" aria-expanded="true">東京媽祖廟<img class="menu-chev" src="assets/menu-chevron.svg" alt=""></button></h3>
         <div class="menu-links"><div class="menu-links-in">
           <a href="about.html">東京媽祖廟について</a>
           <a href="gods.html">神様たち</a>
-          <a href="#">よくある質問</a>
+          <a href="faq.html">よくある質問</a>
           <a href="access.html">アクセス</a>
         </div></div>
       </div>
       <div class="menu-group">
-        <h3>お参り<img class="menu-chev" src="assets/menu-chevron.svg" alt=""></h3>
+        <h3><button type="button" aria-expanded="true">お参り<img class="menu-chev" src="assets/menu-chevron.svg" alt=""></button></h3>
         <div class="menu-links"><div class="menu-links-in">
           <a href="grounds.html">境内案内</a>
           <a href="steps.html">参拝手順</a>
         </div></div>
       </div>
       <div class="menu-group g3">
-        <h3>ご祈願<img class="menu-chev" src="assets/menu-chevron.svg" alt=""></h3>
+        <h3><button type="button" aria-expanded="true">ご祈願<img class="menu-chev" src="assets/menu-chevron.svg" alt=""></button></h3>
         <div class="menu-links"><div class="menu-links-in">
-          <a href="#">縁結び</a>
+          <a href="enmusubi.html">縁結び</a>
           <a href="komyo.html">光明灯</a>
         </div></div>
       </div>
       <div class="menu-group solo">
-        <h3><a href="#">年間行事</a></h3>
+        <h3><a href="events.html">年間行事</a></h3>
       </div>
     </nav>
     <div class="menu-sns"><img src="assets/sns-menu.svg" alt="SNS"></div>
@@ -90,11 +90,11 @@
     </div>
 
     <!-- Floor header for the list below (2F gods) -->
-    <div class="gods-floor-top">
+    <button type="button" class="gods-floor-top" aria-expanded="true">
       <img class="gods-floor-line" src="assets/line9.svg" alt="">
-      <p class="gods-floor-name">民間信仰の神々<span class="gods-floor-sub">本館２階</span></p>
+      <span class="gods-floor-name">民間信仰の神々<span class="gods-floor-sub">本館２階</span></span>
       <img class="gods-floor-chev" src="assets/expand-down.svg" alt="">
-    </div>
+    </button>
 
     <!-- The nine gods of the 2nd floor (in the .gods-list
          wrapper whose height is the floor header's collapse
@@ -139,7 +139,7 @@
       <p class="god-lead">月下老人（ユエシアラオレン）、略して月老（ユエラオ）は、運命の人と赤い糸で結んでくれる、台湾・中国の「縁結びの神様」。</p>
       <p class="god-body">結婚や人との縁を司り、月老の赤い糸は人と人とのつながりを表します。東京の月下老人は、台湾・台北の霞海城隍廟から分霊されました。</p>
     </div>
-    <a class="god-tag" href="#">東京媽祖廟・縁結び</a>
+    <a class="god-tag" href="enmusubi.html">東京媽祖廟・縁結び</a>
 
     <div class="god-head gh5">
       <p class="god-catch">黒虎に乗る玄壇元帥</p>
@@ -198,14 +198,14 @@
          headers open their god lists underneath them -->
     <div class="gods-floors">
       <div class="gfloor" id="floor3f">
-        <div class="gfloor-head" id="floor3fHead" role="button" aria-expanded="false">
+        <button type="button" class="gfloor-head" id="floor3fHead" aria-expanded="false">
           <img class="gfloor-line" src="assets/line9.svg" alt="">
-          <div class="gfloor-texts">
-            <p class="gfloor-rname">媽祖殿</p>
-            <p class="gfloor-rsub">本館３階</p>
-          </div>
+          <span class="gfloor-texts">
+            <span class="gfloor-rname">媽祖殿</span>
+            <span class="gfloor-rsub">本館３階</span>
+          </span>
           <img class="gfloor-chev" src="assets/expand-right.svg" alt="">
-        </div>
+        </button>
         <div class="gfloor-body"><div class="gfloor-body-in">
           <div class="f3-area">
             <div class="f3-head fh1">
@@ -272,14 +272,14 @@
         </div></div>
       </div>
       <div class="gfloor" id="floor4f">
-        <div class="gfloor-head" id="floor4fHead" role="button" aria-expanded="false">
+        <button type="button" class="gfloor-head" id="floor4fHead" aria-expanded="false">
           <img class="gfloor-line" src="assets/line9.svg" alt="">
-          <div class="gfloor-texts">
-            <p class="gfloor-rname">仏教諸尊</p>
-            <p class="gfloor-rsub">本館４階</p>
-          </div>
+          <span class="gfloor-texts">
+            <span class="gfloor-rname">仏教諸尊</span>
+            <span class="gfloor-rsub">本館４階</span>
+          </span>
           <img class="gfloor-chev" src="assets/expand-right.svg" alt="">
-        </div>
+        </button>
         <div class="gfloor-body"><div class="gfloor-body-in">
           <div class="f4-area">
             <div class="f4-head h41">
@@ -367,14 +367,14 @@
         </div></div>
       </div>
       <div class="gfloor" id="floorTg">
-        <div class="gfloor-head" id="floorTgHead" role="button" aria-expanded="false">
+        <button type="button" class="gfloor-head" id="floorTgHead" aria-expanded="false">
           <img class="gfloor-line" src="assets/line9.svg" alt="">
-          <div class="gfloor-texts">
-            <p class="gfloor-rname sm">道教諸神</p>
-            <p class="gfloor-rsub">天公廟</p>
-          </div>
+          <span class="gfloor-texts">
+            <span class="gfloor-rname">道教諸神</span>
+            <span class="gfloor-rsub sm">天公廟</span>
+          </span>
           <img class="gfloor-chev" src="assets/expand-right.svg" alt="">
-        </div>
+        </button>
         <div class="gfloor-body"><div class="gfloor-body-in">
           <div class="tg-area">
             <div class="tg-head ht1">
@@ -430,14 +430,14 @@
         </div></div>
       </div>
       <div class="gfloor" id="floorJg">
-        <div class="gfloor-head" id="floorJgHead" role="button" aria-expanded="false">
+        <button type="button" class="gfloor-head" id="floorJgHead" aria-expanded="false">
           <img class="gfloor-line" src="assets/line9.svg" alt="">
-          <div class="gfloor-texts">
-            <p class="gfloor-rname sm">済公道場</p>
-            <p class="gfloor-rsub">別棟</p>
-          </div>
+          <span class="gfloor-texts">
+            <span class="gfloor-rname">済公道場</span>
+            <span class="gfloor-rsub sm">別棟</span>
+          </span>
           <img class="gfloor-chev" src="assets/expand-right.svg" alt="">
-        </div>
+        </button>
         <div class="gfloor-body"><div class="gfloor-body-in">
           <div class="jg-area">
             <div class="jg-head hj1">
@@ -478,15 +478,15 @@
       <img class="gfloor-line gods-floors-bottom" src="assets/line9.svg" alt="">
     </div>
 
-    <nav class="gods-links">
+    <nav class="gods-links" aria-label="関連ページ">
       <a href="about.html">東京媽祖廟について</a>
-      <a href="#">よくある質問</a>
+      <a href="faq.html">よくある質問</a>
       <a href="access.html">アクセス</a>
     </nav>
 
     <!-- Footer (same as the homepage's, at the draft's position) -->
     <footer class="footer">
-      <nav class="footer-list">
+      <nav class="footer-list" aria-label="フッター">
         <div class="fgroup">
           <h3>東京媽祖廟</h3>
           <a href="about.html">東京媽祖廟について</a>
@@ -497,12 +497,12 @@
           <a href="grounds.html">境内案内</a>
           <a href="steps.html">参拝手順</a>
           <a href="access.html">アクセス</a>
-          <a href="#">よくある質問</a>
+          <a href="faq.html">よくある質問</a>
         </div>
         <div class="fgroup">
           <h3>ご祈願</h3>
           <a href="komyo.html">光明灯</a>
-          <a href="#">縁結び</a>
+          <a href="enmusubi.html">縁結び</a>
         </div>
         <div class="fgroup">
           <h3>年間行事</h3>

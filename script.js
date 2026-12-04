@@ -1,19 +1,24 @@
-// Real visible viewport height, published as the CSS length
-// --app-h on the root element. 100dvh under-reports the visible
-// height on some phones and in-app browsers - on the user's
-// iPhone 16e the concept cards came out small and narrow, with
-// the Mazu section peeking in below them - so card C's pin and
-// its sticky offset use this measured height instead (see
-// .card-c-pin in style.css), with 100dvh as the pre-JS fallback.
-// Re-measured when the width changes (rotation, a real resize);
-// browser toolbars showing/hiding only change the height, and
+// Full-screen height, published as the CSS length --app-h on
+// the root element. Cards B-D size their frames and their type
+// from this height (via --uy in style.css), and the design
+// reference - the desktop emulator - has no browser toolbars,
+// so the basis is the LARGE viewport height (toolbars hidden),
+// not the visible one: measured from the visible height, the
+// type came out about 10% small on the user's iPhone 16e,
+// where Safari's URL bar eats into the view. The measure uses
+// a 100lvh probe element, with screen.height as the fallback
+// for browsers without lvh units. Re-measured only when the
+// width changes (rotation, a real resize); browser toolbars
+// showing/hiding change only the visible height, and
 // re-measuring then would resize the cards mid-scroll.
 (function () {
   var root = document.documentElement;
+  var probe = document.createElement('div');
+  probe.style.cssText = 'position:fixed;left:0;top:0;width:0;height:100lvh;visibility:hidden;pointer-events:none;';
+  document.body.appendChild(probe);
   var lastWidth = 0;
   function measure() {
-    var vv = window.visualViewport;
-    var h = (vv && Math.abs(vv.scale - 1) < 0.01) ? vv.height : window.innerHeight;
+    var h = probe.getBoundingClientRect().height || window.screen.height || window.innerHeight;
     root.style.setProperty('--app-h', Math.round(h) + 'px');
     lastWidth = window.innerWidth;
   }
@@ -118,7 +123,7 @@
   // The lone heading has no chevron and no list, so it is
   // skipped - its own link takes the tap instead.
   overlay.querySelectorAll('.menu-group').forEach(function (group) {
-    var head = group.querySelector('h3');
+    var head = group.querySelector('h3 button');
     if (!head || !group.querySelector('.menu-chev')) return;
     head.setAttribute('aria-expanded', String(!group.classList.contains('closed')));
     head.addEventListener('click', function () {
@@ -271,7 +276,6 @@
   var main = document.querySelector('.gods');
   var head = document.querySelector('.gods-floor-top');
   if (!main || !head) return;
-  head.setAttribute('role', 'button');
   head.setAttribute('aria-expanded', 'true');
   head.addEventListener('click', function () {
     var closed = main.classList.toggle('list-closed');
@@ -298,6 +302,28 @@
       var open = floor.classList.toggle('open');
       main.classList.toggle(cfg[2], open);
       fHead.setAttribute('aria-expanded', String(open));
+    });
+  });
+})();
+
+// FAQ page: each question row toggles its answer. The motion
+// is pure CSS - the answer wrapper unfolds on a grid row
+// (0fr/1fr, the gods page's floor-body mechanism; see
+// .faq-a-wrap in style.css) so the items, links and footer
+// below slide in step, and the chevron rotates to point
+// right while the item is closed. This script only toggles
+// the class: an earlier version drove the height from JS
+// with measured px values, which fought the class rule and
+// jittered on open (the user's report, 2026-12-04). Items
+// start closed and open on tap (the user's direction).
+(function () {
+  var items = document.querySelectorAll('.faq-item');
+  if (!items.length) return;
+  items.forEach(function (item) {
+    var head = item.querySelector('.faq-head');
+    head.addEventListener('click', function () {
+      var closed = item.classList.toggle('closed');
+      head.setAttribute('aria-expanded', String(!closed));
     });
   });
 })();
