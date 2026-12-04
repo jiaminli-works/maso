@@ -10,6 +10,20 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+
+  <!-- Entry loader (2026-12-04, the user's design): a cream
+       screen showing only the dragon emblem and a progress
+       bar under it. The emblem sits at EXACTLY card A's
+       ornament position (top 378.76 units, centred, same size
+       and .5 opacity - the geometry is derived in style.css),
+       so when the loader fades away the page's own ornament
+       is already in that spot and nothing jumps. Homepage
+       only; driven by the loader code in script.js. -->
+  <div class="loader" id="loader" aria-hidden="true">
+    <img class="loader-emblem" src="assets/roof-ornament.webp" alt="">
+    <div class="loader-bar"><span class="loader-fill"></span></div>
+  </div>
+
 <div class="page">
 
   <!-- Navigation -->
@@ -58,20 +72,23 @@
   </div>
 
   <!-- Concept cards (2026-12-03 redesign: no hero, four cards;
-       the photo-switch card is now card C). They page with
-       native CSS scroll snapping (proximity - a gentle settle,
-       not a lock): every card is a snap point (see style.css). -->
+       the photo-switch card is now card C). Scrolling is fully
+       native; the whole-card feel comes from the soft settle
+       in script.js (a gentle glide after a stop near a card
+       edge, from card B down). Card A left the card system on
+       2026-12-04 and is a plain flow section. -->
   <section class="concept">
 
-    <!-- Card A -->
-    <div class="card card-a">
-      <div class="card-stage">
+    <!-- Card A: not a card since 2026-12-04 (the user's
+         direction) - an ordinary flow section, no 900-unit
+         frame, no stage, no snap point. See .card-a in
+         style.css. -->
+    <div class="card-a">
       <p class="card-a-lead">線香の香りが<br>神様と人の距離を<br>そっと近づけてくれる</p>
       <img class="card-line" src="assets/line15.svg" alt="">
       <p class="card-a-body">仏様も、道教の神様も<br>海の守り神の媽祖様も<br>さまざまな神様が集う<br>台湾式の祈りの場所</p>
       <span class="card-a-ornament"><img src="assets/roof-ornament.webp" alt=""></span>
       <img class="card-a-img" src="assets/maso0090.webp" alt="金の彫刻">
-      </div>
     </div>
 
     <!-- Card B -->

@@ -9,7 +9,7 @@
    was previously set only on the menu and accordion heads,
    which keep their own now-redundant declarations). */
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
-html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-snap-type:y proximity;}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
 body{
   font-family:var(--serif);
   background:var(--cream);
@@ -257,23 +257,19 @@ body.menu-open .menu-btn span:nth-child(3){
    of wide, short screens; the width unit alone left cards
    taller or shorter than the screen. The scrolling sections
    below need no --uy: their heights are content, not frame.)
-   Card A's distance from the nav is carried by card A's own
-   content - its text group (lead, line, text and ornament)
-   sat 60 units lower inside the card than the draft until
-   2026-12-04, when the user moved the whole group 20 back
-   up as one block; it now sits 40 below the draft (see
-   .card-a-lead). */
+   Card A is no longer a card at all (2026-12-04, the user's
+   direction): its content is an ordinary flow section on the
+   width unit alone, like the sections below - see .card-a. */
 .concept{--uy:calc(var(--app-h, 100dvh) / 900);}
-/* Native CSS scroll snapping pages the cards (the user's
-   choice on 2026-12-04, replacing the script-driven paging):
-   cards A, B and D and card C's pin wrapper are the page's
-   only snap points - the snapping reaches no further than
-   card D's top (the user: the Mazu section's top used to be
-   a snap point too, removed the same day), so a scroll
-   settles gently on a whole card and everything from the
-   Mazu section down scrolls freely. Proximity (not
-   mandatory; the user tried mandatory and went back). */
-.card-a, .card-b, .card-d, .card-c-pin{scroll-snap-align:start;}
+/* The cards used to page with native CSS scroll snapping
+   (the user's choice earlier on 2026-12-04), but iOS Safari's
+   snap implementation brakes flick momentum near snap points
+   and made scrolling feel dry and sticky (the user's
+   report), so snapping is GONE. The whole-card feel is now
+   the soft settle in script.js: fully native scrolling, and
+   only after a stop near a card edge (from card B down -
+   card A is out of the system) does the page glide the last
+   stretch into place. No snap CSS remains anywhere. */
 /* A card is the draft's full 402x900 frame, mapped onto the
    screen by the two units; its design canvas (.card-stage,
    the same frame) fills it exactly and carries all of the
@@ -289,20 +285,99 @@ body.menu-open .menu-btn span:nth-child(3){
 }
 /* Card C sits in its pin wrapper (see .card-c-pin below); the
    stage itself is unchanged. */
+/* Card A is an ordinary flow section (2026-12-04, the user's
+   direction: not made as a card, not bound by the 900-unit
+   frame): its blocks stack in document order with margins on
+   the width unit, exactly like the scrolling sections below,
+   and the section is as tall as its content. The spacings
+   reproduce the positions the user settled in the card
+   version (lead at 150, line at 252, body at 270, ornament
+   at 409, photo at 483 of 900), so at the design's own
+   aspect the layout is unchanged; on any other screen it
+   simply flows. No snap point, no --uy. (Font sizes are the
+   draft's scaled by 0.9 - lead 20 to 18, body 16 to 14.4,
+   letter-spacing with them - at the user's direction on
+   2026-12-04: the text felt a bit too big.) */
+.card-a{padding-top:calc(150 * var(--u));}
 .card-a-lead{
-  position:absolute;top:calc(150 * var(--uy));left:0;
-  width:100%;white-space:nowrap;color:#be7568;
-  font-size:calc(20 * var(--uy));font-weight:700;line-height:1.4;letter-spacing:calc(3.2 * var(--uy));text-align:center;
+  /* padding-left compensates the letter-spacing: spacing is
+     added after the last glyph too, so centred text would
+     otherwise sit half a spacing (1.6 units) left of centre -
+     the slight leftward drift the user spotted on 2026-12-04. */
+  padding-left:calc(2.88 * var(--u));
+  white-space:nowrap;color:#be7568;
+  font-size:calc(18 * var(--u));font-weight:700;line-height:1.4;letter-spacing:calc(2.88 * var(--u));text-align:center;
 }
 .card-line{
-  position:absolute;top:calc(252 * var(--uy));left:calc(191 * var(--u));
+  display:block;margin:calc(13 * var(--u)) auto 0;
   width:calc(20 * var(--u));
 }
 .card-a-body{
-  position:absolute;top:calc(270 * var(--uy));left:0;
-  width:100%;white-space:nowrap;
-  font-size:calc(16 * var(--uy));line-height:1.6;text-align:center;
+  margin-top:calc(10 * var(--u));
+  white-space:nowrap;
+  font-size:calc(14.4 * var(--u));line-height:1.6;text-align:center;
 }
+/* Card A's reveal (2026-12-04, the user's direction): the lead
+   and the body rise gently from below and fade in when card A
+   appears - a slow, ceremonial entrance for a temple site.
+   script.js arms the section (.armed) and adds .in when it is
+   at least 30% visible; the body follows the lead by .35s.
+   Without JS nothing is hidden. The reset happens only once
+   the section has fully left the viewport, so the fade-out
+   is never seen and scrolling back replays the entrance. */
+.card-a.armed .card-a-lead,
+.card-a.armed .card-a-body{
+  opacity:0;transform:translateY(calc(24 * var(--u)));
+}
+.card-a.armed .card-a-lead{
+  transition:opacity 1.2s ease,transform 1.2s cubic-bezier(.22,.61,.36,1);
+}
+.card-a.armed .card-a-body{
+  transition:opacity 1.2s ease .35s,transform 1.2s cubic-bezier(.22,.61,.36,1) .35s;
+}
+.card-a.armed.in .card-a-lead,
+.card-a.armed.in .card-a-body{
+  opacity:1;transform:translateY(0);
+}
+@media (prefers-reduced-motion: reduce){
+  .card-a.armed .card-a-lead,
+  .card-a.armed .card-a-body{opacity:1;transform:none;transition:none;}
+}
+/* Entry loader (homepage only, 2026-12-04, the user's design):
+   a fixed cream screen - the page's own background colour -
+   showing only the dragon emblem and a slim progress bar
+   below it. The emblem's geometry reproduces card A's
+   ornament EXACTLY, so the loader can fade away over the
+   already-positioned page ornament with no jump: centred,
+   width 67.36, height 34.72, opacity .5, and its top at
+   378.76 units - which is card A's flow offset (padding 150
+   + lead 75.6 + line margin 13 + line 2 + body margin 10 +
+   body 92.16 + ornament margin 36). The bar's top is the
+   emblem's bottom (413.48) + a 30-unit gap. While the loader
+   is up, script.js holds the page scroll-locked at the top
+   (html.is-loading) so the two emblems stay registered. */
+.loader{
+  position:fixed;inset:0;z-index:200;background:var(--cream);
+  transition:opacity .7s ease;
+}
+.loader.done{opacity:0;pointer-events:none;}
+.loader-emblem{
+  position:absolute;top:calc(378.76 * var(--u));left:50%;
+  transform:translateX(-50%);
+  width:calc(67.36 * var(--u));height:calc(34.72 * var(--u));opacity:.5;
+}
+.loader-bar{
+  position:absolute;top:calc(443.48 * var(--u));left:50%;
+  transform:translateX(-50%);
+  width:calc(120 * var(--u));height:calc(2 * var(--u));
+  border-radius:calc(1 * var(--u));
+  background:rgba(190,117,104,.25);overflow:hidden;
+}
+.loader-fill{
+  display:block;height:100%;background:#be7568;
+  transform:scaleX(0);transform-origin:left center;
+}
+html.is-loading,html.is-loading body{overflow:hidden;}
 .card-a-ornament{
   /* The draft's small roof swash, replaced on 2026-12-04 by
      the user's own dragon emblem (the PNG they added to the
@@ -313,22 +388,23 @@ body.menu-open .menu-btn span:nth-child(3){
      the old ornament's place and height (top 409, height
      34.72 on the width unit); its width follows the emblem's
      own aspect (1684 x 868), centred. */
-  position:absolute;top:calc(409 * var(--uy));left:50%;
+  display:block;margin:calc(36 * var(--u)) auto 0;
   width:calc(67.36 * var(--u));height:calc(34.72 * var(--u));
-  opacity:.5;transform:translateX(-50%);
+  opacity:.5;
 }
 .card-a-ornament img{width:100%;height:100%;}
 /* Card A's bottom photo (maso0090): the draft's fill mode is Fill
    (verified by pixel comparison against the Figma screenshot) -
-   the portrait original is stretched into the 402x417 slot. The
-   slot's HEIGHT sits on the width unit, not --uy (the user's
-   second方案, 2026-12-04): the slot keeps the design's aspect
-   ratio on every device, so Fill never distorts the photo; only
-   its top follows --uy. On tall screens a sliver of card may
-   show below the photo, on short ones the stage clips it -
-   it is a bottom-bleed photo either way. */
+   the portrait original is stretched into the 402x417 slot.
+   In flow now (card A stopped being a card on 2026-12-04):
+   full width, height on the width unit, so the slot keeps the
+   design's aspect ratio on every device and Fill never
+   distorts the photo. (As a card it hung from the frame's
+   height unit and wider-than-design phones clipped ~35px off
+   its bottom - the squat-rectangle report that ended the
+   card treatment.) */
 .card-a-img{
-  position:absolute;top:calc(503 * var(--uy));left:0;
+  display:block;margin-top:calc(45 * var(--u));
   width:calc(402 * var(--u));height:calc(417 * var(--u));object-fit:fill;
 }
 .card-dots{
@@ -340,6 +416,19 @@ body.menu-open .menu-btn span:nth-child(3){
   background:#be7568;opacity:.5;
 }
 .card-dots .dot.active{opacity:1;}
+/* When a soft settle lands on a card, that card's active dot
+   plays a springy scale bounce - the user's requested pairing
+   for the settle (2026-12-04), a hint of which of the three
+   cards you are on. script.js adds .ping to the row on
+   arrival and removes it again so the next settle replays. */
+@keyframes dot-ping{
+  0%{transform:scale(1);}
+  35%{transform:scale(1.7);}
+  55%{transform:scale(.8);}
+  75%{transform:scale(1.25);}
+  100%{transform:scale(1);}
+}
+.card-dots.ping .dot.active{animation:dot-ping .65s ease-out;}
 /* Card C's two photos: the slot itself (.card-c-media) gives
    them their position and size; this only takes them out of
    the flow. */
@@ -464,7 +553,11 @@ body.menu-open .menu-btn span:nth-child(3){
    two had to be separated (the menu's new rules broke the
    footer's layout), so the footer has its own class carrying
    the original styling. */
-.fgroup h3{font-size:calc(30 * var(--u));font-weight:600;line-height:1.26;margin-bottom:calc(10 * var(--u));}
+/* Heading size follows the opened menu's group headings (22),
+   at the user's direction on 2026-12-04 - the draft's 30 felt
+   too big. The footer links were already the menu's link size
+   (16), and the copy line has no menu counterpart. */
+.fgroup h3{font-size:calc(22 * var(--u));font-weight:600;line-height:1.26;margin-bottom:calc(10 * var(--u));}
 .fgroup a{
   display:block;font-size:calc(16 * var(--u));font-weight:500;width:fit-content;
   text-decoration:underline;text-decoration-thickness:calc(1 * var(--u));text-underline-offset:calc(3 * var(--u));margin-top:calc(8 * var(--u));

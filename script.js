@@ -176,6 +176,177 @@
   update();
 })();
 
+// Soft settle (2026-12-04): replaces CSS scroll snapping, which
+// ate the flick momentum on iOS Safari and made scrolling feel
+// dry/sticky (the user's report). Nothing here touches the
+// gesture itself: scrolling is fully native, and only once it
+// has come to a complete stop does this check whether the page
+// stopped near a card edge - within 50% of a screen - and, if
+// so, glide the remaining distance with a native smooth
+// scroll. The effect starts at card B (the user's direction):
+// the targets are the tops of card B, card C's pin wrapper and
+// card D, and while the viewport top is still inside card A
+// (above card B's top) nothing ever settles - card A stays
+// completely free. A touch cancels a pending settle, and the
+// settle never runs while the menu is open. When a settle
+// lands, the landed card's active progress dot plays the
+// dot-ping bounce (see style.css) - the user's requested
+// pairing, a hint of which of the three cards you are on.
+(function () {
+  if (!document.querySelector('.card-b')) return; // homepage only
+  var timer = null;
+  var settling = false;
+  var rows = document.querySelectorAll('.card-dots');
+  var watch = null;
+  function stopWatch() { if (watch) { clearInterval(watch); watch = null; } }
+  function ping(idx) {
+    var row = rows[idx];
+    if (!row) return;
+    row.classList.remove('ping');
+    void row.offsetWidth; // restart the animation
+    row.classList.add('ping');
+    row.addEventListener('animationend', function () {
+      row.classList.remove('ping');
+    }, { once: true });
+  }
+  function watchArrival(target, idx) {
+    stopWatch();
+    var tries = 0;
+    watch = setInterval(function () {
+      tries++;
+      var arrived = Math.abs(window.scrollY - target) < 3;
+      if (arrived || tries > 24) {
+        stopWatch();
+        if (arrived) ping(idx);
+      }
+    }, 50);
+  }
+  function targets() {
+    var list = [];
+    var sels = ['.card-b', '.card-c-pin', '.card-d'];
+    for (var i = 0; i < sels.length; i++) {
+      var el = document.querySelector(sels[i]);
+      if (el) list.push(el.getBoundingClientRect().top + window.scrollY);
+    }
+    return list.sort(function (a, b) { return a - b; });
+  }
+  function settle() {
+    timer = null;
+    if (settling) return;
+    if (document.body.classList.contains('menu-open')) return;
+    var list = targets();
+    if (!list.length) return;
+    var y = window.scrollY;
+    if (y < list[0] - 1) return; // still in card A: free scroll
+    var best = null;
+    var bestIdx = -1;
+    var bestDist = Infinity;
+    for (var i = 0; i < list.length; i++) {
+      var d = Math.abs(list[i] - y);
+      if (d < bestDist) { bestDist = d; best = list[i]; bestIdx = i; }
+    }
+    if (best === null || bestDist < 2 || bestDist > window.innerHeight * 0.50) return;
+    settling = true;
+    window.scrollTo({ top: best, behavior: 'smooth' });
+    watchArrival(best, bestIdx);
+    setTimeout(function () { settling = false; }, 650);
+  }
+  window.addEventListener('scroll', function () {
+    if (settling) return;
+    if (timer) clearTimeout(timer);
+    timer = setTimeout(settle, 140);
+  }, { passive: true });
+  window.addEventListener('touchstart', function () {
+    if (timer) { clearTimeout(timer); timer = null; }
+    stopWatch();
+  }, { passive: true });
+})();
+
+// Entry loader (homepage only, 2026-12-04): the cream screen
+// with the dragon emblem and progress bar (see .loader in
+// style.css). The bar eases toward 90% over ~1.6s; once the
+// page has fully loaded and at least ~1.15s have passed, it
+// completes to 100%, the loader fades (dispatching
+// 'maso-loaded' as the fade starts, which releases card A's
+// reveal so the text rises while the loader lifts), and the
+// node is removed. Scroll is locked at the top meanwhile so
+// the loader emblem stays registered with card A's ornament.
+(function () {
+  var loader = document.getElementById('loader');
+  if (!loader) return;
+  var fill = loader.querySelector('.loader-fill');
+  var root = document.documentElement;
+  root.classList.add('is-loading');
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  window.scrollTo(0, 0);
+  var pageLoaded = document.readyState === 'complete';
+  window.addEventListener('load', function () { pageLoaded = true; });
+  var start = null;
+  var completeFrom = null;
+  var completeStart = 0;
+  var finished = false;
+  function finish() {
+    if (finished) return;
+    finished = true;
+    loader.classList.add('done');
+    root.classList.remove('is-loading');
+    window.dispatchEvent(new Event('maso-loaded'));
+    setTimeout(function () {
+      if (loader.parentNode) loader.parentNode.removeChild(loader);
+    }, 800);
+  }
+  function frame(ts) {
+    if (finished) return;
+    if (!start) start = ts;
+    var t = (ts - start) / 1000;
+    var p = 0.9 * (1 - Math.pow(1 - Math.min(t / 1.6, 1), 3));
+    if (completeFrom === null && pageLoaded && t >= 1.15) {
+      completeFrom = p;
+      completeStart = t;
+    }
+    if (completeFrom !== null) {
+      var k = Math.min((t - completeStart) / 0.3, 1);
+      p = completeFrom + (1 - completeFrom) * k;
+      if (k >= 1) {
+        fill.style.transform = 'scaleX(1)';
+        finish();
+        return;
+      }
+    }
+    fill.style.transform = 'scaleX(' + p + ')';
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+
+// Card A's reveal: the lead and body rise and fade in when
+// card A appears (see .card-a.armed in style.css). The hidden
+// start state only exists once this code arms the section, so
+// no-JS or no-IntersectionObserver still shows the text. When
+// the entry loader is present, arming waits for its
+// 'maso-loaded' event so the entrance is not spent hidden
+// underneath the loader.
+(function () {
+  var a = document.querySelector('.card-a');
+  if (!a) return;
+  if (!('IntersectionObserver' in window)) return;
+  function start() {
+    a.classList.add('armed');
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.intersectionRatio >= 0.3) a.classList.add('in');
+        else if (!e.isIntersecting) a.classList.remove('in');
+      });
+    }, { threshold: [0, 0.3] });
+    io.observe(a);
+  }
+  if (document.getElementById('loader')) {
+    window.addEventListener('maso-loaded', start, { once: true });
+  } else {
+    start();
+  }
+})();
+
 // Gods page: the floor header （民間信仰の神々 本館２階, with the
 // chevron at its right) is an accordion button for the gods
 // list under it. Tapping it folds the list away; the blocks
