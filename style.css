@@ -143,15 +143,20 @@ body.menu-open .menu-btn span:nth-child(3){
    stays in the footer). */
 .menu-overlay{
   position:fixed;inset:0;z-index:50;
-  /* Height is the DYNAMIC viewport height, not just inset:0:
-     on iPhone Safari a fixed inset:0 box takes the layout
-     viewport's height, which is taller than the visible area
-     while the toolbars show - the menu's bottom (the SNS
-     icons) sat below the visible area, unreachable because
-     the open menu locks page scroll. 100dvh tracks the
-     visible height; overflow-y:auto is the safety net for
-     screens too short for the whole list. */
-  height:100dvh;overflow-y:auto;
+  /* Coverage vs content height (split since 2026-12-04): the
+     BOX is the LARGE viewport height (100lvh), so the cream
+     ground reaches the very bottom of the layout viewport -
+     with 100dvh the strip behind iPhone Safari's bottom URL
+     bar stayed uncovered and the dim layer showed through
+     there. The CONTENT stays inside the visible height via
+     padding-bottom of (100lvh - 100dvh): with border-box
+     sizing the flex column's working area is exactly the
+     dynamic viewport, so the SNS row still lands on the
+     visible bottom edge instead of below it. overflow-y:auto
+     is the safety net for screens too short for the list. */
+  height:100vh;height:100lvh;
+  padding-bottom:calc(100lvh - 100dvh);
+  overflow-y:auto;
   /* Column layout: the list flows from the top and the SNS
      row is pushed to the bottom by its auto top margin, so
      on short screens the SNS follows the list instead of
@@ -317,67 +322,6 @@ body.menu-open .menu-btn span:nth-child(3){
   white-space:nowrap;
   font-size:calc(14.4 * var(--u));line-height:1.6;text-align:center;
 }
-/* Card A's reveal (2026-12-04, the user's direction): the lead
-   and the body rise gently from below and fade in when card A
-   appears - a slow, ceremonial entrance for a temple site.
-   script.js arms the section (.armed) and adds .in when it is
-   at least 30% visible; the body follows the lead by .35s.
-   Without JS nothing is hidden. The reset happens only once
-   the section has fully left the viewport, so the fade-out
-   is never seen and scrolling back replays the entrance. */
-.card-a.armed .card-a-lead,
-.card-a.armed .card-a-body{
-  opacity:0;transform:translateY(calc(24 * var(--u)));
-}
-.card-a.armed .card-a-lead{
-  transition:opacity 1.2s ease,transform 1.2s cubic-bezier(.22,.61,.36,1);
-}
-.card-a.armed .card-a-body{
-  transition:opacity 1.2s ease .35s,transform 1.2s cubic-bezier(.22,.61,.36,1) .35s;
-}
-.card-a.armed.in .card-a-lead,
-.card-a.armed.in .card-a-body{
-  opacity:1;transform:translateY(0);
-}
-@media (prefers-reduced-motion: reduce){
-  .card-a.armed .card-a-lead,
-  .card-a.armed .card-a-body{opacity:1;transform:none;transition:none;}
-}
-/* Entry loader (homepage only, 2026-12-04, the user's design):
-   a fixed cream screen - the page's own background colour -
-   showing only the dragon emblem and a slim progress bar
-   below it. The emblem's geometry reproduces card A's
-   ornament EXACTLY, so the loader can fade away over the
-   already-positioned page ornament with no jump: centred,
-   width 67.36, height 34.72, opacity .5, and its top at
-   378.76 units - which is card A's flow offset (padding 150
-   + lead 75.6 + line margin 13 + line 2 + body margin 10 +
-   body 92.16 + ornament margin 36). The bar's top is the
-   emblem's bottom (413.48) + a 30-unit gap. While the loader
-   is up, script.js holds the page scroll-locked at the top
-   (html.is-loading) so the two emblems stay registered. */
-.loader{
-  position:fixed;inset:0;z-index:200;background:var(--cream);
-  transition:opacity .7s ease;
-}
-.loader.done{opacity:0;pointer-events:none;}
-.loader-emblem{
-  position:absolute;top:calc(378.76 * var(--u));left:50%;
-  transform:translateX(-50%);
-  width:calc(67.36 * var(--u));height:calc(34.72 * var(--u));opacity:.5;
-}
-.loader-bar{
-  position:absolute;top:calc(443.48 * var(--u));left:50%;
-  transform:translateX(-50%);
-  width:calc(120 * var(--u));height:calc(2 * var(--u));
-  border-radius:calc(1 * var(--u));
-  background:rgba(190,117,104,.25);overflow:hidden;
-}
-.loader-fill{
-  display:block;height:100%;background:#be7568;
-  transform:scaleX(0);transform-origin:left center;
-}
-html.is-loading,html.is-loading body{overflow:hidden;}
 .card-a-ornament{
   /* The draft's small roof swash, replaced on 2026-12-04 by
      the user's own dragon emblem (the PNG they added to the

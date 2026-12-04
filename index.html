@@ -8,21 +8,148 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;500;600;700&family=Yuji+Boku&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<style>
+/* Entry loader (homepage only, 2026-12-04): these
+   rules are deliberately INLINE and self-contained - literal
+   colours and sizes spelled out as (100vw / 402), the page
+   unit - so the loader renders correctly even if style.css
+   has not arrived or is stale on the viewing device. The
+   driver script is inline too, right after the loader div. */
+.loader{
+  position:fixed;inset:0;z-index:200;background:#f8f2ed;
+  transition:opacity .7s ease;
+  /* No-script failsafe: whatever happens to the driver, the
+     overlay fades itself away after 4s so it can never trap
+     the page. In the normal run the script finishes at ~1.5s
+     and removes the node long before this triggers. */
+  animation:loader-failsafe .7s ease 4s forwards;
+}
+@keyframes loader-failsafe{to{opacity:0;visibility:hidden;}}
+.loader.done{opacity:0;pointer-events:none;}
+.loader-emblem{
+  position:absolute;top:calc(378.76 * (100vw / 402));left:50%;
+  transform:translateX(-50%);
+  width:calc(67.36 * (100vw / 402));height:calc(34.72 * (100vw / 402));
+  opacity:.5;
+  /* The emblem fades in gently (to its resting .5) over 1s. */
+  animation:loader-emblem-in 1s ease .15s both;
+}
+@keyframes loader-emblem-in{from{opacity:0;}to{opacity:.5;}}
+.loader-bar{
+  position:absolute;top:calc(431.48 * (100vw / 402));left:50%;
+  transform:translateX(-50%);
+  width:calc(120 * (100vw / 402));height:calc(2 * (100vw / 402));
+  border-radius:calc(1 * (100vw / 402));
+  background:rgba(190,117,104,.25);overflow:hidden;
+}
+.loader-fill{
+  display:block;height:100%;background:#be7568;
+  transform:scaleX(0);transform-origin:left center;
+}
+html.is-loading,html.is-loading body{overflow:hidden;}
+/* Card A's entrance (2026-12-04): while the loader is up
+   (html.pre-enter) card A's lead and body wait hidden and
+   lowered; when the loader finishes, the driver swaps in
+   html.entered and the texts rise and fade in slowly - the
+   lead first, the body following - as the veil lifts. A CSS
+   failsafe (5s) forces the texts visible if the driver
+   somehow never finishes; without JS nothing is hidden. */
+html.pre-enter .card-a-lead,
+html.pre-enter .card-a-body{
+  opacity:0;transform:translateY(calc(24 * (100vw / 402)));
+  animation:card-a-failsafe .8s ease 5s forwards;
+}
+@keyframes card-a-failsafe{to{opacity:1;transform:none;}}
+html.entered .card-a-lead{
+  opacity:1;transform:none;
+  transition:opacity 1.4s ease .1s,transform 1.4s cubic-bezier(.22,.61,.36,1) .1s;
+}
+html.entered .card-a-body{
+  opacity:1;transform:none;
+  transition:opacity 1.4s ease .5s,transform 1.4s cubic-bezier(.22,.61,.36,1) .5s;
+}
+@media (prefers-reduced-motion: reduce){
+  html.pre-enter .card-a-lead,
+  html.pre-enter .card-a-body{opacity:1;transform:none;animation:none;}
+  html.entered .card-a-lead,
+  html.entered .card-a-body{transition:none;}
+}
+</style>
+<noscript><style>.loader{display:none;}</style></noscript>
 </head>
 <body>
 
-  <!-- Entry loader (2026-12-04, the user's design): a cream
-       screen showing only the dragon emblem and a progress
-       bar under it. The emblem sits at EXACTLY card A's
-       ornament position (top 378.76 units, centred, same size
-       and .5 opacity - the geometry is derived in style.css),
-       so when the loader fades away the page's own ornament
-       is already in that spot and nothing jumps. Homepage
-       only; driven by the loader code in script.js. -->
+  <!-- Entry loader (2026-12-04, built step by step): a cream
+       screen with the dragon emblem above a slim progress
+       bar. The emblem reproduces card A's ornament geometry
+       exactly (top 378.76 units, 67.36 x 34.72, opacity .5),
+       so when the loader fades, the page's own ornament is
+       already in that spot. The emblem fades in; the bar
+       sits 18 units under it (top 431.48). Self-contained:
+       the styles are in
+       the <style> block in <head>, the driver is the inline
+       script right below. -->
   <div class="loader" id="loader" aria-hidden="true">
     <img class="loader-emblem" src="assets/roof-ornament.webp" alt="">
     <div class="loader-bar"><span class="loader-fill"></span></div>
   </div>
+  <script>
+  // Entry loader driver: the bar eases toward 90% over ~2.1s;
+  // once the page has fully loaded and at least ~1.5s have
+  // passed, it completes to 100% over .4s, the loader fades
+  // and the node is removed. Scroll is locked meanwhile, and
+  // finishing swaps html.pre-enter for html.entered, which
+  // releases card A's entrance (see the <style> block).
+  (function () {
+    var loader = document.getElementById('loader');
+    if (!loader) return;
+    var fill = loader.querySelector('.loader-fill');
+    var root = document.documentElement;
+    root.classList.add('is-loading');
+    root.classList.add('pre-enter');
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+    window.scrollTo(0, 0);
+    var pageLoaded = document.readyState === 'complete';
+    window.addEventListener('load', function () { pageLoaded = true; });
+    var start = null;
+    var completeFrom = null;
+    var completeStart = 0;
+    var finished = false;
+    function finish() {
+      if (finished) return;
+      finished = true;
+      loader.classList.add('done');
+      root.classList.remove('is-loading');
+      root.classList.remove('pre-enter');
+      root.classList.add('entered');
+      setTimeout(function () {
+        if (loader.parentNode) loader.parentNode.removeChild(loader);
+      }, 800);
+    }
+    function frame(ts) {
+      if (finished) return;
+      if (!start) start = ts;
+      var t = (ts - start) / 1000;
+      var p = 0.9 * (1 - Math.pow(1 - Math.min(t / 2.1, 1), 3));
+      if (completeFrom === null && pageLoaded && t >= 1.5) {
+        completeFrom = p;
+        completeStart = t;
+      }
+      if (completeFrom !== null) {
+        var k = Math.min((t - completeStart) / 0.4, 1);
+        p = completeFrom + (1 - completeFrom) * k;
+        if (k >= 1) {
+          fill.style.transform = 'scaleX(1)';
+          finish();
+          return;
+        }
+      }
+      fill.style.transform = 'scaleX(' + p + ')';
+      requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  })();
+  </script>
 
 <div class="page">
 
