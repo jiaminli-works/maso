@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>アクセス | 東京媽祖廟</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;500;600;700&family=Noto+Serif:wght@600&family=Yuji+Boku&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="page">
+
+  <!-- Navigation: over this page's dark hero photo the bar starts
+       out light (see .nav.on-dark in style.css) -->
+  <header class="nav on-dark" id="nav">
+    <button class="menu-btn" id="menuBtn" aria-label="メニューを開く">
+      <span></span><span></span><span></span>
+    </button>
+    <a class="logo" href="index.html">東京媽祖廟</a>
+    <span class="nav-spacer"></span>
+  </header>
+
+  <div class="menu-dim" id="menuDim"></div>
+
+  <!-- Menu overlay: the user's opened-menu design (Figma
+       692:794) - cream ground, terra text, chevron groups -->
+  <div class="menu-overlay" id="menuOverlay" hidden>
+    <nav class="menu-list">
+      <div class="menu-group">
+        <h3>東京媽祖廟<img class="menu-chev" src="assets/menu-chevron.svg" alt=""></h3>
+        <div class="menu-links"><div class="menu-links-in">
+          <a href="about.html">東京媽祖廟について</a>
+          <a href="gods.html">神様たち</a>
+          <a href="#">よくある質問</a>
+          <a href="access.html">アクセス</a>
+        </div></div>
+      </div>
+      <div class="menu-group">
+        <h3>お参り<img class="menu-chev" src="assets/menu-chevron.svg" alt=""></h3>
+        <div class="menu-links"><div class="menu-links-in">
+          <a href="grounds.html">境内案内</a>
+          <a href="steps.html">参拝手順</a>
+        </div></div>
+      </div>
+      <div class="menu-group g3">
+        <h3>ご祈願<img class="menu-chev" src="assets/menu-chevron.svg" alt=""></h3>
+        <div class="menu-links"><div class="menu-links-in">
+          <a href="#">縁結び</a>
+          <a href="komyo.html">光明灯</a>
+        </div></div>
+      </div>
+      <div class="menu-group solo">
+        <h3><a href="#">年間行事</a></h3>
+      </div>
+    </nav>
+    <div class="menu-sns"><img src="assets/sns-menu.svg" alt="SNS"></div>
+  </div>
+
+    <!-- Access page: one tall canvas at the draft's coordinates
+       (402 wide; the content runs 3716 tall - the Figma frame
+       is 4099 with trailing blank space and a stray
+       cream-on-cream (c) text below the footer, neither
+       reproduced; the footer's own (c) is the real one).
+       Every block sits at its Figma position. The hero title
+       sits at 284, the height the user settled for the About
+       and Gods hero titles on 2026-12-04 (the draft's own
+       title sits at 346, their pre-adjustment height). -->
+  <main class="access">
+
+    <div class="access-hero">
+      <img src="assets/maso0088.webp" alt="金の彫刻">
+      <div class="access-hero-shade"></div>
+    </div>
+    <div class="access-hero-title">
+      <p class="access-hero-sub">お参り</p>
+      <h1 class="access-hero-main">アクセス</h1>
+    </div>
+    <div class="about-scroll" aria-hidden="true">
+      <img class="about-scroll-arrow" src="assets/scroll-arrow.svg" alt="">
+      <span class="about-scroll-text">SCROLL</span>
+    </div>
+
+    <p class="access-lead">新宿・百人町、<br>多様な文化が行き交う街へ。<br>東京媽祖廟までの道のりを、<br>ご案内します。</p>
+
+    <img class="access-map" src="assets/access-map.webp" alt="東京媽祖廟周辺の地図">
+    <p class="access-address">〒169-0073<br>東京都新宿区百人町1丁目-24-12</p>
+    <a class="access-map-btn" href="https://www.google.com/maps/search/?api=1&query=%E6%9D%B1%E4%BA%AC%E5%AA%BD%E7%A5%96%E5%BB%9F" target="_blank" rel="noopener">Google Mapで確認</a>
+
+    <img class="access-line l1" src="assets/line11.svg" alt="">
+    <h2 class="access-h access-h-hours">開門時間</h2>
+    <p class="access-hours-body"><span class="b">平日</span><br>9:00–17:30</p>
+
+    <img class="access-line l2" src="assets/line11.svg" alt="">
+    <h2 class="access-h access-h-train">電車でお越しの方</h2>
+    <div class="access-trains">
+      <div class="access-train">
+        <p class="access-train-name">中央・総武線</p>
+        <p class="access-train-station">大久保駅南口から徒歩約1分</p>
+      </div>
+      <div class="access-train">
+        <p class="access-train-name">山手線</p>
+        <p class="access-train-station">新大久保駅から徒歩約6分</p>
+      </div>
+    </div>
+
+    <img class="access-line l3" src="assets/line11.svg" alt="">
+    <h2 class="access-h access-h-car">車でお越しの方</h2>
+    <p class="access-car-lead">当施設には専用駐車場がございません。</p>
+    <div class="access-car-body">
+      <p>お車でお越しの際は、近隣のコインパーキングをご利用ください。</p>
+      <p>周辺の道路状況を考慮し、公共交通機関でのご来訪をおすすめしております。</p>
+    </div>
+
+    <img class="access-line l4" src="assets/line11.svg" alt="">
+
+    <nav class="access-links">
+      <a href="gods.html">神様たち</a>
+      <a href="about.html">東京媽祖廟</a>
+      <a href="#">よくある質問</a>
+    </nav>
+
+    <footer class="footer">
+      <nav class="footer-list">
+        <div class="fgroup">
+          <h3>東京媽祖廟</h3>
+          <a href="about.html">東京媽祖廟について</a>
+          <a href="gods.html">神様たち</a>
+        </div>
+        <div class="fgroup">
+          <h3>お参り</h3>
+          <a href="grounds.html">境内案内</a>
+          <a href="steps.html">参拝手順</a>
+          <a href="access.html">アクセス</a>
+          <a href="#">よくある質問</a>
+        </div>
+        <div class="fgroup">
+          <h3>ご祈願</h3>
+          <a href="komyo.html">光明灯</a>
+          <a href="#">縁結び</a>
+        </div>
+        <div class="fgroup">
+          <h3>年間行事</h3>
+        </div>
+      </nav>
+      <img class="footer-sns" src="assets/sns.svg" alt="SNS">
+      <p class="footer-copy">© 2026 東京媽祖廟</p>
+    </footer>
+
+  </main>
+
+</div>
+<script src="script.js"></script>
+</body>
+</html>

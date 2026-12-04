@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>光明灯 | 東京媽祖廟</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;500;600;700&family=Noto+Serif:wght@600&family=Yuji+Boku&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="page">
+
+  <!-- Navigation: over this page's dark hero photo the bar starts
+       out light (see .nav.on-dark in style.css) -->
+  <header class="nav on-dark" id="nav">
+    <button class="menu-btn" id="menuBtn" aria-label="メニューを開く">
+      <span></span><span></span><span></span>
+    </button>
+    <a class="logo" href="index.html">東京媽祖廟</a>
+    <span class="nav-spacer"></span>
+  </header>
+
+  <div class="menu-dim" id="menuDim"></div>
+
+  <!-- Menu overlay: the user's opened-menu design (Figma
+       692:794) - cream ground, terra text, chevron groups -->
+  <div class="menu-overlay" id="menuOverlay" hidden>
+    <nav class="menu-list">
+      <div class="menu-group">
+        <h3>東京媽祖廟<img class="menu-chev" src="assets/menu-chevron.svg" alt=""></h3>
+        <div class="menu-links"><div class="menu-links-in">
+          <a href="about.html">東京媽祖廟について</a>
+          <a href="gods.html">神様たち</a>
+          <a href="#">よくある質問</a>
+          <a href="access.html">アクセス</a>
+        </div></div>
+      </div>
+      <div class="menu-group">
+        <h3>お参り<img class="menu-chev" src="assets/menu-chevron.svg" alt=""></h3>
+        <div class="menu-links"><div class="menu-links-in">
+          <a href="grounds.html">境内案内</a>
+          <a href="steps.html">参拝手順</a>
+        </div></div>
+      </div>
+      <div class="menu-group g3">
+        <h3>ご祈願<img class="menu-chev" src="assets/menu-chevron.svg" alt=""></h3>
+        <div class="menu-links"><div class="menu-links-in">
+          <a href="#">縁結び</a>
+          <a href="komyo.html">光明灯</a>
+        </div></div>
+      </div>
+      <div class="menu-group solo">
+        <h3><a href="#">年間行事</a></h3>
+      </div>
+    </nav>
+    <div class="menu-sns"><img src="assets/sns-menu.svg" alt="SNS"></div>
+  </div>
+
+    <!-- Light offering page: one tall canvas at the draft's
+       coordinates (402 x 3887), every block at its Figma
+       position. The hero title sits at 284, the height the
+       user settled for the detail pages' hero titles on
+       2026-12-04 (the draft's own sits at 350). The draft's
+       stray copyright text (692:930, below the frame) is not
+       reproduced; the footer's own is the real one. -->
+  <main class="komyo">
+
+    <div class="komyo-hero">
+      <img src="assets/maso0058.webp" alt="光明灯">
+      <div class="komyo-hero-shade"></div>
+    </div>
+    <div class="komyo-hero-title">
+      <p class="komyo-hero-sub">ご祈願</p>
+      <h1 class="komyo-hero-main">光明灯</h1>
+    </div>
+    <div class="about-scroll" aria-hidden="true">
+      <img class="about-scroll-arrow" src="assets/scroll-arrow.svg" alt="">
+      <span class="about-scroll-text">SCROLL</span>
+    </div>
+
+    <div class="komyo-lead">
+      <p class="komyo-lead-a">あなたの願いを、</p>
+      <p class="komyo-lead-b">一年間灯し続ける。</p>
+    </div>
+
+    <p class="komyo-intro"><span class="dropcap">お</span>名前の入った灯りを廟にお供えし、旧暦の毎月1日と15日の読経とともに、家内安全・無病息災などを祈願します。</p>
+
+    <img class="komyo-photo" src="assets/maso0057.webp" alt="灯り">
+
+    <div class="komyo-story">
+      <p>仏教に伝わる、こんな物語があります。</p>
+      <p>​</p>
+      <p>貧しい女性が、<br>仏様の姿に、胸を打たれました。</p>
+      <p>​</p>
+      <p>大きなお布施はできません。<br>あるのは、わずかな小銭だけ。</p>
+      <p>​</p>
+      <p>それで油を買い、<br>小さな灯りをひとつ、供えました。</p>
+      <p>​</p>
+      <p>「どうか、この光が、<br>永遠に消えませんように。」</p>
+      <p>​</p>
+      <p>夜が明けると、<br>並んでいた灯りは、すべて消えていました。</p>
+      <p>​</p>
+      <p>ただひとつ、<br>彼女の灯りだけが、輝いていました。</p>
+      <p>​</p>
+      <p>仏様は言いました。</p>
+      <p>「この人は、いつか仏になるだろう」と。</p>
+    </div>
+
+    <img class="komyo-line l1" src="assets/line11.svg" alt="">
+    <p class="komyo-sec s1"><span class="komyo-sec-h">お願いの流れ</span><br>お名前と生年月日をご登録いただくと、廟で灯りをともし、読経とともに幸せを祈ります。</p>
+    <img class="komyo-line l2" src="assets/line11.svg" alt="">
+    <p class="komyo-sec s2"><span class="komyo-sec-h">ご利用の前に</span><br>灯りの種類や受付方法は変更になる場合があります。最新の情報は、受付でご確認ください。</p>
+    <img class="komyo-line l3" src="assets/line11.svg" alt="">
+
+    <nav class="komyo-links">
+      <a href="#">縁結び祈願</a>
+    </nav>
+
+    <footer class="footer">
+      <nav class="footer-list">
+        <div class="fgroup">
+          <h3>東京媽祖廟</h3>
+          <a href="about.html">東京媽祖廟について</a>
+          <a href="gods.html">神様たち</a>
+        </div>
+        <div class="fgroup">
+          <h3>お参り</h3>
+          <a href="grounds.html">境内案内</a>
+          <a href="steps.html">参拝手順</a>
+          <a href="access.html">アクセス</a>
+          <a href="#">よくある質問</a>
+        </div>
+        <div class="fgroup">
+          <h3>ご祈願</h3>
+          <a href="komyo.html">光明灯</a>
+          <a href="#">縁結び</a>
+        </div>
+        <div class="fgroup">
+          <h3>年間行事</h3>
+        </div>
+      </nav>
+      <img class="footer-sns" src="assets/sns.svg" alt="SNS">
+      <p class="footer-copy">© 2026 東京媽祖廟</p>
+    </footer>
+
+  </main>
+
+</div>
+<script src="script.js"></script>
+</body>
+</html>

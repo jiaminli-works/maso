@@ -2,12 +2,12 @@
 // --app-h on the root element. 100dvh under-reports the visible
 // height on some phones and in-app browsers - on the user's
 // iPhone 16e the concept cards came out small and narrow, with
-// the Mazu section peeking in below them - so the concept slider
-// and its stage scaling use this measured height instead (see
-// .concept in style.css), with 100dvh as the pre-JS fallback.
+// the Mazu section peeking in below them - so card C's pin and
+// its sticky offset use this measured height instead (see
+// .card-c-pin in style.css), with 100dvh as the pre-JS fallback.
 // Re-measured when the width changes (rotation, a real resize);
 // browser toolbars showing/hiding only change the height, and
-// re-measuring then would resize the slider mid-scroll.
+// re-measuring then would resize the cards mid-scroll.
 (function () {
   var root = document.documentElement;
   var lastWidth = 0;
@@ -113,8 +113,8 @@
   });
   // The chevron groups are accordions: tapping the heading
   // (its chevron included) folds its link list away or brings
-  // it back; they start closed (the user's choice - the design
-  // shows them open), and the chevron turns right when closed.
+  // it back; they start open (the user's choice, 2026-12-04),
+  // and the chevron turns right when closed.
   // The lone heading has no chevron and no list, so it is
   // skipped - its own link takes the tap instead.
   overlay.querySelectorAll('.menu-group').forEach(function (group) {
@@ -128,83 +128,52 @@
   });
 })();
 
-// Concept cards A-D: a vertical Swiper slider - TikTok-style, one
-// card per gesture, the whole card moving as a unit. Gestures hand
-// back to ordinary page scrolling at both ends (releaseOnEdges):
-// up from card A, down from card D into the sections below, and
-// scrolling back to the top of the page re-enters the slider where
-// it sits. The slider is the vendored Swiper 11 (vendor/), the
-// same library this project used for its earlier slider.
-//
-// Card C's photo switch becomes a sub-step of the slider (the
-// switch itself - bottom-up erase, captions cross-fading - is
-// unchanged): the first gesture on card C plays the switch via the
-// .switched class, the next gesture moves on to card D; on the way
-// back, the first gesture on card C undoes the switch, the next
-// moves back to card B. While card C is active the slider's own
-// touch/wheel handling is suspended and the small state machine
-// below reads the gestures instead (and keeps the page itself
-// from scrolling underneath).
+// Card C's photo switch: the card sits in a pin wrapper (the
+// card plus one screen of scroll per photo transition) and
+// sticks at the top while the wrapper scrolls through; the
+// scroll progress through the pin drives the switch directly -
+// each photo in turn erases bottom-up (its bottom edge rises),
+// revealing the next one underneath, and the captions
+// cross-fade alongside. This is the scroll scrub the switch
+// used before the script-driven paging, restored when the
+// cards went back to native CSS scroll snapping (2026-12-04)
+// and generalised the same day when the user appended four
+// photos of their own to the original two.
 (function () {
-  var cardC = document.querySelector('.card-c');
-  var sliderEl = document.querySelector('.concept-swiper');
-  if (!cardC || !sliderEl || typeof Swiper === 'undefined') return;
-  var cSwitched = false;
-  var lastStepAt = 0;
-  var swiper = new Swiper(sliderEl, {
-    direction: 'vertical',
-    slidesPerView: 1,
-    speed: 650,
-    touchReleaseOnEdges: true,
-    mousewheel: { releaseOnEdges: true }
-  });
-  function onC() { return swiper.activeIndex === 2; }
-  function syncCMode() {
-    var c = onC();
-    swiper.allowTouchMove = !c;
-    if (c) swiper.mousewheel.disable(); else swiper.mousewheel.enable();
-  }
-  function setSwitched(v) {
-    cSwitched = v;
-    cardC.classList.toggle('switched', v);
-  }
-  swiper.on('slideChange', function () {
-    if (onC()) {
-      // Coming back from card D, the second photo is already up;
-      // coming from card B, the first one is.
-      setSwitched(swiper.previousIndex === 3);
+  var pin = document.querySelector('.card-c-pin');
+  var card = document.querySelector('.card-c');
+  if (!pin || !card) return;
+  var photos = card.querySelectorAll('.card-c-photo');
+  var caps = card.querySelectorAll('.card-c-caption');
+  var n = photos.length;
+  function clamp01(x) { return Math.max(0, Math.min(1, x)); }
+  function update() {
+    var measured = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--app-h'));
+    var vh = measured || window.innerHeight;
+    var total = pin.offsetHeight - vh;
+    if (total <= 0) return;
+    // A card taller than the screen first scrolls naturally
+    // until it sticks (see .card-c in style.css); the scrub
+    // runs over the stuck stretch only.
+    var lead = Math.max(0, card.offsetHeight - vh);
+    var p = clamp01((-pin.getBoundingClientRect().top - lead) / (total - lead));
+    // The scrub is divided into one segment per transition:
+    // within segment i, photo i erases and caption i + 1 fades
+    // in over caption i.
+    var seg = p * (n - 1);
+    for (var i = 0; i < n - 1; i++) {
+      photos[i].style.clipPath = 'inset(0 0 ' + (clamp01(seg - i) * 100) + '% 0)';
     }
-    syncCMode();
-  });
-  function stepFromC(dir) {
-    var now = Date.now();
-    if (now - lastStepAt < 800) return;
-    lastStepAt = now;
-    if (dir > 0) {
-      if (!cSwitched) setSwitched(true); else swiper.slideNext();
-    } else {
-      if (cSwitched) setSwitched(false); else swiper.slidePrev();
+    for (var k = 0; k < n; k++) {
+      if (!caps[k]) continue;
+      var fadeIn = k === 0 ? 1 : clamp01(seg - (k - 1));
+      var fadeOut = k === n - 1 ? 1 : 1 - clamp01(seg - k);
+      caps[k].style.opacity = String(fadeIn * fadeOut);
     }
   }
-  sliderEl.addEventListener('wheel', function (e) {
-    if (!onC()) return;
-    e.preventDefault();
-    if (Math.abs(e.deltaY) > 4) stepFromC(e.deltaY > 0 ? 1 : -1);
-  }, { passive: false });
-  sliderEl.addEventListener('touchmove', function (e) {
-    if (onC()) e.preventDefault();
-  }, { passive: false });
-  var touchY = null;
-  sliderEl.addEventListener('touchstart', function (e) {
-    touchY = e.touches[0].clientY;
-  }, { passive: true });
-  sliderEl.addEventListener('touchend', function (e) {
-    if (touchY === null) return;
-    var dy = touchY - e.changedTouches[0].clientY;
-    touchY = null;
-    if (onC() && Math.abs(dy) > 48) stepFromC(dy > 0 ? 1 : -1);
-  }, { passive: true });
-  syncCMode();
+  window.addEventListener('scroll', update, { passive: true });
+  window.addEventListener('resize', update);
+  update();
 })();
 
 // Gods page: the floor header （民間信仰の神々 本館２階, with the

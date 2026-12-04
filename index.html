@@ -7,7 +7,6 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;500;600;700&family=Yuji+Boku&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="vendor/swiper-bundle.min.css">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -28,27 +27,27 @@
        692:794) - cream ground, terra text, chevron groups -->
   <div class="menu-overlay" id="menuOverlay" hidden>
     <nav class="menu-list">
-      <div class="menu-group closed">
+      <div class="menu-group">
         <h3>東京媽祖廟<img class="menu-chev" src="assets/menu-chevron.svg" alt=""></h3>
         <div class="menu-links"><div class="menu-links-in">
           <a href="about.html">東京媽祖廟について</a>
           <a href="gods.html">神様たち</a>
           <a href="#">よくある質問</a>
-          <a href="#">アクセス</a>
+          <a href="access.html">アクセス</a>
         </div></div>
       </div>
-      <div class="menu-group closed">
+      <div class="menu-group">
         <h3>お参り<img class="menu-chev" src="assets/menu-chevron.svg" alt=""></h3>
         <div class="menu-links"><div class="menu-links-in">
-          <a href="#">境内案内</a>
-          <a href="#">参拝手順</a>
+          <a href="grounds.html">境内案内</a>
+          <a href="steps.html">参拝手順</a>
         </div></div>
       </div>
-      <div class="menu-group g3 closed">
+      <div class="menu-group g3">
         <h3>ご祈願<img class="menu-chev" src="assets/menu-chevron.svg" alt=""></h3>
         <div class="menu-links"><div class="menu-links-in">
           <a href="#">縁結び</a>
-          <a href="#">光明灯</a>
+          <a href="komyo.html">光明灯</a>
         </div></div>
       </div>
       <div class="menu-group solo">
@@ -59,14 +58,13 @@
   </div>
 
   <!-- Concept cards (2026-12-03 redesign: no hero, four cards;
-       the photo-switch card is now card C). They form a vertical
-       Swiper slider: TikTok-style, one card per gesture. -->
+       the photo-switch card is now card C). They page with
+       native CSS scroll snapping (proximity - a gentle settle,
+       not a lock): every card is a snap point (see style.css). -->
   <section class="concept">
-    <div class="concept-swiper swiper">
-    <div class="swiper-wrapper">
 
     <!-- Card A -->
-    <div class="card card-a swiper-slide">
+    <div class="card card-a">
       <div class="card-stage">
       <p class="card-a-lead">線香の香りが<br>神様と人の距離を<br>そっと近づけてくれる</p>
       <img class="card-line" src="assets/line15.svg" alt="">
@@ -77,38 +75,47 @@
     </div>
 
     <!-- Card B -->
-    <div class="card card-b swiper-slide">
+    <div class="card card-b">
       <div class="card-stage">
       <p class="card-center-text">代表としての媽祖様は、<br>遠い昔、福建から来ました。<br>海を渡る人々が、<br>故郷の神様をそっと胸に抱いて。<br><br>台湾の人にとって、<br>神様は遠い存在ではありません。<br>家族の健康、仕事、恋、受験。<br>願いごとの数だけ、<br>寄り添ってくれる神様がいます。</p>
       <div class="card-dots" aria-hidden="true"><span class="dot active"></span><span class="dot"></span><span class="dot"></span></div>
       </div>
     </div>
 
-    <!-- Card C: the photo-switch card. Inside the slider the switch
-         is a sub-step: the first gesture on this card plays the
-         erase (see script.js), the next one moves on to card D.
-         The erase and its captions are unchanged. -->
-    <div class="card card-c swiper-slide">
+    <!-- Card C: the photo-switch card. It sits in a pin wrapper
+         twice the screen tall and sticks at the top while the
+         wrapper scrolls through; the scroll scrubs the switch
+         (see script.js) - the front photo erases bottom-up and
+         the captions cross-fade, as before. -->
+    <div class="card-c-pin">
+    <div class="card card-c">
       <div class="card-stage">
       <div class="card-c-media">
-        <img class="card-img card-c-front" src="assets/maso0119.webp" alt="屋根の彫刻">
-        <img class="card-img card-c-alt" src="assets/IMG_8982%201.webp" alt="屋根の彫刻">
+        <img class="card-img card-c-photo" src="assets/maso0119.webp" alt="屋根の彫刻">
+        <img class="card-img card-c-photo" src="assets/IMG_8982%201.webp" alt="屋根の彫刻">
+        <img class="card-img card-c-photo" src="assets/p1.webp" alt="廟の外観">
+        <img class="card-img card-c-photo" src="assets/p4.webp" alt="白い百合">
+        <img class="card-img card-c-photo" src="assets/p5.webp" alt="門神の絵">
+        <img class="card-img card-c-photo" src="assets/p6.webp" alt="金の彫刻">
       </div>
       <p class="card-c-caption">天公廟</p>
-      <p class="card-c-caption card-c-caption-alt">本館</p>
+      <p class="card-c-caption">本館</p>
+      <p class="card-c-caption"></p>
+      <p class="card-c-caption"></p>
+      <p class="card-c-caption"></p>
+      <p class="card-c-caption"></p>
       <div class="card-dots" aria-hidden="true"><span class="dot"></span><span class="dot active"></span><span class="dot"></span></div>
       </div>
     </div>
+    </div>
 
     <!-- Card D -->
-    <div class="card card-d swiper-slide">
+    <div class="card card-d">
       <div class="card-stage">
       <p class="card-center-text">線香の煙のなかで、<br>人々は静かに手を合わせます。<br>そこにあるのは、<br>むずかしい教えより、<br>海の向こうから受けついだ、<br>あたたかい祈りの心です。</p>
       <a class="text-link card-d-link" href="about.html">東京媽祖廟について</a>
       <div class="card-dots" aria-hidden="true"><span class="dot"></span><span class="dot"></span><span class="dot active"></span></div>
       </div>
-    </div>
-    </div>
     </div>
   </section>
 
@@ -178,14 +185,14 @@
       </div>
       <div class="fgroup">
         <h3>お参り</h3>
-        <a href="#">境内案内</a>
-        <a href="#">参拝手順</a>
-        <a href="#">アクセス</a>
+        <a href="grounds.html">境内案内</a>
+        <a href="steps.html">参拝手順</a>
+        <a href="access.html">アクセス</a>
         <a href="#">よくある質問</a>
       </div>
       <div class="fgroup">
         <h3>ご祈願</h3>
-        <a href="#">光明灯</a>
+        <a href="komyo.html">光明灯</a>
         <a href="#">縁結び</a>
       </div>
       <div class="fgroup">
@@ -197,7 +204,6 @@
   </footer>
 
 </div>
-<script src="vendor/swiper-bundle.min.js"></script>
 <script src="script.js"></script>
 </body>
 </html>

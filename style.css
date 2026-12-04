@@ -4,7 +4,11 @@
   --terra:#c97464;
   --serif:'Noto Serif JP', serif;
 }
-*{margin:0;padding:0;box-sizing:border-box;}
+/* No tap highlight anywhere: the user had the grey flash on
+   tapped buttons/links removed site-wide on 2026-12-04 (it
+   was previously set only on the menu and accordion heads,
+   which keep their own now-redundant declarations). */
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-snap-type:y proximity;}
 body{
   font-family:var(--serif);
@@ -139,6 +143,21 @@ body.menu-open .menu-btn span:nth-child(3){
    stays in the footer). */
 .menu-overlay{
   position:fixed;inset:0;z-index:50;
+  /* Height is the DYNAMIC viewport height, not just inset:0:
+     on iPhone Safari a fixed inset:0 box takes the layout
+     viewport's height, which is taller than the visible area
+     while the toolbars show - the menu's bottom (the SNS
+     icons) sat below the visible area, unreachable because
+     the open menu locks page scroll. 100dvh tracks the
+     visible height; overflow-y:auto is the safety net for
+     screens too short for the whole list. */
+  height:100dvh;overflow-y:auto;
+  /* Column layout: the list flows from the top and the SNS
+     row is pushed to the bottom by its auto top margin, so
+     on short screens the SNS follows the list instead of
+     overlapping it (it used to be bottom-anchored absolute,
+     and the expanded list ran underneath it). */
+  display:flex;flex-direction:column;
   background:#fbf8f6;color:var(--terra);
   /* No tap highlight flash anywhere in the menu (the user's
      request) - taps on the chevrons, links and close button
@@ -160,8 +179,8 @@ body.menu-open .menu-btn span:nth-child(3){
 }
 .menu-overlay[hidden]{display:none;}
 .menu-list{
-  position:absolute;left:calc(20 * var(--u));top:calc(122 * var(--u));
-  width:calc(376 * var(--u));
+  margin:calc(122 * var(--u)) 0 calc(48 * var(--u)) calc(20 * var(--u));
+  width:calc(376 * var(--u));flex:none;
 }
 .menu-group{margin-top:calc(33 * var(--u));transition:margin-top .35s ease;}
 .menu-group:first-child{margin-top:0;}
@@ -191,9 +210,10 @@ body.menu-open .menu-btn span:nth-child(3){
 }
 .menu-group.closed .menu-chev{transform:translate(-50%,-50%) rotate(0deg) scaleX(-1);}
 /* Each group's links sit in a collapsible wrapper: the groups
-   are accordions (see script.js) that start closed (the user's
-   choice - the design shows them open) and unfold to their
-   full height when the chevron is tapped. */
+   are accordions (see script.js) that start OPEN (the design
+   shows them open; they started closed until the user asked
+   for the open default on 2026-12-04) and fold away when the
+   heading is tapped. */
 .menu-links{
   display:grid;grid-template-rows:1fr;
   transition:grid-template-rows .35s ease,margin-top .35s ease;
@@ -217,85 +237,102 @@ body.menu-open .menu-btn span:nth-child(3){
 .menu-group.g3 .menu-links a{margin-top:calc(8 * var(--u));}
 .menu-group.g3 .menu-links a:first-child{margin-top:0;}
 .menu-sns{
-  position:absolute;left:calc(20 * var(--u));bottom:calc(66.5 * var(--u));
+  margin:auto 0 calc(66.5 * var(--u)) calc(20 * var(--u));flex:none;
   width:calc(77.61 * var(--u));height:calc(26.5 * var(--u));
 }
 .menu-sns img{width:100%;height:100%;display:block;}
 
-/* Stage scaling for the concept cards: inside this section the
-   design unit is the SMALLER of the width ratio (100vw/402) and
-   the height ratio (real screen height / 900), so a whole 402x900
-   card always fits the screen completely, on any phone (see
-   .card-stage). The rest of the page keeps the width-based unit
-   from .page. Card A's distance from the nav is carried by card
-   A's own content - its text group sits 60 units lower inside
-   the card (see .card-a-lead).
-   The height is --app-h, measured by script.js from the real
-   visible viewport: 100dvh under-reported it on the user's
-   iPhone 16e (cards small and narrow, the next section peeking
-   in below), so dvh remains only as the pre-JS fallback. */
-.concept{--u:min(calc(100vw / 402), calc(var(--app-h, 100dvh) / 900));}
-/* The concept cards are a vertical Swiper slider (TikTok-style
-   one card at a time; see script.js): every slide is exactly
-   one screen tall, on every device. */
-.concept-swiper{height:var(--app-h, 100dvh);}
-/* Native CSS snap at the slider's exit: the concept's top and
-   the Mazu section's top are the page's only snap points, so a
-   scroll between the last card and the Mazu section settles on
-   its own - the Mazu section slides fully up into place, or
-   falls back to the slider. Proximity (not mandatory; the user
-   tried mandatory and went back), so the sections below keep
-   scrolling freely. */
-.concept, .mazu{scroll-snap-align:start;}
-/* A slide is one full screen; the card's design canvas
-   (.card-stage, the draft's 402x900 frame) is centred inside it
-   and carries all of the card's content at design coordinates. */
-.card{position:relative;height:var(--app-h, 100dvh);display:flex;}
+/* The concept cards scale on BOTH axes (the user's request,
+   2026-12-04: not width only - heights, and with them the
+   text's height, should be responsive too, so the layout
+   reads the same on devices of any height). Horizontal
+   geometry keeps the page's width unit (--u = 100vw / 402);
+   vertical geometry - tops, heights, and font sizes, whose
+   line boxes are vertical - uses --uy, the real screen
+   height over the design height (900). A card therefore maps
+   onto the whole screen on any device: full width, exactly
+   one screen tall, every element at its design proportion of
+   the screen. (Earlier attempts: a single unit from the
+   smaller of the two ratios stranded the cards in the middle
+   of wide, short screens; the width unit alone left cards
+   taller or shorter than the screen. The scrolling sections
+   below need no --uy: their heights are content, not frame.)
+   Card A's distance from the nav is carried by card A's own
+   content - its text group (lead, line, text and ornament)
+   sat 60 units lower inside the card than the draft until
+   2026-12-04, when the user moved the whole group 20 back
+   up as one block; it now sits 40 below the draft (see
+   .card-a-lead). */
+.concept{--uy:calc(var(--app-h, 100dvh) / 900);}
+/* Native CSS scroll snapping pages the cards (the user's
+   choice on 2026-12-04, replacing the script-driven paging):
+   cards A, B and D and card C's pin wrapper are the page's
+   only snap points - the snapping reaches no further than
+   card D's top (the user: the Mazu section's top used to be
+   a snap point too, removed the same day), so a scroll
+   settles gently on a whole card and everything from the
+   Mazu section down scrolls freely. Proximity (not
+   mandatory; the user tried mandatory and went back). */
+.card-a, .card-b, .card-d, .card-c-pin{scroll-snap-align:start;}
+/* A card is the draft's full 402x900 frame, mapped onto the
+   screen by the two units; its design canvas (.card-stage,
+   the same frame) fills it exactly and carries all of the
+   card's content at design coordinates. */
+.card{position:relative;height:calc(900 * var(--uy));display:flex;}
 .card-stage{
   position:relative;flex:none;margin:auto;
-  width:calc(402 * var(--u));height:calc(900 * var(--u));
+  width:calc(402 * var(--u));height:calc(900 * var(--uy));
   /* The stage is the card's canvas: content that extends past
      its edges (e.g. card A's lowered bottom photo) is clipped
-     here, so nothing can bleed into the neighbouring slide. */
+     here, so nothing can bleed into the neighbouring card. */
   overflow:hidden;
 }
-/* Card C is a plain Swiper slide now; its photo switch is a
-   sub-step of the slider (see script.js), not a scroll pin. */
+/* Card C sits in its pin wrapper (see .card-c-pin below); the
+   stage itself is unchanged. */
 .card-a-lead{
-  position:absolute;top:calc(166 * var(--u));left:0;
+  position:absolute;top:calc(150 * var(--uy));left:0;
   width:100%;white-space:nowrap;color:#be7568;
-  font-size:calc(20 * var(--u));font-weight:700;line-height:1.4;letter-spacing:calc(3.2 * var(--u));text-align:center;
+  font-size:calc(20 * var(--uy));font-weight:700;line-height:1.4;letter-spacing:calc(3.2 * var(--uy));text-align:center;
 }
 .card-line{
-  position:absolute;top:calc(272 * var(--u));left:calc(191 * var(--u));
+  position:absolute;top:calc(252 * var(--uy));left:calc(191 * var(--u));
   width:calc(20 * var(--u));
 }
 .card-a-body{
-  position:absolute;top:calc(290 * var(--u));left:0;
+  position:absolute;top:calc(270 * var(--uy));left:0;
   width:100%;white-space:nowrap;
-  font-size:calc(16 * var(--u));line-height:1.6;text-align:center;
+  font-size:calc(16 * var(--uy));line-height:1.6;text-align:center;
 }
 .card-a-ornament{
-  /* Shown again in the 2026-12-03 redesign, at the draft's new
-     smaller size, with its 178.33deg rotation + vertical flip.
-     The draft centres it on the page (left 50% - 0.44). */
-  position:absolute;top:calc(429 * var(--u));left:calc(50% - (0.44 * var(--u)));
-  width:calc(43.12 * var(--u));height:calc(34.72 * var(--u));
-  overflow:hidden;opacity:.36;transform:translateX(-50%) rotate(178.33deg) scaleY(-1);
+  /* The draft's small roof swash, replaced on 2026-12-04 by
+     the user's own dragon emblem (the PNG they added to the
+     assets folder, trimmed to its artwork and converted to
+     lossless WebP under the same file name). The emblem is a
+     finished, upright artwork, so the draft ornament's
+     rotation, flip and .36 fade do NOT carry over. It keeps
+     the old ornament's place and height (top 409, height
+     34.72 on the width unit); its width follows the emblem's
+     own aspect (1684 x 868), centred. */
+  position:absolute;top:calc(409 * var(--uy));left:50%;
+  width:calc(67.36 * var(--u));height:calc(34.72 * var(--u));
+  opacity:.5;transform:translateX(-50%);
 }
-.card-a-ornament img{
-  position:absolute;left:-58.96%;top:-19.46%;
-  width:176.25%;height:152.46%;max-width:none;
-}
+.card-a-ornament img{width:100%;height:100%;}
 /* Card A's bottom photo (maso0090): the draft's fill mode is Fill
    (verified by pixel comparison against the Figma screenshot) -
-   the portrait original is stretched into the 402x417 slot. */
+   the portrait original is stretched into the 402x417 slot. The
+   slot's HEIGHT sits on the width unit, not --uy (the user's
+   second方案, 2026-12-04): the slot keeps the design's aspect
+   ratio on every device, so Fill never distorts the photo; only
+   its top follows --uy. On tall screens a sliver of card may
+   show below the photo, on short ones the stage clips it -
+   it is a bottom-bleed photo either way. */
 .card-a-img{
-  position:absolute;top:calc(503 * var(--u));left:0;
+  position:absolute;top:calc(503 * var(--uy));left:0;
   width:calc(402 * var(--u));height:calc(417 * var(--u));object-fit:fill;
 }
 .card-dots{
-  position:absolute;top:calc(820 * var(--u));left:50%;transform:translateX(-50%);
+  position:absolute;top:calc(820 * var(--uy));left:50%;transform:translateX(-50%);
   display:flex;gap:calc(6 * var(--u));
 }
 .card-dots .dot{
@@ -313,44 +350,70 @@ body.menu-open .menu-btn span:nth-child(3){
    card; it was card B in the previous design and moved here in
    the 2026-12-03 redesign - the switch itself is unchanged.) */
 .card-c .card-img{object-fit:fill;}
-/* Card C holds two photos in the same slot: the second photo waits
-   behind the first. The switch is a sub-step of the concept slider:
-   the first gesture on card C adds .switched, which runs the front
-   photo's bottom-up erase (its top stays fixed, the bottom edge
-   rises) as a timed transition and reveals the second photo
-   underneath; the captions cross-fade the same way. */
+/* Card C's pin: the wrapper is the card plus one extra screen
+   of scroll per photo transition, and the card sticks at the
+   top while those screens scroll through, playing the photo
+   switch as a scrub (script.js drives it from the scroll
+   position). Six photos (2026-12-04, the user appended four
+   of their own to the original two) means five transitions,
+   so five extra screens. With the two-axis units the card is
+   always exactly one screen tall, so the plain top:0 stick
+   is right on every device. */
+.card-c-pin{height:calc((900 * var(--uy)) + (5 * var(--app-h, 100dvh)));}
+.card-c{position:sticky;top:0;}
+/* Card C holds its photos in the same slot, stacked in show
+   order (the first on top). The scrub runs each photo's
+   bottom-up erase in turn (its top stays fixed, the bottom
+   edge rises) and reveals the next photo underneath; the
+   captions cross-fade alongside. script.js sets the clips
+   and the opacities directly, so there are no transitions on
+   the scrubbed properties. */
 .card-c-media{
-  position:absolute;top:calc(233 * var(--u));left:calc(38 * var(--u));
+  /* The slot is CENTRE-anchored: its centre stays at the
+     design's centre height (450.475 of 900, in --uy) and its
+     height sits on the width unit (434.95 in --u, like card
+     A's photo), so the slot keeps the design's aspect ratio
+     and the Fill photos are never distorted (see .card-a-img).
+     Anchoring by the top instead left the photo feeling low
+     on wide, short screens: the top followed --uy while the
+     taller --u height grew the photo downward from it. */
+  position:absolute;top:calc((450.475 * var(--uy)) - (434.95 * var(--u) / 2));left:calc(38 * var(--u));
   width:calc(326.67 * var(--u));height:calc(434.95 * var(--u));overflow:hidden;
 }
 .card-c-media .card-img{top:0;left:0;width:100%;height:100%;}
-.card-c-front{
-  z-index:1;
-  clip-path:inset(0 0 0 0);
-  transition:clip-path .65s ease;
-}
-.card-c.switched .card-c-front{clip-path:inset(0 0 100% 0);}
-/* Captions under card C's photos, centered on the image: 天公廟 belongs
-   to the front photo (maso0119), 本館 to the one behind (IMG_8982);
-   they cross-fade with the photo switch. */
+.card-c-photo{clip-path:inset(0 0 0 0);}
+.card-c-media .card-c-photo:nth-child(1){z-index:6;}
+.card-c-media .card-c-photo:nth-child(2){z-index:5;}
+.card-c-media .card-c-photo:nth-child(3){z-index:4;}
+.card-c-media .card-c-photo:nth-child(4){z-index:3;}
+.card-c-media .card-c-photo:nth-child(5){z-index:2;}
+.card-c-media .card-c-photo:nth-child(6){z-index:1;}
+/* Captions under card C's photos, centered on the image: 天公廟
+   belongs to the first photo (maso0119), 本館 to the second
+   (IMG_8982); the four photos the user appended on 2026-12-04
+   carry no caption (their caption elements stay empty). They
+   cross-fade with the photo switch; only the first caption
+   starts visible. */
 .card-c-caption{
-  position:absolute;top:calc(686 * var(--u));left:calc(38 * var(--u));
+  /* The top follows the photo slot's bottom edge (the slot's
+     centre in --uy plus half its --u height, plus the design's
+     18.05 gap in --uy), so the caption keeps its distance
+     from the photo on any device. */
+  position:absolute;top:calc((468.525 * var(--uy)) + (434.95 * var(--u) / 2));left:calc(38 * var(--u));
   width:calc(326.67 * var(--u));text-align:center;
   color:#BE7568;font-family:"Noto Serif JP", serif;
-  font-size:calc(15 * var(--u));font-style:normal;font-weight:600;line-height:1.4;
-  transition:opacity .45s ease;
+  font-size:calc(15 * var(--uy));font-style:normal;font-weight:600;line-height:1.4;
 }
-.card-c-caption-alt{opacity:0;}
-.card-c.switched .card-c-caption{opacity:0;}
-.card-c.switched .card-c-caption-alt{opacity:1;}
+.card-c-caption{opacity:0;}
+.card-c-caption:first-of-type{opacity:1;}
 .card-center-text{
-  font-size:calc(16 * var(--u));line-height:1.7;text-align:center;white-space:nowrap;
+  font-size:calc(16 * var(--uy));line-height:1.7;text-align:center;white-space:nowrap;
 }
-.card-b .card-stage{padding-top:calc(315 * var(--u));}
+.card-b .card-stage{padding-top:calc(315 * var(--uy));}
 .card-d{text-align:center;}
-.card-d .card-stage{padding-top:calc(287 * var(--u));}
-.card-d .card-center-text{font-size:calc(15 * var(--u));}
-.card-d-link{margin-top:calc(80 * var(--u));}
+.card-d .card-stage{padding-top:calc(287 * var(--uy));}
+.card-d .card-center-text{font-size:calc(15 * var(--uy));}
+.card-d-link{margin-top:calc(80 * var(--uy));}
 
 /* Content sections */
 .section-img{width:100%;height:calc(402 * var(--u));object-fit:cover;}
@@ -441,13 +504,21 @@ body.menu-open .menu-btn span:nth-child(3){
 }
 .about-hero-shade{position:absolute;inset:0;background:rgba(0,0,0,.1);}
 .about-hero-title{
-  position:absolute;top:calc(264 * var(--u));left:50%;transform:translateX(-50%);
+  position:absolute;top:calc(284 * var(--u));left:50%;transform:translateX(-50%);
   width:calc(322 * var(--u));text-align:center;color:#fff;font-weight:700;
 }
 .about-hero-sub{font-size:calc(24 * var(--u));line-height:1;}
 .about-hero-main{margin-top:calc(8 * var(--u));font-size:calc(64 * var(--u));line-height:1;font-weight:700;}
 .about-scroll{
-  position:absolute;top:calc(751 * var(--u));left:calc(362 * var(--u));
+  /* The top is the design's 751 on screens at least as tall
+     as the hero, but never lower than 149 units above the
+     screen's bottom edge: at the plain 751 the indicator fell
+     below the fold on short, wide phones (the hero is taller
+     than those screens) and could not be seen at all (the
+     user's report, 2026-12-04). 149 = 900 - 751, so the
+     indicator keeps the design's distance from whichever
+     bottom edge comes first. */
+  position:absolute;top:min(calc(751 * var(--u)), calc(var(--app-h, 100dvh) - (149 * var(--u))));left:calc(362 * var(--u));
   width:calc(19 * var(--u));height:calc(70 * var(--u));
 }
 .about-scroll-arrow{
@@ -539,13 +610,21 @@ body.menu-open .menu-btn span:nth-child(3){
 }
 .gods-hero-shade{position:absolute;inset:0;background:rgba(0,0,0,.1);}
 .gods-hero-title{
-  position:absolute;top:calc(264 * var(--u));left:50%;transform:translateX(-50%);
+  position:absolute;top:calc(284 * var(--u));left:50%;transform:translateX(-50%);
   width:calc(256 * var(--u));text-align:center;color:#fff;font-weight:700;
 }
 .gods-hero-sub{font-size:calc(24 * var(--u));line-height:1;}
 .gods-hero-main{margin-top:calc(8 * var(--u));font-size:calc(64 * var(--u));line-height:1;font-weight:700;white-space:nowrap;}
 .gods-scroll{
-  position:absolute;top:calc(751 * var(--u));left:calc(362 * var(--u));
+  /* The top is the design's 751 on screens at least as tall
+     as the hero, but never lower than 149 units above the
+     screen's bottom edge: at the plain 751 the indicator fell
+     below the fold on short, wide phones (the hero is taller
+     than those screens) and could not be seen at all (the
+     user's report, 2026-12-04). 149 = 900 - 751, so the
+     indicator keeps the design's distance from whichever
+     bottom edge comes first. */
+  position:absolute;top:min(calc(751 * var(--u)), calc(var(--app-h, 100dvh) - (149 * var(--u))));left:calc(362 * var(--u));
   width:calc(19 * var(--u));height:calc(70 * var(--u));
 }
 .gods-scroll-arrow{
@@ -787,3 +866,305 @@ body.menu-open .menu-btn span:nth-child(3){
    shift variables on .gods (see the .gods rule); the canvas
    height and the links/footer transforms above are computed
    from the sum. */
+
+/* Access page (Figma 692:1000): one tall canvas at the draft's
+   coordinates (402 x 3716 of content), like the About and Gods
+   pages. The hero photo is the draft's own manual crop of
+   maso0088: the design places the image at 234.67% x 157.42%
+   of the frame, offset -61.68% / -27.36% - kept as percentages
+   so the crop is exact at any size. */
+.access{position:relative;height:calc(3716 * var(--u));}
+.access-hero{
+  position:absolute;top:0;left:0;
+  width:calc(402 * var(--u));height:calc(900 * var(--u));
+  overflow:hidden;
+}
+.access-hero img{
+  position:absolute;left:-61.68%;top:-27.36%;
+  width:234.67%;height:157.42%;max-width:none;
+}
+.access-hero-shade{position:absolute;inset:0;background:rgba(0,0,0,.1);}
+.access-hero-title{
+  position:absolute;top:calc(284 * var(--u));left:50%;transform:translateX(-50%);
+  width:calc(255 * var(--u));text-align:center;color:#fff;font-weight:700;
+}
+.access-hero-sub{font-size:calc(24 * var(--u));line-height:1;}
+.access-hero-main{margin-top:calc(8 * var(--u));font-size:calc(64 * var(--u));line-height:1;font-weight:700;}
+.access-lead{
+  position:absolute;top:calc(982 * var(--u));left:50%;transform:translateX(-50%);
+  width:calc(229 * var(--u));text-align:center;color:#be7568;
+  font-size:calc(16 * var(--u));font-weight:700;line-height:1.7;letter-spacing:calc(1.28 * var(--u));white-space:nowrap;
+}
+.access-map{
+  position:absolute;top:calc(1178 * var(--u));left:calc(41 * var(--u));
+  width:calc(322 * var(--u));height:calc(322 * var(--u));object-fit:cover;
+}
+.access-address{
+  position:absolute;top:calc(1510 * var(--u));left:calc(41 * var(--u));
+  color:#be7568;font-size:calc(14 * var(--u));font-weight:500;
+  line-height:1.5;letter-spacing:calc(1.12 * var(--u));white-space:nowrap;
+}
+.access-map-btn{
+  position:absolute;top:calc(1574 * var(--u));left:calc(40 * var(--u));
+  width:calc(322 * var(--u));height:calc(50 * var(--u));
+  border:calc(1 * var(--u)) solid #be7568;color:#be7568;
+  font-size:calc(14 * var(--u));font-weight:600;letter-spacing:calc(1.12 * var(--u));
+  display:flex;align-items:center;justify-content:center;text-decoration:none;
+  -webkit-tap-highlight-color:transparent;
+}
+.access-line{position:absolute;left:calc(40 * var(--u));width:calc(200 * var(--u));}
+.access-line.l1{top:calc(1711 * var(--u));}
+.access-line.l2{top:calc(1917 * var(--u));}
+.access-line.l3{top:calc(2219 * var(--u));}
+.access-line.l4{top:calc(2522 * var(--u));}
+.access-h{
+  position:absolute;color:#be7568;
+  font-size:calc(22 * var(--u));font-weight:600;letter-spacing:calc(1.76 * var(--u));white-space:nowrap;
+}
+.access-h-hours{top:calc(1759 * var(--u));left:calc(40 * var(--u));}
+.access-h-train{top:calc(1976 * var(--u));left:calc(41 * var(--u));}
+.access-h-car{top:calc(2277 * var(--u));left:calc(42 * var(--u));}
+.access-hours-body{
+  position:absolute;top:calc(1818 * var(--u));left:calc(40 * var(--u));
+  color:#be7568;font-size:calc(14 * var(--u));font-weight:500;
+  line-height:1.7;letter-spacing:calc(1.12 * var(--u));
+}
+.access-hours-body .b{font-size:calc(16 * var(--u));font-weight:700;letter-spacing:calc(1.28 * var(--u));}
+.access-trains{
+  position:absolute;top:calc(2033 * var(--u));left:calc(40 * var(--u));
+  display:flex;flex-direction:column;gap:calc(18 * var(--u));
+}
+.access-train-name{
+  color:#be7568;font-size:calc(16 * var(--u));font-weight:700;
+  line-height:1.7;letter-spacing:calc(1.28 * var(--u));
+}
+.access-train-station{
+  color:#be7568;font-size:calc(14 * var(--u));font-weight:500;
+  line-height:1.7;letter-spacing:calc(1.12 * var(--u));white-space:nowrap;
+}
+.access-car-lead{
+  position:absolute;top:calc(2339 * var(--u));left:calc(40 * var(--u));
+  width:calc(322 * var(--u));color:#be7568;
+  font-size:calc(16 * var(--u));font-weight:700;line-height:1.7;letter-spacing:calc(1.28 * var(--u));
+}
+.access-car-body{
+  position:absolute;top:calc(2366 * var(--u));left:calc(40 * var(--u));
+  width:calc(322 * var(--u));color:#be7568;
+  font-size:calc(14 * var(--u));font-weight:500;line-height:1.7;letter-spacing:calc(1.12 * var(--u));
+}
+.access-links{
+  position:absolute;top:calc(2657 * var(--u));left:50%;transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:calc(26 * var(--u));
+}
+.access-links a{
+  font-size:calc(16 * var(--u));font-weight:500;color:var(--terra);
+  text-decoration:underline;text-decoration-thickness:calc(1 * var(--u));text-underline-offset:calc(3 * var(--u));white-space:nowrap;
+}
+.access .footer{position:absolute;top:calc(2903 * var(--u));left:0;width:100%;margin-top:0;}
+
+/* Grounds guide page (Figma 692:841): one tall canvas at the
+   draft's coordinates (402 x 4302), like the other detail
+   pages. The hero is maso0090 in the draft's own manual crop
+   (the image at 230.07% x 154.18% of the frame, offset
+   -20.38% / -46.68%, kept as percentages). It uses its own
+   asset (maso0090-hero.webp, this draft's export): the hero
+   instance carries a WIDER crop of the photo than card A's
+   maso0090.webp, and reusing that asset showed a wrongly
+   zoomed KV (the user's check, 2026-12-04). */
+.grounds{position:relative;height:calc(4302 * var(--u));}
+.grounds-hero{
+  position:absolute;top:0;left:0;
+  width:calc(402 * var(--u));height:calc(900 * var(--u));
+  overflow:hidden;
+}
+.grounds-hero img{
+  position:absolute;left:-20.38%;top:-46.68%;
+  width:230.07%;height:154.18%;max-width:none;
+}
+.grounds-hero-shade{position:absolute;inset:0;background:rgba(0,0,0,.1);}
+.grounds-hero-title{
+  position:absolute;top:calc(284 * var(--u));left:50%;transform:translateX(-50%);
+  width:calc(256 * var(--u));text-align:center;color:#fff;font-weight:700;
+}
+.grounds-hero-sub{font-size:calc(24 * var(--u));line-height:1;}
+.grounds-hero-main{margin-top:calc(8 * var(--u));font-size:calc(64 * var(--u));line-height:1;font-weight:700;}
+.grounds-lead{
+  position:absolute;top:calc(985 * var(--u));left:50%;transform:translateX(-50%);
+  width:calc(212 * var(--u));text-align:center;color:#be7568;
+  font-size:calc(16 * var(--u));font-weight:700;line-height:1.7;letter-spacing:calc(1.28 * var(--u));white-space:nowrap;
+}
+.grounds-intro{
+  position:absolute;top:calc(1127 * var(--u));left:calc(20 * var(--u));
+  width:calc(362 * var(--u));color:#be7568;
+  font-size:calc(14 * var(--u));font-weight:500;line-height:1.7;letter-spacing:calc(1.12 * var(--u));
+}
+.grounds-intro .dropcap{font-size:calc(48 * var(--u));}
+.grounds-photo{
+  position:absolute;left:calc(40 * var(--u));
+  width:calc(322 * var(--u));height:calc(322 * var(--u));object-fit:cover;
+}
+.grounds-photo.p1{top:calc(1413.02 * var(--u));}
+.grounds-photo.p2{top:calc(1840.43 * var(--u));}
+.grounds-photo.p3{top:calc(2279.52 * var(--u));}
+.grounds-cap{
+  position:absolute;left:0;width:100%;text-align:center;color:#be7568;
+  font-size:calc(15 * var(--u));font-weight:600;line-height:1.7;letter-spacing:calc(1.2 * var(--u));
+}
+.grounds-cap.c1{top:calc(1743.92 * var(--u));}
+.grounds-cap.c2{top:calc(2178.43 * var(--u));}
+.grounds-cap.c3{top:calc(2617.58 * var(--u));}
+.grounds-cap.c4{top:calc(3141.69 * var(--u));}
+.grounds-mapbox{
+  position:absolute;top:calc(2711 * var(--u));left:calc(40 * var(--u));
+  width:calc(322 * var(--u));height:calc(420.18 * var(--u));background:#fff;
+}
+.grounds-links{
+  position:absolute;top:calc(3254 * var(--u));left:50%;transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;
+}
+.grounds-links a{
+  font-size:calc(16 * var(--u));font-weight:500;color:var(--terra);
+  text-decoration:underline;text-decoration-thickness:calc(1 * var(--u));text-underline-offset:calc(3 * var(--u));white-space:nowrap;
+}
+.grounds .footer{position:absolute;top:calc(3489 * var(--u));left:0;width:100%;margin-top:0;}
+
+/* Worship steps page (Figma 692:865): one tall canvas at the
+   draft's coordinates (402 x 4385), like the other detail
+   pages. The hero is IMG_9216 in the draft's own manual crop
+   (the image at 179.03% x 119.96% of the frame, offset
+   -48.01% / -3.77%, kept as percentages). */
+.steps{position:relative;height:calc(4385 * var(--u));}
+.steps-hero{
+  position:absolute;top:0;left:0;
+  width:calc(402 * var(--u));height:calc(900 * var(--u));
+  overflow:hidden;
+}
+.steps-hero img{
+  position:absolute;left:-48.01%;top:-3.77%;
+  width:179.03%;height:119.96%;max-width:none;
+}
+.steps-hero-shade{position:absolute;inset:0;background:rgba(0,0,0,.1);}
+.steps-hero-title{
+  position:absolute;top:calc(284 * var(--u));left:50%;transform:translateX(-50%);
+  width:calc(256 * var(--u));text-align:center;color:#fff;font-weight:700;
+}
+.steps-hero-sub{font-size:calc(24 * var(--u));line-height:1;}
+.steps-hero-main{margin-top:calc(8 * var(--u));font-size:calc(64 * var(--u));line-height:1;font-weight:700;}
+.steps-lead{
+  position:absolute;top:calc(998 * var(--u));left:50%;transform:translateX(-50%);
+  text-align:center;color:#be7568;
+  font-size:calc(16 * var(--u));font-weight:700;line-height:1.7;letter-spacing:calc(1.28 * var(--u));white-space:nowrap;
+}
+/* The four steps: a numbered theme row (a solid circle with
+   the step number, then the title), an empty white photo box
+   (the draft's photos are not placed yet) and the description.
+   Steps 1-3 are terra; step 4's circle and title are the
+   site red, as drawn. */
+.step-theme{
+  position:absolute;left:calc(40 * var(--u));
+  display:flex;align-items:center;gap:calc(14 * var(--u));
+}
+.step-theme.t1{top:calc(1271 * var(--u));}
+.step-theme.t2{top:calc(1803 * var(--u));}
+.step-theme.t3{top:calc(2307 * var(--u));}
+.step-theme.t4{top:calc(2811 * var(--u));}
+.step-num{
+  width:calc(34 * var(--u));height:calc(34 * var(--u));border-radius:50%;
+  background:var(--terra);color:#fff;
+  display:flex;align-items:center;justify-content:center;
+  font-size:calc(18 * var(--u));font-weight:600;
+}
+.step-title{font-size:calc(16 * var(--u));font-weight:600;letter-spacing:calc(1.28 * var(--u));color:var(--terra);white-space:nowrap;}
+.step-theme.t4 .step-num{background:var(--red);}
+.step-theme.t4 .step-title{color:var(--red);}
+.step-box{
+  position:absolute;left:calc(40 * var(--u));
+  width:calc(322 * var(--u));height:calc(322 * var(--u));background:#fff;
+}
+.step-box.b1{top:calc(1325 * var(--u));}
+.step-box.b2{top:calc(1857 * var(--u));}
+.step-box.b3{top:calc(2361 * var(--u));}
+.step-box.b4{top:calc(2865 * var(--u));}
+.step-desc{
+  position:absolute;left:calc(40 * var(--u));width:calc(322 * var(--u));
+  color:#be7568;font-size:calc(14 * var(--u));font-weight:500;line-height:1.7;letter-spacing:calc(1.12 * var(--u));
+}
+.step-desc.d1{top:calc(1661 * var(--u));}
+.step-desc.d2{top:calc(2189 * var(--u));}
+.step-desc.d3{top:calc(2693 * var(--u));}
+.step-desc.d4{top:calc(3197 * var(--u));}
+.steps-links{
+  position:absolute;top:calc(3390 * var(--u));left:50%;transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;
+}
+.steps-links a{
+  font-size:calc(16 * var(--u));font-weight:500;color:var(--terra);
+  text-decoration:underline;text-decoration-thickness:calc(1 * var(--u));text-underline-offset:calc(3 * var(--u));white-space:nowrap;
+}
+.steps .footer{position:absolute;top:calc(3572 * var(--u));left:0;width:100%;margin-top:0;}
+
+/* Light offering page (Figma 692:927): one tall canvas at
+   the draft's coordinates (402 x 3887), like the other detail
+   pages. The hero is maso0058 in the draft's own manual crop
+   (the image at 204.71% x 137.17% of the frame, offset
+   -36.4% / -30.48%, kept as percentages). */
+.komyo{position:relative;height:calc(3887 * var(--u));}
+.komyo-hero{
+  position:absolute;top:0;left:0;
+  width:calc(402 * var(--u));height:calc(900 * var(--u));
+  overflow:hidden;
+}
+.komyo-hero img{
+  position:absolute;left:-36.4%;top:-30.48%;
+  width:204.71%;height:137.17%;max-width:none;
+}
+.komyo-hero-shade{position:absolute;inset:0;background:rgba(0,0,0,.1);}
+.komyo-hero-title{
+  position:absolute;top:calc(284 * var(--u));left:50%;transform:translateX(-50%);
+  width:calc(192 * var(--u));text-align:center;color:#fff;font-weight:700;
+}
+.komyo-hero-sub{font-size:calc(24 * var(--u));line-height:1;}
+.komyo-hero-main{margin-top:calc(8 * var(--u));font-size:calc(64 * var(--u));line-height:1;font-weight:700;}
+/* The staggered two-line lead, the gods page's pattern:
+   line 2 sits lower and further right. */
+.komyo-lead{
+  position:absolute;top:calc(989 * var(--u));left:0;width:100%;
+  color:#be7568;font-size:calc(16 * var(--u));font-weight:700;line-height:1.7;letter-spacing:calc(1.28 * var(--u));
+}
+.komyo-lead-a{position:absolute;left:calc(93 * var(--u));}
+.komyo-lead-b{position:absolute;top:calc(31 * var(--u));left:calc(155 * var(--u));}
+.komyo-intro{
+  position:absolute;top:calc(1092 * var(--u));left:calc(20 * var(--u));
+  width:calc(362 * var(--u));color:#be7568;
+  font-size:calc(14 * var(--u));font-weight:500;line-height:1.7;letter-spacing:calc(1.12 * var(--u));
+}
+.komyo-intro .dropcap{font-size:calc(48 * var(--u));letter-spacing:calc(3.84 * var(--u));}
+.komyo-photo{
+  position:absolute;top:calc(1270 * var(--u));left:calc(40 * var(--u));
+  width:calc(322 * var(--u));height:calc(322 * var(--u));object-fit:cover;
+}
+.komyo-story{
+  position:absolute;top:calc(1636 * var(--u));left:calc(40 * var(--u));
+  width:calc(322 * var(--u));color:#be7568;
+  font-size:calc(16 * var(--u));font-weight:400;line-height:1.7;letter-spacing:calc(1.28 * var(--u));
+}
+.komyo-line{position:absolute;left:calc(40 * var(--u));width:calc(200 * var(--u));}
+.komyo-line.l1{top:calc(2358 * var(--u));}
+.komyo-line.l2{top:calc(2541 * var(--u));}
+.komyo-line.l3{top:calc(2735 * var(--u));}
+.komyo-sec{
+  position:absolute;left:calc(40 * var(--u));width:calc(322 * var(--u));
+  color:#be7568;font-size:calc(14 * var(--u));font-weight:500;line-height:1.7;letter-spacing:calc(1.12 * var(--u));
+}
+.komyo-sec.s1{top:calc(2420 * var(--u));}
+.komyo-sec.s2{top:calc(2601 * var(--u));}
+.komyo-sec-h{font-size:calc(16 * var(--u));font-weight:600;letter-spacing:calc(1.28 * var(--u));}
+.komyo-links{
+  position:absolute;top:calc(2883 * var(--u));left:50%;transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;
+}
+.komyo-links a{
+  font-size:calc(16 * var(--u));font-weight:500;color:var(--terra);
+  text-decoration:underline;text-decoration-thickness:calc(1 * var(--u));text-underline-offset:calc(3 * var(--u));white-space:nowrap;
+}
+.komyo .footer{position:absolute;top:calc(3074 * var(--u));left:0;width:100%;margin-top:0;}

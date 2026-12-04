@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>参拝手順 | 東京媽祖廟</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;500;600;700&family=Noto+Serif:wght@600&family=Yuji+Boku&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="page">
+
+  <!-- Navigation: over this page's dark hero photo the bar starts
+       out light (see .nav.on-dark in style.css) -->
+  <header class="nav on-dark" id="nav">
+    <button class="menu-btn" id="menuBtn" aria-label="メニューを開く">
+      <span></span><span></span><span></span>
+    </button>
+    <a class="logo" href="index.html">東京媽祖廟</a>
+    <span class="nav-spacer"></span>
+  </header>
+
+  <div class="menu-dim" id="menuDim"></div>
+
+  <!-- Menu overlay: the user's opened-menu design (Figma
+       692:794) - cream ground, terra text, chevron groups -->
+  <div class="menu-overlay" id="menuOverlay" hidden>
+    <nav class="menu-list">
+      <div class="menu-group">
+        <h3>東京媽祖廟<img class="menu-chev" src="assets/menu-chevron.svg" alt=""></h3>
+        <div class="menu-links"><div class="menu-links-in">
+          <a href="about.html">東京媽祖廟について</a>
+          <a href="gods.html">神様たち</a>
+          <a href="#">よくある質問</a>
+          <a href="access.html">アクセス</a>
+        </div></div>
+      </div>
+      <div class="menu-group">
+        <h3>お参り<img class="menu-chev" src="assets/menu-chevron.svg" alt=""></h3>
+        <div class="menu-links"><div class="menu-links-in">
+          <a href="grounds.html">境内案内</a>
+          <a href="steps.html">参拝手順</a>
+        </div></div>
+      </div>
+      <div class="menu-group g3">
+        <h3>ご祈願<img class="menu-chev" src="assets/menu-chevron.svg" alt=""></h3>
+        <div class="menu-links"><div class="menu-links-in">
+          <a href="#">縁結び</a>
+          <a href="komyo.html">光明灯</a>
+        </div></div>
+      </div>
+      <div class="menu-group solo">
+        <h3><a href="#">年間行事</a></h3>
+      </div>
+    </nav>
+    <div class="menu-sns"><img src="assets/sns-menu.svg" alt="SNS"></div>
+  </div>
+
+    <!-- Worship steps page: one tall canvas at the draft's
+       coordinates (402 x 4385), every block at its Figma
+       position. The hero title sits at 284, the height the
+       user settled for the detail pages' hero titles on
+       2026-12-04 (the draft's own sits at 350). The four
+       photo slots are the draft's empty white boxes (no
+       photos placed yet), like the grounds page's map box.
+       The draft's stray copyright text (692:866) is not
+       reproduced; the footer's own is the real one. -->
+  <main class="steps">
+
+    <div class="steps-hero">
+      <img src="assets/IMG_9216.webp" alt="線香の煙">
+      <div class="steps-hero-shade"></div>
+    </div>
+    <div class="steps-hero-title">
+      <p class="steps-hero-sub">お参り</p>
+      <h1 class="steps-hero-main">参拝手順</h1>
+    </div>
+    <div class="about-scroll" aria-hidden="true">
+      <img class="about-scroll-arrow" src="assets/scroll-arrow.svg" alt="">
+      <span class="about-scroll-text">SCROLL</span>
+    </div>
+
+    <p class="steps-lead">はじめてでも、<br>ふらりと立ち寄った<br>だけでも大丈夫。<br>けむりに想いをのせて、<br>四つの階段、三箇所<br>をのぼってみましょう。</p>
+
+    <div class="step-theme t1"><span class="step-num">1</span><span class="step-title">線香を受け取る</span></div>
+    <div class="step-box b1"></div>
+    <p class="step-desc d1">1階の受付で線香を受け取るか、香油料を納めて求めます。一般に一人約7本で、各殿に1本ずつ供えます。</p>
+
+    <div class="step-theme t2"><span class="step-num">2</span><span class="step-title">最初に天公炉を拝む</span></div>
+    <div class="step-box b2"></div>
+    <p class="step-desc d2">建物を出て、屋外の天公炉で天の神々に焼香し、氏名と参拝の目的を伝えます。</p>
+
+    <div class="step-theme t3"><span class="step-num">3</span><span class="step-title">階順に参拝する</span></div>
+    <div class="step-box b3"></div>
+    <p class="step-desc d3">2階の関帝殿、3階の媽祖殿、4階の観音殿へ進み、各階で焼香します。</p>
+
+    <div class="step-theme t4"><span class="step-num">4</span><span class="step-title">心を込めて祈る</span></div>
+    <div class="step-box b4"></div>
+    <p class="step-desc d4">焼香の際、心の中で氏名、住所、願い事を述べ、神仏へ真心を伝えます。</p>
+
+    <nav class="steps-links">
+      <a href="grounds.html">境内案内</a>
+    </nav>
+
+    <footer class="footer">
+      <nav class="footer-list">
+        <div class="fgroup">
+          <h3>東京媽祖廟</h3>
+          <a href="about.html">東京媽祖廟について</a>
+          <a href="gods.html">神様たち</a>
+        </div>
+        <div class="fgroup">
+          <h3>お参り</h3>
+          <a href="grounds.html">境内案内</a>
+          <a href="steps.html">参拝手順</a>
+          <a href="access.html">アクセス</a>
+          <a href="#">よくある質問</a>
+        </div>
+        <div class="fgroup">
+          <h3>ご祈願</h3>
+          <a href="komyo.html">光明灯</a>
+          <a href="#">縁結び</a>
+        </div>
+        <div class="fgroup">
+          <h3>年間行事</h3>
+        </div>
+      </nav>
+      <img class="footer-sns" src="assets/sns.svg" alt="SNS">
+      <p class="footer-copy">© 2026 東京媽祖廟</p>
+    </footer>
+
+  </main>
+
+</div>
+<script src="script.js"></script>
+</body>
+</html>
