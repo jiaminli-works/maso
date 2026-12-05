@@ -36,15 +36,52 @@
 }
 @keyframes loader-emblem-in{from{opacity:0;}to{opacity:.5;}}
 .loader-bar{
-  position:absolute;top:calc(431.48 * (100vw / 402));left:50%;
+  position:absolute;top:calc(423.48 * (100vw / 402));left:50%;
   transform:translateX(-50%);
   width:calc(120 * (100vw / 402));height:calc(2 * (100vw / 402));
   border-radius:calc(1 * (100vw / 402));
-  background:rgba(190,117,104,.25);overflow:hidden;
+  /* The track's own alpha is .5, so under the bar's .5
+     opacity it lands at the .25 it had before - visible
+     but faint (the user's direction, 2026-12-05). */
+  background:rgba(190,117,104,.5);overflow:hidden;
+  /* The whole bar (track and fill) sits at the emblem's
+     opacity, .5 (the user's direction, 2026-12-05). */
+  opacity:.5;
 }
 .loader-fill{
   display:block;height:100%;background:#be7568;
   transform:scaleX(0);transform-origin:left center;
+}
+/* Tablets (same breakpoint as the tablet layer in
+   style.css): the emblem and bar keep the phone's logic -
+   on the 402x900 design canvas the emblem's top sits at
+   378.76 of 900, about 42% down the screen, with the bar
+   just under the emblem. The phone rules reach that spot
+   through the width unit, which only works at phone
+   aspect ratios: on a tablet the same calc lands at ~71%
+   of the height in portrait and off-screen in landscape.
+   So the emblem's top here is the exact sum of card A's
+   fixed tablet geometry above its ornament - padding-top
+   (210, or 168 on small tablets) + the lead's three lines
+   + the divider and its margin + the body's four lines
+   and margin + the ornament's own margin-top = 536.2
+   (430.8 small) - so the loader's emblem sits precisely
+   where the page's ornament will land, as on the phone.
+   (An earlier version anchored the top to the screen
+   height instead; once card A's tablet padding-top grew,
+   the two spots drifted apart - the user's report,
+   2026-12-05. If card A's tablet spacing changes, these
+   tops must be re-summed.) The emblem is a fixed size per
+   tier (120px wide, 104px on small tablets), matching
+   card A's ornament in style.css exactly, and the bar
+   sits the emblem's height plus 12 below its top. */
+@media (min-width:600px) and (min-height:600px){
+  .loader-emblem{top:536.2px;width:120px;height:61.85px;}
+  .loader-bar{top:610.1px;height:2.5px;border-radius:1.25px;}
+}
+@media (min-width:600px) and (max-width:899px) and (min-height:600px){
+  .loader-emblem{top:430.8px;width:104px;height:53.6px;}
+  .loader-bar{top:496.4px;}
 }
 html.is-loading,html.is-loading body{overflow:hidden;}
 /* Card A's entrance (2026-12-04): while the loader is up
@@ -85,7 +122,9 @@ html.entered .card-a-body{
        exactly (top 378.76 units, 67.36 x 34.72, opacity .5),
        so when the loader fades, the page's own ornament is
        already in that spot. The emblem fades in; the bar
-       sits 18 units under it (top 431.48). Self-contained:
+       sits 10 units under it (top 423.48; raised closer
+       to the emblem at the user's direction, 2026-12-05).
+       Self-contained:
        the styles are in
        the <style> block in <head>, the driver is the inline
        script right below. -->
@@ -151,7 +190,7 @@ html.entered .card-a-body{
   })();
   </script>
 
-<div class="page">
+<div class="page home tab">
 
   <!-- Navigation -->
   <header class="nav" id="nav">
@@ -195,7 +234,7 @@ html.entered .card-a-body{
         <h3><a href="events.html">年間行事</a></h3>
       </div>
     </nav>
-    <div class="menu-sns"><a href="#" aria-label="Instagram"><img src="assets/sns-menu-instagram.svg" alt="Instagram"></a><a href="#" aria-label="Facebook"><img src="assets/sns-menu-facebook.svg" alt="Facebook"></a></div>
+    <div class="menu-sns"><a href="#" aria-label="Instagram"><img src="assets/sns-menu-instagram.svg" alt="Instagram"></a><a href="https://www.facebook.com/TokyoMASO/?ref=embed_page" target="_blank" rel="noopener" aria-label="Facebook"><img src="assets/sns-menu-facebook.svg" alt="Facebook"></a></div>
   </div>
 
   <!-- Concept cards (2026-12-03 redesign: no hero, four cards;
@@ -319,8 +358,15 @@ html.entered .card-a-body{
     </div>
   </section>
 
-  <!-- Footer -->
-  <footer class="footer">
+  <!-- Footer (homepage only: the dragon emblem at the
+       footer's top separates it from the red grounds section
+       above - the two share the same red and blended
+       together. The emblem's own red is the footer's red,
+       so on this background it uses a cream version, like
+       the footer's SNS icons; the user's direction,
+       2026-12-05) -->
+  <footer class="footer footer-with-ornament">
+    <img class="footer-ornament" src="assets/roof-ornament-cream.webp" alt="">
     <nav class="footer-list" aria-label="フッター">
       <div class="fgroup">
         <h3>東京媽祖廟</h3>
@@ -343,7 +389,7 @@ html.entered .card-a-body{
         <h3>年間行事</h3>
       </div>
     </nav>
-    <div class="footer-sns"><a href="#" aria-label="Instagram"><img src="assets/sns-instagram.svg" alt="Instagram"></a><a href="#" aria-label="Facebook"><img src="assets/sns-facebook.svg" alt="Facebook"></a></div>
+    <div class="footer-sns"><a href="#" aria-label="Instagram"><img src="assets/sns-instagram.svg" alt="Instagram"></a><a href="https://www.facebook.com/TokyoMASO/?ref=embed_page" target="_blank" rel="noopener" aria-label="Facebook"><img src="assets/sns-facebook.svg" alt="Facebook"></a></div>
     <p class="footer-copy">© 2026 東京媽祖廟</p>
   </footer>
 

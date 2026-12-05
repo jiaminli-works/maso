@@ -514,10 +514,44 @@ body.menu-open .menu-btn span:nth-child(3){
   height:calc(813 * var(--u));
   /* Side padding matches .section-body (20), so the footer's left
      edge lines up with the content above it. */
-  padding:calc(79 * var(--u)) calc(20 * var(--u)) calc(30 * var(--u));
+  /* Bottom padding 14 (was 30): the copyright line sits
+     closer to the page's bottom edge (the user's
+     direction, 2026-12-05). The SNS row and copy are
+     bottom-pinned by their auto margin, so the freed
+     space lands in the gap above the SNS row. */
+  padding:calc(79 * var(--u)) calc(20 * var(--u)) calc(14 * var(--u));
   display:flex;flex-direction:column;
 }
 .footer-list{display:flex;flex-direction:column;gap:calc(33 * var(--u));}
+/* Homepage only: the dragon emblem at the footer's top,
+   at card A's ornament size, in a cream version (the
+   emblem's own red is the footer's red and would vanish
+   on it - the footer's SNS icons are cream for the same
+   reason). It separates the footer from the red section
+   above (the user's direction, 2026-12-05). It is
+   centred in the band between the grounds section's
+   境内案内 link and the footer's first heading (the
+   user's measure, 2026-12-05): above the emblem the
+   band holds the section's 70 bottom padding, the
+   footer's -1 top margin and its 79 top padding = 148,
+   so the space below it is 148 too. The homepage
+   footer is lengthened to hold it (see
+   .footer-with-ornament) so the SNS row and copy,
+   pinned to its bottom by their auto margin, keep their
+   places and nothing else shifts. */
+.footer-ornament{
+  display:block;width:calc(67.36 * var(--u));height:calc(34.72 * var(--u));
+  margin:0 auto calc(148 * var(--u));
+}
+/* Homepage only: the footer is 183 taller than the
+   shared 813 - the ornament (34.72) and the 148 of space
+   below it, plus enough length to give the SNS row the
+   same free space above it as the other pages' footers
+   have (the ornament had eaten it down to almost
+   nothing; the user's report, 2026-12-05). The SNS row
+   and copy are bottom-pinned, so the added length lands
+   entirely in the gap above them. */
+.footer-with-ornament{height:calc(996 * var(--u));}
 /* The footer's link groups used to share the menu's
    .menu-group styles; when the menu became an accordion the
    two had to be separated (the menu's new rules broke the
@@ -1095,8 +1129,12 @@ body.menu-open .menu-btn span:nth-child(3){
   position:absolute;top:calc(2711 * var(--u));left:calc(40 * var(--u));
   width:calc(322 * var(--u));height:calc(420.18 * var(--u));background:#fff;
 }
+/* The single link is centred in the band between the
+   last caption (bottom 3167) and the footer (top 3489) -
+   it sat high as drawn in the draft (the user's report,
+   2026-12-05). */
 .grounds-links{
-  position:absolute;top:calc(3254 * var(--u));left:50%;transform:translateX(-50%);
+  position:absolute;top:calc(3317 * var(--u));left:50%;transform:translateX(-50%);
   display:flex;flex-direction:column;align-items:center;
 }
 .grounds-links a{
@@ -1133,8 +1171,17 @@ body.menu-open .menu-btn span:nth-child(3){
   font-size:calc(16 * var(--u));font-weight:700;line-height:1.7;letter-spacing:calc(1.28 * var(--u));white-space:nowrap;
 }
 /* The four steps: a numbered theme row (a solid circle with
-   the step number, then the title), an empty white photo box
-   (the draft's photos are not placed yet) and the description.
+   the step number, then the title), a photo box and the
+   description. The boxes start as empty white placeholders
+   (the draft's photos were not placed); all four steps
+   now hold the user's photos (maso0047, an incense
+   close-up; IMG_9186, the outdoor incense burner;
+   Frame 33, the three halls' altar statues in strips;
+   maso0009 1, the lotus lamps - all added 2026-12-05)
+   at the boxes' exact geometry, cover-fitted like the
+   grounds page's photos - the photos are square, so
+   nothing is cropped. The white .step-box placeholder
+   rule was removed once the last box was filled.
    All four steps are terra. (The draft drew step 4's circle
    and title in the site red; the user called that their own
    mistake and had it unified with steps 1-3 on 2026-12-04.) */
@@ -1154,14 +1201,14 @@ body.menu-open .menu-btn span:nth-child(3){
 }
 .step-title{font-size:calc(16 * var(--u));font-weight:600;letter-spacing:calc(1.28 * var(--u));color:var(--terra);white-space:nowrap;}
 
-.step-box{
+.step-photo{
   position:absolute;left:calc(40 * var(--u));
-  width:calc(322 * var(--u));height:calc(322 * var(--u));background:#fff;
+  width:calc(322 * var(--u));height:calc(322 * var(--u));object-fit:cover;
 }
-.step-box.b1{top:calc(1325 * var(--u));}
-.step-box.b2{top:calc(1857 * var(--u));}
-.step-box.b3{top:calc(2361 * var(--u));}
-.step-box.b4{top:calc(2865 * var(--u));}
+.step-photo.p1{top:calc(1325 * var(--u));}
+.step-photo.p2{top:calc(1857 * var(--u));}
+.step-photo.p3{top:calc(2361 * var(--u));}
+.step-photo.p4{top:calc(2865 * var(--u));}
 .step-desc{
   position:absolute;left:calc(40 * var(--u));width:calc(322 * var(--u));
   color:#be7568;font-size:calc(14 * var(--u));font-weight:500;line-height:1.7;letter-spacing:calc(1.12 * var(--u));
@@ -1170,8 +1217,12 @@ body.menu-open .menu-btn span:nth-child(3){
 .step-desc.d2{top:calc(2189 * var(--u));}
 .step-desc.d3{top:calc(2693 * var(--u));}
 .step-desc.d4{top:calc(3197 * var(--u));}
+/* The single link is centred in the band between the
+   last description (bottom 3245) and the footer (top
+   3572) - it sat slightly high as drawn in the draft
+   (the user's report, 2026-12-05). */
 .steps-links{
-  position:absolute;top:calc(3390 * var(--u));left:50%;transform:translateX(-50%);
+  position:absolute;top:calc(3397 * var(--u));left:50%;transform:translateX(-50%);
   display:flex;flex-direction:column;align-items:center;
 }
 .steps-links a{
@@ -1303,17 +1354,26 @@ body.menu-open .menu-btn span:nth-child(3){
 /* Annual events page (events.html): the Figma お知らせ
    draft (692:943) - the frame is named お知らせ but its hero
    title is 年間行事, and that is the page's subject (the
-   menu's solo 年間行事 link leads here). Content canvas
-   402 x 2508 (footer at 1695); the draft frame is 3343 with
-   a stray copyright text at 4121, neither reproduced. Hero
-   = IMG_9219 in the draft's own manual crop (223.53% x
-   149.8% of the frame, offset -28.29% / -11.38%),
-   black-10% shade, the single 64-unit title at 284 (the
-   settled detail-page height; the draft's own is 386). The
-   body is the draft's own placeholder text -
-   「コンテンツ / 準備中」 in two centred lines - with the
-   draft's blank kept below it. */
-.events{position:relative;height:calc(2508 * var(--u));}
+   menu's solo 年間行事 link leads here). The draft frame
+   is 3343 with a stray copyright text at 4121, neither
+   reproduced. Hero = IMG_9219 in the draft's own manual
+   crop (223.53% x 149.8% of the frame, offset -28.29% /
+   -11.38%), black-10% shade, the single 64-unit title at
+   284 (the settled detail-page height; the draft's own is
+   386). The draft's body was a placeholder
+   (「コンテンツ / 準備中」); the content was designed on
+   2026-12-05 from the user's materials on the lunar
+   festival year, in the site's idiom and in flow (the FAQ
+   page's pattern): a centred lead, the general lunar dates
+   as a divider-ruled list (the Mazu date marked in the
+   site red - it is the temple's key annual festival),
+   three note blocks and the footer. The first two note
+   blocks' content is centred between its divider lines:
+   the heading's top padding and the gap below the
+   paragraph (the next block's top margin) are both 33.
+   Below the last block the footer keeps the FAQ page's
+   125 gap, at the user's direction. */
+.events{position:relative;}
 .events-hero{
   position:absolute;top:0;left:0;
   width:calc(402 * var(--u));height:calc(900 * var(--u));
@@ -1328,12 +1388,48 @@ body.menu-open .menu-btn span:nth-child(3){
   position:absolute;top:calc(284 * var(--u));left:50%;transform:translateX(-50%);
   text-align:center;color:#fff;font-size:calc(64 * var(--u));font-weight:700;line-height:1;white-space:nowrap;
 }
-.events-note{
-  position:absolute;top:calc(1133 * var(--u));left:50%;transform:translateX(-50%);
+/* The 982 offset clears the 900-tall hero; it is padding,
+   not margin, so it cannot collapse through the main
+   (the FAQ page's lesson). */
+.events-body{padding-top:calc(982 * var(--u));}
+.events-lead{
   text-align:center;color:#be7568;
-  font-size:calc(14 * var(--u));font-weight:500;line-height:1.7;letter-spacing:calc(1.12 * var(--u));
+  font-size:calc(16 * var(--u));font-weight:700;line-height:1.7;letter-spacing:calc(1.28 * var(--u));
 }
-.events .footer{position:absolute;top:calc(1695 * var(--u));left:0;width:100%;margin-top:0;}
+.events-list{margin-top:calc(72 * var(--u));}
+.events-line{display:block;width:calc(362 * var(--u));margin-left:calc(20 * var(--u));}
+.events-list-title{
+  padding:calc(18 * var(--u)) calc(40 * var(--u)) calc(4 * var(--u));
+  font-size:calc(16 * var(--u));font-weight:700;color:var(--terra);letter-spacing:calc(1.2 * var(--u));
+}
+.ev-row{
+  display:flex;align-items:baseline;
+  padding:calc(13 * var(--u)) calc(40 * var(--u));
+}
+.ev-date{
+  flex:none;width:calc(96 * var(--u));
+  font-size:calc(15 * var(--u));font-weight:700;color:var(--terra);letter-spacing:calc(1.2 * var(--u));
+}
+.ev-name{
+  font-size:calc(15 * var(--u));font-weight:500;color:#be7568;
+  line-height:1.5;letter-spacing:calc(1.12 * var(--u));
+}
+.ev-row.special .ev-name{color:var(--red);font-weight:700;}
+.ev-sub{
+  display:block;margin-top:calc(4 * var(--u));
+  font-size:calc(12 * var(--u));font-weight:500;color:#be7568;letter-spacing:calc(1.12 * var(--u));
+}
+.ev-block{margin-top:calc(33 * var(--u));}
+.ev-block h2{
+  padding:calc(33 * var(--u)) calc(40 * var(--u)) 0;
+  font-size:calc(15 * var(--u));font-weight:700;color:var(--terra);letter-spacing:calc(1.2 * var(--u));
+}
+.ev-block p{
+  padding:calc(10 * var(--u)) calc(40 * var(--u)) 0;
+  font-size:calc(14 * var(--u));font-weight:500;color:#be7568;
+  line-height:1.7;letter-spacing:calc(1.12 * var(--u));
+}
+.events .footer{margin-top:calc(125 * var(--u));}
 
 /* FAQ page (faq.html): the Figma よくある質問 draft
    (692:959). The hero is the maso0158 photo (217.39% x
@@ -1475,4 +1571,591 @@ body.menu-open .menu-btn span:nth-child(3){
   .about-hero-main,.gods-hero-main,.access-hero-main,.grounds-hero-main,
   .steps-hero-main,.komyo-hero-main,.enmusubi-hero-main,.faq-hero-main,
   .events-hero-title{animation:none;}
+}
+
+/* ============================================================
+   Tablet layout (begun 2026-12-05 at the user's
+   direction with the homepage; the About page followed
+   the same day, and the remaining eight detail pages
+   after it, each with the same treatment).
+
+   The phone design scales everything with the viewport
+   (--u = 100vw / 402, uncapped), which on a tablet blows
+   the type up to poster size and leaves the extra width
+   unused. Following ordinary tablet practice, this layer
+   instead: caps the chrome (nav, menu, footer) at fixed,
+   readable sizes; gives the three homepage sections a
+   two-column layout (photo beside text, the middle one
+   reversed) so the width is used by the layout, not by
+   inflating the text; and centres card A's texts at
+   readable sizes over its full-bleed photo. The concept
+   cards B-D keep their proportional geometry, but their
+   type is capped per tier (see the cards block below).
+   The loader is self-contained in index.html and carries
+   its own tablet rules there.
+
+   The breakpoints are pure size ranges, never device
+   models: the tablet layout runs from 600px wide up
+   (with min-height 600, which keeps landscape phones -
+   short screens - on the phone layout), and a second
+   tier below 900px narrows the type and padding for
+   smaller tablets (see its own block). The range was
+   tuned on the iPad Pro and iPad mini sizes, but 600px
+   is the entry so the smaller Android tablets and
+   foldables in the 600-743 band are covered too, not
+   just the two iPads (the user's confirmation, 2026-12-
+   05). Portrait phones top out around 480px wide, so
+   nothing in the 600+ range can be a phone. Scoping:
+   the shared chrome (nav, menu, footer, underlines) is
+   scoped to .tab, a class a page's wrapper carries when
+   the page opts into the tablet layout; page content is
+   scoped to the page's own class (.home for the
+   homepage, .about for the About page) or, on the detail
+   pages, to their page-prefixed classes. All ten pages
+   now opt in.
+   ============================================================ */
+@media (min-width:600px) and (min-height:600px){
+
+  /* Nav: a fixed-height bar with a readable title,
+     instead of the unit-scaled 115px bar. The arrangement
+     itself is NOT changed - button at the left, title
+     centred, as on the phone (the user's rule, 2026-12-05;
+     an arrangement change was tried and reverted). */
+  /* Bar height 68px on the large tier (was 76 - a
+     touch tall, the user's report, 2026-12-05); the
+     small tier below takes 60px instead. */
+  .tab .nav{height:68px;padding-left:32px;padding-right:32px;}
+  .tab .logo{font-size:29px;}
+  .tab .menu-btn{width:26px;gap:6px;padding:4px 0;}
+  .tab .menu-btn span{height:2px;}
+  /* The open state's x is formed by sliding the outer
+     bars by exactly one pitch (bar height + gap) - the
+     base rules compute that pitch in fluid units, which
+     no longer matches this fixed-size button, so the bars
+     overshot and the x splayed apart (the user's bug
+     report, 2026-12-05). Here the pitch is 2 + 6 = 8px. */
+  body.menu-open .tab .menu-btn span:nth-child(1){transform:translateY(8px) rotate(45deg);}
+  body.menu-open .tab .menu-btn span:nth-child(3){transform:translateY(-8px) rotate(-45deg);}
+  .tab .nav-spacer{width:26px;}
+
+  /* Menu overlay: the list runs the full width between
+     the side margins, as on the phone, and the group
+     chevrons ride its right edge (left: calc(100% - 21px)
+     below), spreading naturally with the screen instead
+     of sitting at a fixed offset (the user's direction,
+     2026-12-05). The list's whole rhythm (group gaps,
+     link gaps, indents) is fixed pixels here - the first
+     pass had only sized the type, leaving the phone's
+     fluid-unit gaps in place (the user's "half-adjusted"
+     report, 2026-12-05). */
+  .tab .menu-list{margin:128px 48px 48px;width:auto;}
+  .tab .menu-group{margin-top:40px;}
+  .tab .menu-group.g3,.tab .menu-group.solo{margin-top:40px;}
+  .tab .menu-group.closed + .menu-group{margin-top:24px;}
+  .tab .menu-group h3{font-size:27px;}
+  .tab .menu-links{margin-top:20px;margin-left:20px;}
+  .tab .menu-group:first-child .menu-links{margin-top:28px;}
+  .tab .menu-group.g3 .menu-links{margin-top:19px;}
+  .tab .menu-links a{font-size:18px;margin-top:9px;}
+  .tab .menu-group.g3 .menu-links a{margin-top:8px;}
+  .tab .menu-chev{left:calc(100% - 21px);top:16px;width:10px;height:18px;}
+  .tab .menu-sns{height:26px;gap:24px;margin-bottom:48px;}
+
+  /* Card A: the same centred composition, at tablet
+     reading sizes; the photo stays full-bleed below. */
+  .home .card-a{padding-top:210px;}
+  .home .card-a-lead{font-size:30px;letter-spacing:4px;padding-left:4px;}
+  .home .card-line{width:26px;margin-top:18px;}
+  .home .card-a-body{font-size:19px;margin-top:14px;}
+  /* The loader's emblem and this ornament are the same
+     artwork at the same size (120px here, 104px in the
+     small tier, in the loader's inline styles too), so
+     the loader hands over to the page seamlessly - the
+     phone's arrangement. The fluid width unit had left
+     the loader's emblem at ~129-172px while this fixed
+     88px read small (the user's report, 2026-12-05). */
+  .home .card-a-ornament{width:120px;height:61.85px;margin-top:44px;}
+
+  /* Cards B-D: the dots and card D's link are capped at
+     fixed sizes, and so are the card texts: they ride
+     --uy, which at a tall tablet's height (1366 on the
+     large iPad) inflates them well past reading size and
+     crowds the card (the user's report, 2026-12-05). The
+     caps keep the phone's B:D ratio (16:15), and the
+     line-height opens up a touch for air. */
+  .home .card-dots{gap:8px;}
+  .home .card-dots .dot{width:8px;height:8px;}
+  .home .card .text-link{font-size:18px;}
+  .home .card-center-text{font-size:20px;line-height:1.8;}
+  .home .card-d .card-center-text{font-size:19px;}
+
+  /* The three sections become two-column rows: photo
+     and text in equal halves, so the dividing line sits
+     at the centre in all three (the user's direction,
+     2026-12-05; at 46% the reversed middle section's line
+     landed mirrored, at 54%). The middle (cream) section
+     reverses, for rhythm. min-width: 0 on
+     the items is load-bearing: an <img> flex item will not
+     shrink below its intrinsic width without it (its
+     automatic minimum size), which broke the two sections
+     whose photo is a bare <img> - the Mazu section's photo
+     is a <div>, so it alone laid out (the user's report,
+     2026-12-05). */
+  .home .section{display:flex;align-items:stretch;min-height:540px;}
+  .home .section-cream{flex-direction:row-reverse;}
+  .home .section > .section-img,
+  .home .section > .section-img-stack{flex:0 0 50%;height:auto;min-height:0;min-width:0;}
+  .home .section-body{
+    flex:1 1 auto;min-width:0;display:flex;flex-direction:column;justify-content:center;
+    padding:56px 64px;
+  }
+  .home .section-label{font-size:18px;}
+  .home .section-title{font-size:44px;margin-top:24px;}
+  .home .section-text{font-size:18px;line-height:1.6;margin-top:28px;}
+  .home .section-text p + p{margin-top:18px;}
+  .home .section-links{margin-top:40px;gap:14px;}
+  .home .section .text-link{font-size:18px;}
+
+  /* Footer: the fixed unit height (813-996 units, over
+     1500px here) becomes a natural height; the four link
+     groups stand in a single row, left to right, each
+     sized to its content so nothing wraps, with the links
+     hanging under their heading as on the phone (the
+     user's direction, 2026-12-05); the SNS row keeps a
+     clear gap above it. The ornament keeps its place
+     at the top, at card A's tablet size, with the
+     footer's top padding matched below it. */
+  .tab .footer{height:auto;padding:72px 48px 20px;}
+  .home .footer-ornament{width:88px;height:45.36px;margin-bottom:72px;}
+  .tab .footer-list{
+    display:flex;flex-direction:row;flex-wrap:nowrap;
+    justify-content:space-between;gap:56px;
+  }
+  .tab .fgroup{flex:none;}
+  .tab .fgroup h3{font-size:24px;margin-bottom:20px;}
+  .tab .fgroup a{font-size:17px;margin-left:20px;}
+  /* The SNS row's gap above it is 96px: at 64 the SNS
+     and copyright sat too close under the link groups
+     (the user's report, 2026-12-05). */
+  .tab .footer-sns{margin-top:96px;gap:24px;}
+  .tab .footer-sns img{height:26px;}
+  .tab .footer-copy{font-size:13px;margin-top:14px;}
+
+  /* Underlines keep the phone's 1px line: their thickness
+     is set in units (1 * var(--u)), which the fluid unit
+     inflates to ~2px at tablet widths (the user's report,
+     2026-12-05). */
+  .tab .text-link,.tab .fgroup a{text-decoration-thickness:1px;}
+
+  /* About page: the phone page is an absolute canvas
+     (every block at a Figma position in units), which has
+     no tablet reading - the positions themselves would
+     inflate. Here the page reflows: the hero stays
+     full-bleed at 68vh with its title at the design's
+     proportion of the hero (284 of 900), and the blocks
+     below become a centred reading column (680px) in
+     flow, at fixed sizes. The footer leaves the canvas
+     and takes the shared tablet footer above. */
+  .about{height:auto;}
+  .about-hero{position:relative;width:100%;height:68vh;}
+  .about-hero img{left:0;width:100%;height:100%;object-fit:cover;}
+  .about-hero-title{top:calc(68vh * 284 / 900);width:auto;}
+  .about-hero-sub{font-size:26px;}
+  .about-hero-main{font-size:84px;margin-top:10px;}
+  .about-scroll{top:calc(68vh - 118px);left:auto;right:36px;width:19px;height:70px;}
+  .about-scroll-arrow{left:5px;width:70px;}
+  .about-scroll-text{top:29px;left:13px;font-size:14px;letter-spacing:.56px;}
+  .about-welcome{
+    position:static;transform:none;width:auto;max-width:440px;margin:76px auto 0;
+    font-size:19px;line-height:1.8;letter-spacing:1.52px;
+  }
+  .about-intro{
+    position:static;width:auto;max-width:680px;margin:56px auto 0;
+    font-size:17px;line-height:1.8;letter-spacing:1.36px;
+  }
+  .about-intro .dropcap{font-size:54px;}
+  /* The wide photo takes the text column's width
+     (680px, the same cap as the text blocks) on every
+     tablet, so image and text always align; the height
+     follows the design slot's own proportion
+     (402:358) instead of a fixed pixel height
+     (the user's direction, 2026-12-05). */
+  .about-img-full{
+    position:static;display:block;width:100%;max-width:680px;height:auto;
+    aspect-ratio:402/358;margin:72px auto 0;object-fit:cover;
+  }
+  .about-greeting{
+    position:static;width:auto;max-width:680px;margin:72px auto 0;
+    font-size:17px;line-height:1.8;letter-spacing:1.36px;
+  }
+  .about-greeting-title{font-size:22px;letter-spacing:1.76px;}
+  .about-img-square{
+    position:static;display:block;width:400px;height:400px;margin:72px auto 0;
+  }
+  .about-chairman{
+    position:static;width:auto;max-width:680px;margin:72px auto 0;
+    font-size:17px;line-height:1.8;letter-spacing:1.36px;
+  }
+  .about-links{position:static;transform:none;margin:88px auto 0;gap:28px;}
+  .about-links a{font-size:18px;text-decoration-thickness:1px;text-underline-offset:3px;}
+  .about .footer{position:static;margin-top:96px;}
+
+  /* The eight remaining detail pages (2026-12-05, at the
+     user's direction, with the About page's settled
+     spec): each absolute phone canvas reflows the same
+     way - the hero stays full-bleed at 68vh with its
+     title at the design's proportion (284 of 900) and
+     its photo cover-fitted (no stretching; the phone
+     heroes carry per-page manual crops, which cannot
+     transfer to the wide frame), the blocks below become
+     a centred reading column (680px) in flow at fixed
+     sizes, square photos take the About page's 400px,
+     and the footer leaves the canvas for the shared
+     tablet footer. The two flow pages (events, faq) only
+     need their unit sizes capped and their columns
+     centred. Per-page notes sit with each block. */
+
+  /* Access */
+  .access{height:auto;}
+  .access-hero{position:relative;width:100%;height:68vh;}
+  .access-hero img{left:0;top:0;width:100%;height:100%;object-fit:cover;}
+  .access-hero-title{top:calc(68vh * 284 / 900);width:auto;}
+  .access-hero-sub{font-size:26px;}
+  .access-hero-main{font-size:84px;margin-top:10px;}
+  .access-lead{position:static;transform:none;width:auto;max-width:680px;margin:76px auto 0;font-size:19px;line-height:1.8;}
+  .access-map{position:static;display:block;width:400px;height:400px;margin:56px auto 0;}
+  .access-address{position:static;width:auto;max-width:680px;margin:28px auto 0;font-size:15px;line-height:1.7;text-align:center;}
+  .access-map-btn{position:static;width:322px;height:50px;margin:22px auto 0;font-size:15px;border-width:1px;}
+  /* The divider lines keep the design's 200px length and
+     align to the reading column's left edge. */
+  .access-line{position:static;display:block;width:200px;margin:64px 0 0 max(0px, calc(50% - 340px));}
+  .access-h{position:static;width:auto;max-width:680px;margin:22px auto 0;font-size:22px;}
+  .access-hours-body{position:static;width:auto;max-width:680px;margin:16px auto 0;font-size:15px;line-height:1.8;}
+  .access-hours-body .b{font-size:17px;}
+  .access-trains{position:static;width:auto;max-width:680px;margin:20px auto 0;gap:20px;}
+  .access-train-name{font-size:17px;}
+  .access-train-station{font-size:15px;}
+  .access-car-lead{position:static;width:auto;max-width:680px;margin:16px auto 0;font-size:17px;line-height:1.8;}
+  .access-car-body{position:static;width:auto;max-width:680px;margin:12px auto 0;font-size:15px;line-height:1.8;}
+  .access-links{position:static;transform:none;margin:88px auto 0;gap:28px;}
+  .access-links a{font-size:18px;text-decoration-thickness:1px;}
+  .access .footer{position:static;margin-top:96px;}
+
+  /* Grounds */
+  .grounds{height:auto;}
+  .grounds-hero{position:relative;width:100%;height:68vh;}
+  .grounds-hero img{left:0;top:0;width:100%;height:100%;object-fit:cover;}
+  .grounds-hero-title{top:calc(68vh * 284 / 900);width:auto;}
+  .grounds-hero-sub{font-size:26px;}
+  .grounds-hero-main{font-size:84px;margin-top:10px;}
+  .grounds-lead{position:static;transform:none;width:auto;max-width:680px;margin:76px auto 0;font-size:19px;line-height:1.8;}
+  .grounds-intro{position:static;width:auto;max-width:680px;margin:56px auto 0;font-size:17px;line-height:1.8;}
+  .grounds-intro .dropcap{font-size:54px;}
+  .grounds-photo{position:static;display:block;width:400px;height:400px;margin:72px auto 0;}
+  .grounds-cap{position:static;width:auto;margin-top:16px;font-size:16px;}
+  .grounds-mapbox{position:static;width:400px;height:auto;aspect-ratio:322/420;margin:72px auto 0;}
+  .grounds-links{position:static;transform:none;margin:88px auto 0;}
+  .grounds-links a{font-size:18px;text-decoration-thickness:1px;}
+  .grounds .footer{position:static;margin-top:96px;}
+
+  /* Steps */
+  .steps{height:auto;}
+  .steps-hero{position:relative;width:100%;height:68vh;}
+  .steps-hero img{left:0;top:0;width:100%;height:100%;object-fit:cover;}
+  .steps-hero-title{top:calc(68vh * 284 / 900);width:auto;}
+  .steps-hero-sub{font-size:26px;}
+  .steps-hero-main{font-size:84px;margin-top:10px;}
+  .steps-lead{position:static;transform:none;width:auto;margin:76px auto 0;font-size:19px;line-height:1.8;}
+  .step-theme{position:static;width:auto;max-width:680px;margin:72px auto 0;gap:14px;}
+  .step-theme.t1{margin-top:64px;}
+  .step-num{width:36px;height:36px;font-size:19px;}
+  .step-title{font-size:18px;}
+  .step-photo{position:static;display:block;width:400px;height:400px;margin:28px auto 0;}
+  .step-desc{position:static;width:auto;max-width:680px;margin:24px auto 0;font-size:15px;line-height:1.8;}
+  .steps-links{position:static;transform:none;margin:88px auto 0;}
+  .steps-links a{font-size:18px;text-decoration-thickness:1px;}
+  .steps .footer{position:static;margin-top:96px;}
+
+  /* Komyo */
+  .komyo{height:auto;}
+  .komyo-hero{position:relative;width:100%;height:68vh;}
+  .komyo-hero img{left:0;top:0;width:100%;height:100%;object-fit:cover;}
+  .komyo-hero-title{top:calc(68vh * 284 / 900);width:auto;}
+  .komyo-hero-sub{font-size:26px;}
+  .komyo-hero-main{font-size:84px;margin-top:10px;}
+  /* The staggered lead becomes two flow lines, the
+     second keeping a step to the right. */
+  .komyo-lead{position:static;width:auto;max-width:680px;margin:76px auto 0;font-size:19px;}
+  .komyo-lead-a{position:static;}
+  .komyo-lead-b{position:static;margin-top:6px;margin-left:64px;}
+  .komyo-intro{position:static;width:auto;max-width:680px;margin:56px auto 0;font-size:17px;line-height:1.8;}
+  .komyo-intro .dropcap{font-size:54px;}
+  .komyo-photo{position:static;display:block;width:400px;height:400px;margin:72px auto 0;}
+  .komyo-story{position:static;width:auto;max-width:680px;margin:72px auto 0;font-size:17px;line-height:1.8;}
+  .komyo-line{position:static;display:block;width:200px;margin:64px 0 0 max(0px, calc(50% - 340px));}
+  .komyo-sec{position:static;width:auto;max-width:680px;margin:20px auto 0;font-size:15px;line-height:1.8;}
+  .komyo-sec-h{font-size:17px;}
+  .komyo-links{position:static;transform:none;margin:88px auto 0;}
+  .komyo-links a{font-size:18px;text-decoration-thickness:1px;}
+  .komyo .footer{position:static;margin-top:96px;}
+
+  /* Enmusubi. The draft's long blank between the intro
+     and the bottom link becomes a plain generous gap in
+     flow - a void of the phone's size would read as a
+     defect at this scale. */
+  .enmusubi{height:auto;}
+  .enmusubi-hero{position:relative;width:100%;height:68vh;}
+  .enmusubi-hero img{left:0;top:0;width:100%;height:100%;object-fit:cover;}
+  .enmusubi-hero-title{top:calc(68vh * 284 / 900);width:auto;}
+  .enmusubi-hero-sub{font-size:26px;}
+  .enmusubi-hero-main{font-size:84px;margin-top:10px;}
+  .enmusubi-lead{position:static;width:auto;max-width:680px;margin:76px auto 0;font-size:19px;}
+  .enmusubi-lead-a{position:static;}
+  .enmusubi-lead-b{position:static;margin-top:6px;margin-left:64px;}
+  .enmusubi-intro{position:static;width:auto;max-width:680px;margin:56px auto 0;font-size:17px;line-height:1.8;}
+  .enmusubi-intro .dropcap{font-size:54px;}
+  .enmusubi-links{position:static;transform:none;margin:120px auto 0;}
+  .enmusubi-links a{font-size:18px;text-decoration-thickness:1px;}
+  .enmusubi .footer{position:static;margin-top:96px;}
+
+  /* Events (already a flow page: the hero leaves its
+     absolute frame, the body keeps its flow under a
+     fixed top padding, and the list and note blocks take
+     the reading column). */
+  .events-hero{position:relative;width:100%;height:68vh;}
+  .events-hero img{left:0;top:0;width:100%;height:100%;object-fit:cover;}
+  .events-hero-title{top:calc(68vh * 284 / 900);font-size:84px;}
+  .events-body{padding-top:76px;}
+  .events-lead{font-size:19px;line-height:1.8;}
+  .events-list{max-width:680px;margin:72px auto 0;}
+  .events-line{width:100%;margin-left:0;}
+  .events-list-title{padding:18px 0 4px;font-size:18px;}
+  .ev-row{padding:14px 0;}
+  .ev-date{width:110px;font-size:16px;}
+  .ev-name{font-size:16px;}
+  .ev-sub{font-size:12.5px;}
+  .ev-block{max-width:680px;margin:48px auto 0;}
+  .ev-block h2{padding:33px 0 0;font-size:17px;}
+  .ev-block p{padding:12px 0 0;font-size:15px;line-height:1.8;}
+  .events .footer{margin-top:96px;}
+
+  /* FAQ (already a flow page: the hero and intro leave
+     their absolute positions, the accordion list takes
+     the reading column; the grid unfold mechanism is
+     untouched, only its sizes are capped). */
+  .faq{padding-top:0;}
+  .faq-hero{position:relative;width:100%;height:68vh;}
+  .faq-hero img{left:0;top:0;width:100%;height:100%;object-fit:cover;}
+  .faq-hero-title{top:calc(68vh * 284 / 900);width:auto;}
+  .faq-hero-sub{font-size:26px;}
+  .faq-hero-main{font-size:84px;margin-top:10px;}
+  .faq-intro{position:static;transform:none;width:auto;max-width:680px;margin:76px auto 0;font-size:19px;line-height:1.8;}
+  .faq-list{max-width:680px;margin:64px auto 0;}
+  .faq-line{width:100%;margin-left:0;}
+  .faq-head{padding:18px 0 0;}
+  .faq-item.closed{padding-bottom:18px;}
+  .faq-q{font-size:16px;}
+  .faq-chev{width:26px;height:26px;margin-left:16px;}
+  .faq-a{padding:16px 0 26px;font-size:15px;line-height:1.7;}
+  .faq-links{margin-top:88px;gap:28px;}
+  .faq-links a{font-size:18px;text-decoration-thickness:1px;}
+  .faq .footer{margin-top:96px;}
+
+  /* Gods: the deepest reflow of the eight. The canvas
+     height and the accordion shift variables retire -
+     everything flows. The 2F list's collapse changes
+     mechanism: the phone clips a fixed-height wrapper,
+     here the list is a grid (1fr/0fr, the floor bodies'
+     own mechanism) around a new .gods-list-in wrapper
+     (added to gods.html; on the phone it is a plain
+     static box the absolute gods ignore). The floor
+     areas drop their fixed heights and their entries
+     stack with margins; the floor bodies' grid unfold
+     already flows, so the openings compose as before. */
+  .gods{height:auto;}
+  .gods-hero{position:relative;width:100%;height:68vh;}
+  .gods-hero img{left:0;top:0;width:100%;height:100%;object-fit:cover;}
+  .gods-hero-title{top:calc(68vh * 284 / 900);width:auto;}
+  .gods-hero-sub{font-size:26px;}
+  .gods-hero-main{font-size:84px;margin-top:10px;}
+  .gods-scroll{top:calc(68vh - 118px);left:auto;right:36px;width:19px;height:70px;}
+  .gods-scroll-arrow{left:5px;width:70px;}
+  .gods-scroll-text{top:29px;left:13px;font-size:14px;letter-spacing:.56px;}
+  .gods-lead{margin-top:76px;text-align:center;}
+  .gods-lead span{position:static;transform:none;display:block;font-size:19px;line-height:1.8;}
+  .gods-lead-2{margin-top:4px;margin-left:96px;}
+  .gods-intro{position:static;width:auto;max-width:680px;margin:56px auto 0;font-size:17px;line-height:1.8;}
+  .gods-intro .dropcap{font-size:54px;}
+  .gods-floor-top{position:relative;top:auto;left:auto;display:block;width:100%;max-width:680px;height:60px;margin:72px auto 0;}
+  .gods-floor-line{width:100%;}
+  .gods-floor-name{top:9px;left:20px;font-size:17px;}
+  .gods-floor-sub{font-size:15px;}
+  .gods-floor-chev{top:18px;left:auto;right:15px;width:26px;height:26px;}
+  .gods-list{
+    position:static;height:auto;overflow:visible;pointer-events:auto;
+    display:grid;grid-template-rows:1fr;
+    transition:grid-template-rows .9s cubic-bezier(.65,0,.35,1);
+  }
+  .gods-list-in{overflow:hidden;min-height:0;}
+  .gods.list-closed .gods-list{grid-template-rows:0fr;height:auto;}
+  /* Each god's catch and name are centred over the
+     photo below them, not set in the wide text column's
+     left edge (the user's direction, 2026-12-05). */
+  .god-head{position:static;width:auto;max-width:680px;margin:80px auto 0;text-align:center;}
+  .gh1{margin-top:56px;}
+  .god-catch{font-size:15px;}
+  .god-name{font-size:44px;margin-top:6px;}
+  .god-photo{position:static;display:block;width:400px;height:400px;margin:24px auto 0;}
+  .god-desc{position:static;width:auto;max-width:680px;margin:28px auto 0;}
+  .god-lead{font-size:17px;}
+  .god-body{font-size:15px;line-height:1.8;margin-top:20px;}
+  .god-tag{position:static;display:block;width:auto;max-width:680px;margin:24px auto 0;font-size:17px;text-decoration-thickness:1px;}
+  .gods-floors{position:static;width:auto;max-width:680px;margin:0 auto;}
+  .gods:not(.list-closed) .gods-floors{margin-top:72px;}
+  .gods.list-closed .gods-floors{transform:none;}
+  .gfloor-head{height:60px;}
+  .gfloor-line{width:100%;}
+  .gods-floors-bottom{display:block;}
+  .gfloor-texts{top:11px;left:20px;}
+  .gfloor-rname{font-size:16px;}
+  .gfloor-rsub{font-size:15px;}
+  .gfloor-chev{top:18px;left:auto;right:15px;width:26px;height:26px;}
+  /* The areas keep air under their last god's text:
+     the fixed phone heights carried trailing space
+     before the next floor's divider line, which flow
+     layout lost, so the text sat flush on the line
+     (the user's report, 2026-12-05). */
+  .f3-area,.f4-area,.tg-area,.jg-area{position:static;width:auto;height:auto;padding-bottom:64px;}
+  .f3-head,.f4-head,.tg-head,.jg-head{position:static;width:auto;margin-top:64px;text-align:center;}
+  .f3-photo,.f4-photo,.tg-photo,.jg-photo{position:static;display:block;width:400px;height:400px;margin:20px auto 0;}
+  .f3-white{position:static;width:400px;height:400px;margin:20px auto 0;}
+  .f3-desc,.f4-desc,.tg-desc,.jg-desc{position:static;width:auto;margin-top:20px;font-size:15px;line-height:1.8;}
+  .jg-name{font-size:42px;}
+  .gods-links{position:static;transform:none;margin:88px auto 0;gap:28px;}
+  .gods-links a{font-size:18px;text-decoration-thickness:1px;}
+  .gods .footer{position:static;transform:none;margin-top:96px;}
+}
+
+/* Small tablets (the iPad mini and its peers, up to
+   899px wide): the two-column rows are only ~370px per
+   side here, so the big-tablet type and padding left the
+   text crowded and oversized (the user's report,
+   2026-12-05). This tier steps the type down and trades
+   padding for text width; the layout itself is
+   unchanged. The step-down was applied twice more at the
+   user's direction - the last pass took every font on
+   the page down together (logo, menu, cards, sections,
+   footer, and card C's captions, which ride --uy and are
+   capped here too). */
+@media (min-width:600px) and (max-width:899px) and (min-height:600px){
+  .home .section{min-height:460px;}
+  .home .section-body{padding:44px 40px;}
+  .home .section-label{font-size:15px;}
+  .home .section-title{font-size:30px;margin-top:20px;}
+  .home .section-text{font-size:15px;margin-top:24px;}
+  .home .section-text p + p{margin-top:16px;}
+  .home .section-links{margin-top:32px;gap:12px;}
+  .home .section .text-link{font-size:15px;}
+  .home .card-a{padding-top:168px;}
+  .home .card-a-lead{font-size:21px;letter-spacing:3.4px;padding-left:3.4px;}
+  .home .card-a-body{font-size:15px;}
+  .home .card-a-ornament{width:104px;height:53.6px;}
+  .tab .footer{padding:64px 36px 20px;}
+  .tab .footer-list{gap:40px;}
+  .tab .fgroup h3{font-size:18px;margin-bottom:14px;}
+  .tab .fgroup a{font-size:14px;}
+  .tab .footer-copy{font-size:11.5px;}
+  .tab .menu-list{margin:112px 40px 48px;width:auto;}
+  .tab .menu-group{margin-top:34px;}
+  .tab .menu-group.g3,.tab .menu-group.solo{margin-top:34px;}
+  .tab .menu-group.closed + .menu-group{margin-top:20px;}
+  .home .card-center-text{font-size:16px;}
+  .home .card-d .card-center-text{font-size:15px;}
+  .home .card .text-link{font-size:16px;}
+  .home .card-c-caption{font-size:15px;}
+  .tab .nav{height:60px;}
+  /* The menu button steps down with this tier (the
+     large tier's 26px button read oversized on the
+     mini, the user's report, 2026-12-05): 22px wide,
+     5px gap, and the x morph's slide follows the new
+     pitch (2 + 5 = 7px). The spacer matches the button
+     so the title stays centred. */
+  .tab .menu-btn{width:22px;gap:5px;}
+  body.menu-open .tab .menu-btn span:nth-child(1){transform:translateY(7px) rotate(45deg);}
+  body.menu-open .tab .menu-btn span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
+  .tab .nav-spacer{width:22px;}
+  .tab .logo{font-size:22px;}
+  .tab .menu-group h3{font-size:18px;}
+  .tab .menu-links a{font-size:14px;}
+  .tab .menu-chev{top:12px;}
+  .about-hero-sub{font-size:22px;}
+  .about-hero-main{font-size:64px;}
+  .about-welcome{font-size:17px;margin-top:64px;}
+  .about-intro,.about-greeting,.about-chairman{font-size:15px;max-width:600px;}
+  .about-intro .dropcap{font-size:46px;}
+  .about-greeting-title{font-size:20px;}
+  .about-img-full{max-width:600px;margin-top:64px;}
+  .about-img-square{width:320px;height:320px;margin-top:64px;}
+  .about-greeting,.about-chairman{margin-top:64px;}
+  .about-links{margin-top:76px;}
+  .about-links a{font-size:16px;}
+  .about .footer{margin-top:80px;}
+
+  /* The eight detail pages, stepped down with the rest
+     of this tier: hero titles to 64/22, leads to 17,
+     body text to 15 (14 for the smallest blocks), the
+     reading column to 600, square photos to 320. */
+  .access-hero-sub,.grounds-hero-sub,.steps-hero-sub,.komyo-hero-sub,.enmusubi-hero-sub,.gods-hero-sub,.faq-hero-sub{font-size:22px;}
+  .access-hero-main,.grounds-hero-main,.steps-hero-main,.komyo-hero-main,.enmusubi-hero-main,.gods-hero-main,.faq-hero-main{font-size:64px;}
+  .events-hero-title{font-size:64px;}
+  .access-lead,.grounds-lead,.steps-lead,.komyo-lead,.enmusubi-lead,.faq-intro{font-size:17px;margin-top:64px;}
+  .gods-lead{margin-top:64px;}
+  .gods-lead span{font-size:17px;}
+  .events-body{padding-top:64px;}
+  .events-lead{font-size:17px;}
+  .access-lead,.access-address,.access-h,.access-hours-body,.access-trains,.access-car-lead,.access-car-body,
+  .grounds-lead,.grounds-intro,.step-theme,.step-desc,.komyo-lead,.komyo-intro,.komyo-story,.komyo-sec,
+  .enmusubi-lead,.enmusubi-intro,.faq-intro,.faq-list,.events-list,.ev-block,
+  .gods-intro,.gods-floor-top,.god-head,.god-desc,.god-tag,.gods-floors{max-width:600px;}
+  .access-map{width:320px;height:320px;margin-top:48px;}
+  .grounds-photo,.komyo-photo{width:320px;height:320px;margin-top:64px;}
+  .grounds-mapbox{width:320px;margin-top:64px;}
+  .step-photo{width:320px;height:320px;margin-top:24px;}
+  .god-photo,.f3-photo,.f4-photo,.tg-photo,.jg-photo,.f3-white{width:320px;height:320px;}
+  .grounds-intro,.komyo-intro,.enmusubi-intro,.gods-intro{font-size:15px;margin-top:48px;}
+  .grounds-intro .dropcap,.komyo-intro .dropcap,.enmusubi-intro .dropcap,.gods-intro .dropcap{font-size:46px;}
+  .access-line,.komyo-line{margin-top:56px;margin-left:max(0px, calc(50% - 300px));}
+  .access-h{font-size:20px;margin-top:18px;}
+  .access-address,.access-train-station,.access-car-body,.step-desc,.komyo-sec{font-size:14px;}
+  .access-train-name,.access-car-lead,.komyo-sec-h{font-size:16px;}
+  .step-theme{margin-top:56px;}
+  .step-theme.t1{margin-top:56px;}
+  .step-num{width:32px;height:32px;font-size:17px;}
+  .step-title{font-size:16px;}
+  .step-desc{margin-top:20px;}
+  .komyo-story{font-size:15px;margin-top:64px;}
+  .enmusubi-links{margin-top:96px;}
+  .events-list{margin-top:56px;}
+  .events-list-title{font-size:16px;}
+  .ev-date,.ev-name{font-size:15px;}
+  .ev-block{margin-top:40px;}
+  .ev-block h2{font-size:15px;}
+  .ev-block p{font-size:14px;}
+  .faq-list{margin-top:48px;}
+  .faq-q{font-size:15px;}
+  .faq-a{font-size:14px;}
+  .gods-floor-top{margin-top:56px;}
+  .god-head{margin-top:64px;}
+  .gh1{margin-top:48px;}
+  .god-name{font-size:38px;}
+  .jg-name{font-size:36px;}
+  .god-desc{margin-top:24px;}
+  .god-body{font-size:14px;}
+  .gods:not(.list-closed) .gods-floors{margin-top:56px;}
+  .f3-head,.f4-head,.tg-head,.jg-head{margin-top:48px;}
+  .f3-desc,.f4-desc,.tg-desc,.jg-desc{font-size:14px;}
+  .f3-area,.f4-area,.tg-area,.jg-area{padding-bottom:56px;}
+  .access-links,.grounds-links,.steps-links,.komyo-links,.enmusubi-links,.faq-links,.gods-links{margin-top:76px;}
+  .access-links a,.grounds-links a,.steps-links a,.komyo-links a,.enmusubi-links a,.faq-links a,.gods-links a{font-size:16px;}
+  .access .footer,.grounds .footer,.steps .footer,.komyo .footer,.enmusubi .footer,.events .footer,.faq .footer,.gods .footer{margin-top:80px;}
 }

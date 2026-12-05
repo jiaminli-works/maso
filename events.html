@@ -10,7 +10,7 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="page">
+<div class="page tab">
 
   <!-- Navigation: over this page's dark hero photo the bar starts
        out light (see .nav.on-dark in style.css) -->
@@ -55,16 +55,17 @@
         <h3><a href="events.html">年間行事</a></h3>
       </div>
     </nav>
-    <div class="menu-sns"><a href="#" aria-label="Instagram"><img src="assets/sns-menu-instagram.svg" alt="Instagram"></a><a href="#" aria-label="Facebook"><img src="assets/sns-menu-facebook.svg" alt="Facebook"></a></div>
+    <div class="menu-sns"><a href="#" aria-label="Instagram"><img src="assets/sns-menu-instagram.svg" alt="Instagram"></a><a href="https://www.facebook.com/TokyoMASO/?ref=embed_page" target="_blank" rel="noopener" aria-label="Facebook"><img src="assets/sns-menu-facebook.svg" alt="Facebook"></a></div>
   </div>
 
-    <!-- Annual events page: the Figma お知らせ draft (692:943)
-       at its own coordinates - content canvas 402 x 2508
-       (the draft frame runs to 3343 with a stray copyright
-       text, neither reproduced). The hero title sits at
-       284, the settled detail-page height (the draft's own
-       is 386). The body is the draft's own placeholder
-       text, kept as drawn. -->
+    <!-- Annual events page: hero from the Figma お知らせ
+       draft (692:943), title at 284 (the settled detail-page
+       height; the draft's own is 386). The draft's body was
+       a placeholder; the content below was designed on
+       2026-12-05 from the user's materials on the lunar
+       festival year, in the site's idiom (centred lead, a
+       divider-ruled date list, note blocks and the footer
+       in flow - the FAQ page's pattern). -->
   <main class="events">
 
     <div class="events-hero">
@@ -77,9 +78,58 @@
       <span class="about-scroll-text">SCROLL</span>
     </div>
 
-    <div class="events-note">
-      <p>コンテンツ</p>
-      <p>準備中</p>
+    <div class="events-body">
+      <p class="events-lead">旧暦でめぐる信仰の一年<br>神仏の聖誕と祭典日</p>
+
+      <div class="events-list">
+        <h2 class="events-list-title">一般的な旧暦日</h2>
+        <img class="events-line" src="assets/line9.svg" alt="">
+        <div class="ev-row"><span class="ev-date">1月9日</span><span class="ev-name">玉皇上帝</span></div>
+        <img class="events-line" src="assets/line9.svg" alt="">
+        <div class="ev-row"><span class="ev-date">2月2日</span><span class="ev-name">福徳正神・済公（一部伝統）</span></div>
+        <img class="events-line" src="assets/line9.svg" alt="">
+        <div class="ev-row"><span class="ev-date">2月19日</span><span class="ev-name">観音誕</span></div>
+        <img class="events-line" src="assets/line9.svg" alt="">
+        <div class="ev-row"><span class="ev-date">3月15日</span><span class="ev-name">武財神趙公明</span></div>
+        <img class="events-line" src="assets/line9.svg" alt="">
+        <div class="ev-row"><span class="ev-date">3月16日</span><span class="ev-name">準提仏母</span></div>
+        <img class="events-line" src="assets/line9.svg" alt="">
+        <div class="ev-row special"><span class="ev-date">3月23日</span><span class="ev-name">天上聖母媽祖<span class="ev-sub">東京媽祖廟の重要な年中祭典</span></span></div>
+        <img class="events-line" src="assets/line9.svg" alt="">
+        <div class="ev-row"><span class="ev-date">6月3日</span><span class="ev-name">韋駄菩薩</span></div>
+        <img class="events-line" src="assets/line9.svg" alt="">
+        <div class="ev-row"><span class="ev-date">6月19日</span><span class="ev-name">観音成道</span></div>
+        <img class="events-line" src="assets/line9.svg" alt="">
+        <div class="ev-row"><span class="ev-date">6月24日</span><span class="ev-name">関聖帝君</span></div>
+        <img class="events-line" src="assets/line9.svg" alt="">
+        <div class="ev-row"><span class="ev-date">7月30日</span><span class="ev-name">地蔵王菩薩</span></div>
+        <img class="events-line" src="assets/line9.svg" alt="">
+        <div class="ev-row"><span class="ev-date">8月15日</span><span class="ev-name">月下老人</span></div>
+        <img class="events-line" src="assets/line9.svg" alt="">
+        <div class="ev-row"><span class="ev-date">9月9日</span><span class="ev-name">中壇元帥哪吒</span></div>
+        <img class="events-line" src="assets/line9.svg" alt="">
+        <div class="ev-row"><span class="ev-date">9月19日</span><span class="ev-name">観音出家</span></div>
+        <img class="events-line" src="assets/line9.svg" alt="">
+        <div class="ev-row"><span class="ev-date">9月30日</span><span class="ev-name">薬師如来</span></div>
+      </div>
+
+      <div class="ev-block">
+        <h2>一つの日に固定できない神々</h2>
+        <p>五営将軍、地虎将軍、太歳星君、伽藍護法、<br>孔雀明王、摩利支天などは、廟・法派・地域によって<br>聖誕、成道日、法会日が異なります。</p>
+      </div>
+
+      <div class="ev-block">
+        <img class="events-line" src="assets/line9.svg" alt="">
+        <h2>祭典は誕生日会だけではない</h2>
+        <p>祝寿、読経、供物、奉納演劇、進香、遶境などを伴います。<br>媽祖誕は東京媽祖廟の重要な年中祭典で、<br>天公生は天を敬い福を祈る日です。</p>
+      </div>
+
+      <div class="ev-block">
+        <img class="events-line" src="assets/line9.svg" alt="">
+        <h2>日付の見方</h2>
+        <p>以上は台湾で一般的な旧暦日です。<br>新暦の日付は毎年変わります。<br>東京媽祖廟の実施日、申込、公開範囲は<br>その年の案内を確認してください。</p>
+      </div>
+
     </div>
 
     <footer class="footer">
@@ -105,7 +155,7 @@
           <h3>年間行事</h3>
         </div>
       </nav>
-      <div class="footer-sns"><a href="#" aria-label="Instagram"><img src="assets/sns-instagram.svg" alt="Instagram"></a><a href="#" aria-label="Facebook"><img src="assets/sns-facebook.svg" alt="Facebook"></a></div>
+      <div class="footer-sns"><a href="#" aria-label="Instagram"><img src="assets/sns-instagram.svg" alt="Instagram"></a><a href="https://www.facebook.com/TokyoMASO/?ref=embed_page" target="_blank" rel="noopener" aria-label="Facebook"><img src="assets/sns-facebook.svg" alt="Facebook"></a></div>
       <p class="footer-copy">© 2026 東京媽祖廟</p>
     </footer>
 
