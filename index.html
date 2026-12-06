@@ -83,6 +83,62 @@
   .loader-emblem{top:430.8px;width:104px;height:53.6px;}
   .loader-bar{top:496.4px;}
 }
+/* Desktop (2026-12-06): no entry loader at this size
+   (the user's direction) - the overlay never paints
+   here, and the driver below removes its node. But
+   card A's entrance stays (the user's follow-up):
+   the driver still hides the lead and body under
+   html.pre-enter before their first paint and swaps
+   in html.entered a beat later, so the texts rise
+   and fade in exactly as they did behind the loader -
+   just with no loader, and no scroll lock. The
+   loader itself still runs on phones and tablets. */
+@media (min-width:1200px) and (min-height:600px){
+  .loader{display:none;}
+}
+/* Desktop entrance, the whole of card A (the user's
+   direction, 2026-12-06): the lead/body rise above is
+   joined by the divider, the dragon ornament and the
+   photo, so the hero assembles as one ensemble - the
+   stack cascades in its own order (lead, line, body,
+   ornament) with the same rise and easing, and the
+   photo simply fades in underneath. The ornament's
+   fade rides its inner img: the span itself rests at
+   opacity .5, which the entrance must not touch.
+   Desktop only - on phones and tablets the loader's
+   emblem hands off to the page ornament, which this
+   would double-animate. */
+@media (min-width:1200px) and (min-height:600px){
+  html.pre-enter .card-line{
+    opacity:0;transform:translateY(calc(24 * (100vw / 402)));
+    animation:card-a-failsafe .8s ease 5s forwards;
+  }
+  html.entered .card-line{
+    opacity:1;transform:none;
+    transition:opacity 1.4s ease .3s,transform 1.4s cubic-bezier(.22,.61,.36,1) .3s;
+  }
+  html.pre-enter .card-a-ornament{
+    transform:translateY(calc(24 * (100vw / 402)));
+    animation:card-a-failsafe-t .8s ease 5s forwards;
+  }
+  html.pre-enter .card-a-ornament img{
+    opacity:0;animation:card-a-failsafe .8s ease 5s forwards;
+  }
+  html.entered .card-a-ornament{
+    transform:none;
+    transition:transform 1.4s cubic-bezier(.22,.61,.36,1) .7s;
+  }
+  html.entered .card-a-ornament img{
+    opacity:1;transition:opacity 1.4s ease .7s;
+  }
+  html.pre-enter .card-a-img{
+    opacity:0;animation:card-a-failsafe .8s ease 5s forwards;
+  }
+  html.entered .card-a-img{
+    opacity:1;transition:opacity 1.6s ease;
+  }
+}
+@keyframes card-a-failsafe-t{to{transform:none;}}
 html.is-loading,html.is-loading body{overflow:hidden;}
 /* Card A's entrance (2026-12-04): while the loader is up
    (html.pre-enter) card A's lead and body wait hidden and
@@ -107,9 +163,17 @@ html.entered .card-a-body{
 }
 @media (prefers-reduced-motion: reduce){
   html.pre-enter .card-a-lead,
-  html.pre-enter .card-a-body{opacity:1;transform:none;animation:none;}
+  html.pre-enter .card-a-body,
+  html.pre-enter .card-line,
+  html.pre-enter .card-a-ornament,
+  html.pre-enter .card-a-ornament img,
+  html.pre-enter .card-a-img{opacity:1;transform:none;animation:none;}
   html.entered .card-a-lead,
-  html.entered .card-a-body{transition:none;}
+  html.entered .card-a-body,
+  html.entered .card-line,
+  html.entered .card-a-ornament,
+  html.entered .card-a-ornament img,
+  html.entered .card-a-img{transition:none;}
 }
 </style>
 <noscript><style>.loader{display:none;}</style></noscript>
@@ -142,6 +206,21 @@ html.entered .card-a-body{
   (function () {
     var loader = document.getElementById('loader');
     if (!loader) return;
+    // Desktop has no entry loader (the user's direction,
+    // 2026-12-06): drop the node, and run only card A's
+    // entrance - hide its texts now, before their first
+    // paint, then release them into the entered state a
+    // beat later so they rise and fade in as before.
+    if (window.matchMedia('(min-width:1200px) and (min-height:600px)').matches) {
+      if (loader.parentNode) loader.parentNode.removeChild(loader);
+      var deskRoot = document.documentElement;
+      deskRoot.classList.add('pre-enter');
+      setTimeout(function () {
+        deskRoot.classList.remove('pre-enter');
+        deskRoot.classList.add('entered');
+      }, 250);
+      return;
+    }
     var fill = loader.querySelector('.loader-fill');
     var root = document.documentElement;
     root.classList.add('is-loading');
@@ -198,14 +277,14 @@ html.entered .card-a-body{
       <span></span><span></span><span></span>
     </button>
     <h1 class="logo-h"><a class="logo" href="index.html">東京媽祖廟</a></h1>
-    <span class="nav-spacer"></span>
+    <span class="nav-sns"><a href="#" aria-label="Instagram"><img src="assets/sns-menu-instagram.svg" alt=""></a><a href="https://www.facebook.com/TokyoMASO/?ref=embed_page" target="_blank" rel="noopener" aria-label="Facebook"><img src="assets/sns-menu-facebook.svg" alt=""></a></span>
   </header>
 
   <div class="menu-dim" id="menuDim"></div>
 
   <!-- Menu overlay: the user's opened-menu design (Figma
        692:794) - cream ground, terra text, chevron groups -->
-  <div class="menu-overlay" id="menuOverlay" hidden>
+  <div class="menu-overlay" id="menuOverlay" hidden data-lenis-prevent>
     <nav class="menu-list" aria-label="メニュー">
       <div class="menu-group">
         <h3><button type="button" aria-expanded="true">東京媽祖廟<img class="menu-chev" src="assets/menu-chevron.svg" alt=""></button></h3>
@@ -254,8 +333,20 @@ html.entered .card-a-body{
       <img class="card-line" src="assets/line15.svg" alt="">
       <p class="card-a-body">仏様も、道教の神様も<br>海の守り神の媽祖様も<br>さまざまな神様が集う<br>台湾式の祈りの場所</p>
       <span class="card-a-ornament"><img src="assets/roof-ornament.webp" alt=""></span>
-      <img class="card-a-img" src="assets/maso0090.webp" alt="金の彫刻">
     </div>
+    <!-- Card A's photo: a sibling of the card, not a
+         child (2026-12-06), wrapped in .card-a-media -
+         at desktop size the wrapper is the concept
+         grid's item spanning the hero row and card B's
+         row, and the photo sticks inside it (a sticky
+         placed directly on a grid item that spans rows
+         is constrained by the whole grid in Chrome and
+         never releases; the wrapper is its containing
+         block - the same pattern as card C's pin). On
+         phone and tablet the wrapper is a plain flow
+         box and the photo follows the card exactly as
+         before. -->
+    <div class="card-a-media"><img class="card-a-img" src="assets/maso0090.webp" alt="金の彫刻"></div>
 
     <!-- Card B -->
     <div class="card card-b">
@@ -394,6 +485,7 @@ html.entered .card-a-body{
   </footer>
 
 </div>
+<script src="lenis.min.js"></script>
 <script src="script.js"></script>
 </body>
 </html>

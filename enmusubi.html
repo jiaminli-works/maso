@@ -19,14 +19,14 @@
       <span></span><span></span><span></span>
     </button>
     <a class="logo" href="index.html">東京媽祖廟</a>
-    <span class="nav-spacer"></span>
+    <span class="nav-sns"><a href="#" aria-label="Instagram"><img src="assets/sns-menu-instagram.svg" alt=""></a><a href="https://www.facebook.com/TokyoMASO/?ref=embed_page" target="_blank" rel="noopener" aria-label="Facebook"><img src="assets/sns-menu-facebook.svg" alt=""></a></span>
   </header>
 
   <div class="menu-dim" id="menuDim"></div>
 
   <!-- Menu overlay: the user's opened-menu design (Figma
        692:794) - cream ground, terra text, chevron groups -->
-  <div class="menu-overlay" id="menuOverlay" hidden>
+  <div class="menu-overlay" id="menuOverlay" hidden data-lenis-prevent>
     <nav class="menu-list" aria-label="メニュー">
       <div class="menu-group">
         <h3><button type="button" aria-expanded="true">東京媽祖廟<img class="menu-chev" src="assets/menu-chevron.svg" alt=""></button></h3>
@@ -67,15 +67,17 @@
        intro and the bottom link is the draft's own. -->
   <main class="enmusubi">
 
+    <div class="split">
     <div class="enmusubi-hero">
       <img src="assets/maso0160.webp" alt="縁結び">
       <div class="enmusubi-hero-shade"></div>
+      <div class="enmusubi-hero-title">
+        <p class="enmusubi-hero-sub">ご祈願</p>
+        <h1 class="enmusubi-hero-main">縁結び</h1>
+      </div>
     </div>
-    <div class="enmusubi-hero-title">
-      <p class="enmusubi-hero-sub">ご祈願</p>
-      <h1 class="enmusubi-hero-main">縁結び</h1>
-    </div>
-    <div class="about-scroll" aria-hidden="true">
+    <div class="split-body">
+        <div class="about-scroll" aria-hidden="true">
       <img class="about-scroll-arrow" src="assets/scroll-arrow.svg" alt="">
       <span class="about-scroll-text">SCROLL</span>
     </div>
@@ -91,7 +93,10 @@
       <a href="komyo.html">光明灯</a>
     </nav>
 
+    </div>
+    </div>
     <footer class="footer">
+      <img class="footer-ornament" src="assets/roof-ornament-cream.webp" alt="">
       <nav class="footer-list" aria-label="フッター">
         <div class="fgroup">
           <h3>東京媽祖廟</h3>
@@ -121,6 +126,7 @@
   </main>
 
 </div>
+<script src="lenis.min.js"></script>
 <script src="script.js"></script>
 </body>
 </html>

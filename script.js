@@ -239,6 +239,11 @@
     timer = null;
     if (settling) return;
     if (document.body.classList.contains('menu-open')) return;
+    // Desktop sizes are out (see the desktop layer in
+    // style.css): a wide, mouse-driven screen keeps plain
+    // native scrolling, with no gliding into card edges
+    // and no paging dots.
+    if (window.matchMedia('(min-width:1200px) and (min-height:600px)').matches) return;
     var list = targets();
     if (!list.length) return;
     var y = window.scrollY;
@@ -347,4 +352,109 @@
       head.setAttribute('aria-expanded', String(!closed));
     });
   });
+})();
+
+// Homepage, tablet sizes only: align the three sections'
+// links. Section 1 (Mazu) is the reference and is never
+// touched - its links keep the position the centred
+// layout gives them. Sections 2 and 3 carry one link
+// each, which the centred layout leaves higher up; they
+// get extra top margin on their links until their link's
+// bottom matches section 1's bottom link's bottom (the
+// user's direction, 2026-12-05). CSS cannot express
+// "where another element's content landed", so the
+// margin is measured: in the centred column an added
+// margin moves the link by half its size (the stack
+// re-centres around it), hence the doubled adjustment,
+// with a second pass to top up any residue. Below the
+// tablet range the margins are cleared and the phone
+// design's own positions rule.
+(function () {
+  var bodies = document.querySelectorAll('.home .section-body');
+  if (bodies.length < 3) return;
+  var links = [];
+  for (var i = 0; i < 3; i++) {
+    var el = bodies[i].querySelector('.section-links');
+    if (!el) return;
+    links.push(el);
+  }
+  var mq = window.matchMedia('(min-width:600px) and (min-height:600px)');
+  function gapBelow(el) {
+    var section = el.closest('.section');
+    return section.getBoundingClientRect().bottom - el.getBoundingClientRect().bottom;
+  }
+  function align() {
+    links[1].style.marginTop = '';
+    links[2].style.marginTop = '';
+    if (!mq.matches) return;
+    var target = gapBelow(links[0]);
+    for (var pass = 0; pass < 2; pass++) {
+      for (var k = 1; k < 3; k++) {
+        var diff = gapBelow(links[k]) - target;
+        if (Math.abs(diff) < 1) continue;
+        var cur = parseFloat(window.getComputedStyle(links[k]).marginTop) || 0;
+        links[k].style.marginTop = (cur + diff * 2) + 'px';
+      }
+    }
+  }
+  var queued = false;
+  function queue() {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(function () { queued = false; align(); });
+  }
+  window.addEventListener('load', queue);
+  window.addEventListener('resize', queue);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(queue);
+  queue();
+})();
+
+// Desktop smooth scroll (2026-12-06, the user's reference:
+// enkouji.jp): at desktop sizes the wheel no longer drives
+// the page directly - Lenis (lenis.min.js, loaded before
+// this file) keeps a target scroll position and eases the
+// real scroll towards it every frame (its lerp), so the
+// page glides and settles like it is on ice. That lag plus
+// easing is the whole effect; the scroll position itself
+// stays real, so the sticky hero choreography and card C's
+// scroll scrub read it exactly as before. Desktop only:
+// phones and tablets keep their native scrolling (and the
+// soft settle above). While the menu is open the page is
+// stopped (the overlay scrolls itself - it carries
+// data-lenis-prevent in the markup), and a reduced-motion
+// preference skips the effect entirely. Leaving the
+// desktop size range destroys the instance; entering it
+// creates one.
+(function () {
+  if (!window.Lenis) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var mq = window.matchMedia('(min-width:1200px) and (min-height:600px)');
+  var lenis = null;
+  var rafId = 0;
+  function raf(time) {
+    if (!lenis) return;
+    lenis.raf(time);
+    rafId = requestAnimationFrame(raf);
+  }
+  function start() {
+    if (lenis) return;
+    lenis = new window.Lenis({ lerp: 0.1 });
+    if (document.body.classList.contains('menu-open')) lenis.stop();
+    rafId = requestAnimationFrame(raf);
+  }
+  function stop() {
+    if (!lenis) return;
+    cancelAnimationFrame(rafId);
+    lenis.destroy();
+    lenis = null;
+  }
+  function apply() { if (mq.matches) start(); else stop(); }
+  if (mq.addEventListener) mq.addEventListener('change', apply);
+  else if (mq.addListener) mq.addListener(apply);
+  new MutationObserver(function () {
+    if (!lenis) return;
+    if (document.body.classList.contains('menu-open')) lenis.stop();
+    else lenis.start();
+  }).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+  apply();
 })();
