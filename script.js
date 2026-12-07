@@ -243,7 +243,7 @@
     // style.css): a wide, mouse-driven screen keeps plain
     // native scrolling, with no gliding into card edges
     // and no paging dots.
-    if (window.matchMedia('(min-width:1200px) and (min-height:600px)').matches) return;
+    if (window.matchMedia('(min-width:900px) and (min-height:600px) and (hover:hover) and (pointer:fine)').matches) return;
     var list = targets();
     if (!list.length) return;
     var y = window.scrollY;
@@ -428,7 +428,7 @@
 (function () {
   if (!window.Lenis) return;
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  var mq = window.matchMedia('(min-width:1200px) and (min-height:600px)');
+  var mq = window.matchMedia('(min-width:900px) and (min-height:600px) and (hover:hover) and (pointer:fine)');
   var lenis = null;
   var rafId = 0;
   function raf(time) {

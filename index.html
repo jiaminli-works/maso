@@ -6,7 +6,9 @@
 <title>東京媽祖廟</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;500;600;700&family=Yuji+Boku&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;500;600;700&family=Yuji+Syuku&family=Zen+Old+Mincho:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/favicon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
 <link rel="stylesheet" href="style.css">
 <style>
 /* Entry loader (homepage only, 2026-12-04): these
@@ -93,7 +95,7 @@
    and fade in exactly as they did behind the loader -
    just with no loader, and no scroll lock. The
    loader itself still runs on phones and tablets. */
-@media (min-width:1200px) and (min-height:600px){
+@media (min-width:900px) and (min-height:600px) and (hover:hover) and (pointer:fine){
   .loader{display:none;}
 }
 /* Desktop entrance, the whole of card A (the user's
@@ -108,7 +110,7 @@
    Desktop only - on phones and tablets the loader's
    emblem hands off to the page ornament, which this
    would double-animate. */
-@media (min-width:1200px) and (min-height:600px){
+@media (min-width:900px) and (min-height:600px) and (hover:hover) and (pointer:fine){
   html.pre-enter .card-line{
     opacity:0;transform:translateY(calc(24 * (100vw / 402)));
     animation:card-a-failsafe .8s ease 5s forwards;
@@ -211,7 +213,7 @@ html.entered .card-a-body{
     // entrance - hide its texts now, before their first
     // paint, then release them into the entered state a
     // beat later so they rise and fade in as before.
-    if (window.matchMedia('(min-width:1200px) and (min-height:600px)').matches) {
+    if (window.matchMedia('(min-width:900px) and (min-height:600px) and (hover:hover) and (pointer:fine)').matches) {
       if (loader.parentNode) loader.parentNode.removeChild(loader);
       var deskRoot = document.documentElement;
       deskRoot.classList.add('pre-enter');
@@ -277,6 +279,34 @@ html.entered .card-a-body{
       <span></span><span></span><span></span>
     </button>
     <h1 class="logo-h"><a class="logo" href="index.html">東京媽祖廟</a></h1>
+    <nav class="nav-links" aria-label="メインメニュー">
+      <div class="nav-item">
+        <span class="nav-top">東京媽祖廟</span>
+        <div class="nav-drop">
+          <a href="about.html">東京媽祖廟について</a>
+          <a href="gods.html">神様たち</a>
+          <a href="faq.html">よくある質問</a>
+          <a href="access.html">アクセス</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <span class="nav-top">お参り</span>
+        <div class="nav-drop">
+          <a href="grounds.html">境内案内</a>
+          <a href="steps.html">参拝手順</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <span class="nav-top">ご祈願</span>
+        <div class="nav-drop">
+          <a href="enmusubi.html">縁結び</a>
+          <a href="komyo.html">光明灯</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <a class="nav-top" href="events.html">年間行事</a>
+      </div>
+    </nav>
     <span class="nav-sns"><a href="#" aria-label="Instagram"><img src="assets/sns-menu-instagram.svg" alt=""></a><a href="https://www.facebook.com/TokyoMASO/?ref=embed_page" target="_blank" rel="noopener" aria-label="Facebook"><img src="assets/sns-menu-facebook.svg" alt=""></a></span>
   </header>
 
@@ -287,7 +317,7 @@ html.entered .card-a-body{
   <div class="menu-overlay" id="menuOverlay" hidden data-lenis-prevent>
     <nav class="menu-list" aria-label="メニュー">
       <div class="menu-group">
-        <h3><button type="button" aria-expanded="true">東京媽祖廟<img class="menu-chev" src="assets/menu-chevron.svg" alt=""></button></h3>
+        <h3><button type="button" aria-expanded="true">東京媽祖廟<span class="menu-chev" aria-hidden="true"></span></button></h3>
         <div class="menu-links"><div class="menu-links-in">
           <a href="about.html">東京媽祖廟について</a>
           <a href="gods.html">神様たち</a>
@@ -296,14 +326,14 @@ html.entered .card-a-body{
         </div></div>
       </div>
       <div class="menu-group">
-        <h3><button type="button" aria-expanded="true">お参り<img class="menu-chev" src="assets/menu-chevron.svg" alt=""></button></h3>
+        <h3><button type="button" aria-expanded="true">お参り<span class="menu-chev" aria-hidden="true"></span></button></h3>
         <div class="menu-links"><div class="menu-links-in">
           <a href="grounds.html">境内案内</a>
           <a href="steps.html">参拝手順</a>
         </div></div>
       </div>
       <div class="menu-group g3">
-        <h3><button type="button" aria-expanded="true">ご祈願<img class="menu-chev" src="assets/menu-chevron.svg" alt=""></button></h3>
+        <h3><button type="button" aria-expanded="true">ご祈願<span class="menu-chev" aria-hidden="true"></span></button></h3>
         <div class="menu-links"><div class="menu-links-in">
           <a href="enmusubi.html">縁結び</a>
           <a href="komyo.html">光明灯</a>
@@ -346,7 +376,11 @@ html.entered .card-a-body{
          phone and tablet the wrapper is a plain flow
          box and the photo follows the card exactly as
          before. -->
-    <div class="card-a-media"><img class="card-a-img" src="assets/maso0090.webp" alt="金の彫刻"></div>
+    <!-- At desktop size the picture swaps in the user's
+         own 4:5 crop (maso0090 2, 2026-12-07) for the
+         half-screen rail; phone and tablet keep the
+         original photo. -->
+    <div class="card-a-media"><picture><source media="(min-width:900px) and (min-height:600px) and (hover:hover) and (pointer:fine)" srcset="assets/maso0090%203.webp"><img class="card-a-img" src="assets/maso0090.webp" alt="金の彫刻"></picture></div>
 
     <!-- Card B -->
     <div class="card card-b">
@@ -417,7 +451,7 @@ html.entered .card-a-body{
 
   <!-- Worship -->
   <section class="section section-cream">
-    <img class="section-img" src="assets/img9207.webp" alt="香炉">
+    <img class="section-img" src="assets/img9207.webp" alt="香炉" loading="lazy" decoding="async">
     <div class="section-body">
       <p class="section-label">お祈り:</p>
       <h2 class="section-title"><span class="title-line1">五感に残る</span><span class="title-line2">参拝体験を</span></h2>
@@ -434,7 +468,7 @@ html.entered .card-a-body{
 
   <!-- Grounds -->
   <section class="section section-red">
-    <img class="section-img" src="assets/img8969.webp" alt="境内の装飾">
+    <img class="section-img" src="assets/img8969.webp" alt="境内の装飾" loading="lazy" decoding="async">
     <div class="section-body">
       <p class="section-label">境内:</p>
       <h2 class="section-title"><span class="title-line1">煙をたどって</span><span class="title-line2">三つの祈りへ</span></h2>

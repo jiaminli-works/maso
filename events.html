@@ -6,7 +6,9 @@
 <title>年間行事 | 東京媽祖廟</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;500;600;700&family=Noto+Serif:wght@600&family=Yuji+Boku&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;500;600;700&family=Yuji+Syuku&family=Zen+Old+Mincho:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/favicon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -19,6 +21,34 @@
       <span></span><span></span><span></span>
     </button>
     <a class="logo" href="index.html">東京媽祖廟</a>
+    <nav class="nav-links" aria-label="メインメニュー">
+      <div class="nav-item">
+        <span class="nav-top">東京媽祖廟</span>
+        <div class="nav-drop">
+          <a href="about.html">東京媽祖廟について</a>
+          <a href="gods.html">神様たち</a>
+          <a href="faq.html">よくある質問</a>
+          <a href="access.html">アクセス</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <span class="nav-top">お参り</span>
+        <div class="nav-drop">
+          <a href="grounds.html">境内案内</a>
+          <a href="steps.html">参拝手順</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <span class="nav-top">ご祈願</span>
+        <div class="nav-drop">
+          <a href="enmusubi.html">縁結び</a>
+          <a href="komyo.html">光明灯</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <a class="nav-top" href="events.html">年間行事</a>
+      </div>
+    </nav>
     <span class="nav-sns"><a href="#" aria-label="Instagram"><img src="assets/sns-menu-instagram.svg" alt=""></a><a href="https://www.facebook.com/TokyoMASO/?ref=embed_page" target="_blank" rel="noopener" aria-label="Facebook"><img src="assets/sns-menu-facebook.svg" alt=""></a></span>
   </header>
 
@@ -29,7 +59,7 @@
   <div class="menu-overlay" id="menuOverlay" hidden data-lenis-prevent>
     <nav class="menu-list" aria-label="メニュー">
       <div class="menu-group">
-        <h3><button type="button" aria-expanded="true">東京媽祖廟<img class="menu-chev" src="assets/menu-chevron.svg" alt=""></button></h3>
+        <h3><button type="button" aria-expanded="true">東京媽祖廟<span class="menu-chev" aria-hidden="true"></span></button></h3>
         <div class="menu-links"><div class="menu-links-in">
           <a href="about.html">東京媽祖廟について</a>
           <a href="gods.html">神様たち</a>
@@ -38,14 +68,14 @@
         </div></div>
       </div>
       <div class="menu-group">
-        <h3><button type="button" aria-expanded="true">お参り<img class="menu-chev" src="assets/menu-chevron.svg" alt=""></button></h3>
+        <h3><button type="button" aria-expanded="true">お参り<span class="menu-chev" aria-hidden="true"></span></button></h3>
         <div class="menu-links"><div class="menu-links-in">
           <a href="grounds.html">境内案内</a>
           <a href="steps.html">参拝手順</a>
         </div></div>
       </div>
       <div class="menu-group g3">
-        <h3><button type="button" aria-expanded="true">ご祈願<img class="menu-chev" src="assets/menu-chevron.svg" alt=""></button></h3>
+        <h3><button type="button" aria-expanded="true">ご祈願<span class="menu-chev" aria-hidden="true"></span></button></h3>
         <div class="menu-links"><div class="menu-links-in">
           <a href="enmusubi.html">縁結び</a>
           <a href="komyo.html">光明灯</a>
@@ -85,33 +115,33 @@
 
       <div class="events-list">
         <h2 class="events-list-title">一般的な旧暦日</h2>
-        <img class="events-line" src="assets/line9.svg" alt="">
+        <hr class="events-line">
         <div class="ev-row"><span class="ev-date">1月9日</span><span class="ev-name">玉皇上帝</span></div>
-        <img class="events-line" src="assets/line9.svg" alt="">
+        <hr class="events-line">
         <div class="ev-row"><span class="ev-date">2月2日</span><span class="ev-name">福徳正神・済公（一部伝統）</span></div>
-        <img class="events-line" src="assets/line9.svg" alt="">
+        <hr class="events-line">
         <div class="ev-row"><span class="ev-date">2月19日</span><span class="ev-name">観音誕</span></div>
-        <img class="events-line" src="assets/line9.svg" alt="">
+        <hr class="events-line">
         <div class="ev-row"><span class="ev-date">3月15日</span><span class="ev-name">武財神趙公明</span></div>
-        <img class="events-line" src="assets/line9.svg" alt="">
+        <hr class="events-line">
         <div class="ev-row"><span class="ev-date">3月16日</span><span class="ev-name">準提仏母</span></div>
-        <img class="events-line" src="assets/line9.svg" alt="">
+        <hr class="events-line">
         <div class="ev-row special"><span class="ev-date">3月23日</span><span class="ev-name">天上聖母媽祖<span class="ev-sub">東京媽祖廟の重要な年中祭典</span></span></div>
-        <img class="events-line" src="assets/line9.svg" alt="">
+        <hr class="events-line">
         <div class="ev-row"><span class="ev-date">6月3日</span><span class="ev-name">韋駄菩薩</span></div>
-        <img class="events-line" src="assets/line9.svg" alt="">
+        <hr class="events-line">
         <div class="ev-row"><span class="ev-date">6月19日</span><span class="ev-name">観音成道</span></div>
-        <img class="events-line" src="assets/line9.svg" alt="">
+        <hr class="events-line">
         <div class="ev-row"><span class="ev-date">6月24日</span><span class="ev-name">関聖帝君</span></div>
-        <img class="events-line" src="assets/line9.svg" alt="">
+        <hr class="events-line">
         <div class="ev-row"><span class="ev-date">7月30日</span><span class="ev-name">地蔵王菩薩</span></div>
-        <img class="events-line" src="assets/line9.svg" alt="">
+        <hr class="events-line">
         <div class="ev-row"><span class="ev-date">8月15日</span><span class="ev-name">月下老人</span></div>
-        <img class="events-line" src="assets/line9.svg" alt="">
+        <hr class="events-line">
         <div class="ev-row"><span class="ev-date">9月9日</span><span class="ev-name">中壇元帥哪吒</span></div>
-        <img class="events-line" src="assets/line9.svg" alt="">
+        <hr class="events-line">
         <div class="ev-row"><span class="ev-date">9月19日</span><span class="ev-name">観音出家</span></div>
-        <img class="events-line" src="assets/line9.svg" alt="">
+        <hr class="events-line">
         <div class="ev-row"><span class="ev-date">9月30日</span><span class="ev-name">薬師如来</span></div>
       </div>
 
@@ -121,13 +151,13 @@
       </div>
 
       <div class="ev-block">
-        <img class="events-line" src="assets/line9.svg" alt="">
+        <hr class="events-line">
         <h2>祭典は誕生日会だけではない</h2>
         <p>祝寿、読経、供物、奉納演劇、進香、遶境などを伴います。<br>媽祖誕は東京媽祖廟の重要な年中祭典で、<br>天公生は天を敬い福を祈る日です。</p>
       </div>
 
       <div class="ev-block">
-        <img class="events-line" src="assets/line9.svg" alt="">
+        <hr class="events-line">
         <h2>日付の見方</h2>
         <p>以上は台湾で一般的な旧暦日です。<br>新暦の日付は毎年変わります。<br>東京媽祖廟の実施日、申込、公開範囲は<br>その年の案内を確認してください。</p>
       </div>

@@ -6,7 +6,9 @@
 <title>参拝手順 | 東京媽祖廟</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;500;600;700&family=Noto+Serif:wght@600&family=Yuji+Boku&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;500;600;700&family=Yuji+Syuku&family=Zen+Old+Mincho:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/favicon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -19,6 +21,34 @@
       <span></span><span></span><span></span>
     </button>
     <a class="logo" href="index.html">東京媽祖廟</a>
+    <nav class="nav-links" aria-label="メインメニュー">
+      <div class="nav-item">
+        <span class="nav-top">東京媽祖廟</span>
+        <div class="nav-drop">
+          <a href="about.html">東京媽祖廟について</a>
+          <a href="gods.html">神様たち</a>
+          <a href="faq.html">よくある質問</a>
+          <a href="access.html">アクセス</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <span class="nav-top">お参り</span>
+        <div class="nav-drop">
+          <a href="grounds.html">境内案内</a>
+          <a href="steps.html">参拝手順</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <span class="nav-top">ご祈願</span>
+        <div class="nav-drop">
+          <a href="enmusubi.html">縁結び</a>
+          <a href="komyo.html">光明灯</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <a class="nav-top" href="events.html">年間行事</a>
+      </div>
+    </nav>
     <span class="nav-sns"><a href="#" aria-label="Instagram"><img src="assets/sns-menu-instagram.svg" alt=""></a><a href="https://www.facebook.com/TokyoMASO/?ref=embed_page" target="_blank" rel="noopener" aria-label="Facebook"><img src="assets/sns-menu-facebook.svg" alt=""></a></span>
   </header>
 
@@ -29,7 +59,7 @@
   <div class="menu-overlay" id="menuOverlay" hidden data-lenis-prevent>
     <nav class="menu-list" aria-label="メニュー">
       <div class="menu-group">
-        <h3><button type="button" aria-expanded="true">東京媽祖廟<img class="menu-chev" src="assets/menu-chevron.svg" alt=""></button></h3>
+        <h3><button type="button" aria-expanded="true">東京媽祖廟<span class="menu-chev" aria-hidden="true"></span></button></h3>
         <div class="menu-links"><div class="menu-links-in">
           <a href="about.html">東京媽祖廟について</a>
           <a href="gods.html">神様たち</a>
@@ -38,14 +68,14 @@
         </div></div>
       </div>
       <div class="menu-group">
-        <h3><button type="button" aria-expanded="true">お参り<img class="menu-chev" src="assets/menu-chevron.svg" alt=""></button></h3>
+        <h3><button type="button" aria-expanded="true">お参り<span class="menu-chev" aria-hidden="true"></span></button></h3>
         <div class="menu-links"><div class="menu-links-in">
           <a href="grounds.html">境内案内</a>
           <a href="steps.html">参拝手順</a>
         </div></div>
       </div>
       <div class="menu-group g3">
-        <h3><button type="button" aria-expanded="true">ご祈願<img class="menu-chev" src="assets/menu-chevron.svg" alt=""></button></h3>
+        <h3><button type="button" aria-expanded="true">ご祈願<span class="menu-chev" aria-hidden="true"></span></button></h3>
         <div class="menu-links"><div class="menu-links-in">
           <a href="enmusubi.html">縁結び</a>
           <a href="komyo.html">光明灯</a>
@@ -87,19 +117,19 @@
     <p class="steps-lead">はじめてでも、<br>ふらりと立ち寄った<br>だけでも大丈夫。<br>けむりに想いをのせて、<br>四つの階段、三箇所<br>をのぼってみましょう。</p>
 
     <div class="step-theme t1"><span class="step-num">1</span><span class="step-title">線香を受け取る</span></div>
-    <img class="step-photo p1" src="assets/maso0047.webp" alt="線香">
+    <img class="step-photo p1" src="assets/maso0047.webp" alt="線香" loading="lazy" decoding="async">
     <p class="step-desc d1">1階の受付で線香を受け取るか、香油料を納めて求めます。一般に一人約7本で、各殿に1本ずつ供えます。</p>
 
     <div class="step-theme t2"><span class="step-num">2</span><span class="step-title">最初に天公炉を拝む</span></div>
-    <img class="step-photo p2" src="assets/IMG_9186.webp" alt="天公炉">
+    <img class="step-photo p2" src="assets/IMG_9186.webp" alt="天公炉" loading="lazy" decoding="async">
     <p class="step-desc d2">建物を出て、屋外の天公炉で天の神々に焼香し、氏名と参拝の目的を伝えます。</p>
 
     <div class="step-theme t3"><span class="step-num">3</span><span class="step-title">階順に参拝する</span></div>
-    <img class="step-photo p3" src="assets/Frame%2033.webp" alt="各殿の神々">
+    <img class="step-photo p3" src="assets/Frame%2033.webp" alt="各殿の神々" loading="lazy" decoding="async">
     <p class="step-desc d3">2階の関帝殿、3階の媽祖殿、4階の観音殿へ進み、各階で焼香します。</p>
 
     <div class="step-theme t4"><span class="step-num">4</span><span class="step-title">心を込めて祈る</span></div>
-    <img class="step-photo p4" src="assets/maso0009%201.webp" alt="蓮の灯り">
+    <img class="step-photo p4" src="assets/maso0009%201.webp" alt="蓮の灯り" loading="lazy" decoding="async">
     <p class="step-desc d4">焼香の際、心の中で氏名、住所、願い事を述べ、神仏へ真心を伝えます。</p>
 
     <nav class="steps-links" aria-label="関連ページ">
