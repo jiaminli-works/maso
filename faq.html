@@ -49,7 +49,7 @@
         <a class="nav-top" href="events.html">年間行事</a>
       </div>
     </nav>
-    <span class="nav-sns"><a href="#" aria-label="Instagram"><img src="assets/sns-menu-instagram.svg" alt=""></a><a href="https://www.facebook.com/TokyoMASO/?ref=embed_page" target="_blank" rel="noopener" aria-label="Facebook"><img src="assets/sns-menu-facebook.svg" alt=""></a></span>
+    <span class="nav-sns"><a href="#" aria-label="Instagram"><img src="assets/sns-menu-instagram.svg" alt=""><img class="sns-alt" src="assets/sns-instagram.svg" alt=""></a><a href="https://www.facebook.com/TokyoMASO/?ref=embed_page" target="_blank" rel="noopener" aria-label="Facebook"><img src="assets/sns-menu-facebook.svg" alt=""><img class="sns-alt" src="assets/sns-facebook.svg" alt=""></a></span>
   </header>
 
   <div class="menu-dim" id="menuDim"></div>
@@ -58,8 +58,8 @@
        692:794) - cream ground, terra text, chevron groups -->
   <div class="menu-overlay" id="menuOverlay" hidden data-lenis-prevent>
     <nav class="menu-list" aria-label="メニュー">
-      <div class="menu-group">
-        <h3><button type="button" aria-expanded="true">東京媽祖廟<span class="menu-chev" aria-hidden="true"></span></button></h3>
+      <div class="menu-group closed">
+        <h3><button type="button" aria-expanded="false">東京媽祖廟<span class="menu-chev" aria-hidden="true"></span></button></h3>
         <div class="menu-links"><div class="menu-links-in">
           <a href="about.html">東京媽祖廟について</a>
           <a href="gods.html">神様たち</a>
@@ -67,15 +67,15 @@
           <a href="access.html">アクセス</a>
         </div></div>
       </div>
-      <div class="menu-group">
-        <h3><button type="button" aria-expanded="true">お参り<span class="menu-chev" aria-hidden="true"></span></button></h3>
+      <div class="menu-group closed">
+        <h3><button type="button" aria-expanded="false">お参り<span class="menu-chev" aria-hidden="true"></span></button></h3>
         <div class="menu-links"><div class="menu-links-in">
           <a href="grounds.html">境内案内</a>
           <a href="steps.html">参拝手順</a>
         </div></div>
       </div>
-      <div class="menu-group g3">
-        <h3><button type="button" aria-expanded="true">ご祈願<span class="menu-chev" aria-hidden="true"></span></button></h3>
+      <div class="menu-group g3 closed">
+        <h3><button type="button" aria-expanded="false">ご祈願<span class="menu-chev" aria-hidden="true"></span></button></h3>
         <div class="menu-links"><div class="menu-links-in">
           <a href="enmusubi.html">縁結び</a>
           <a href="komyo.html">光明灯</a>
@@ -202,6 +202,60 @@
           <span class="faq-chev" aria-hidden="true"></span>
         </button>
         <div class="faq-a-wrap"><div class="faq-a-in"><p class="faq-a">・開門は午前9時、閉門は午後5時30分です。</p></div></div>
+      </div>
+
+      <div class="faq-item closed">
+        <hr class="faq-line">
+        <button type="button" class="faq-head" aria-expanded="false">
+          <span class="faq-q">光明燈をお供えする際、生まれた年月日時と干支を書かなければなりませんか?</span>
+          <span class="faq-chev" aria-hidden="true"></span>
+        </button>
+        <div class="faq-a-wrap"><div class="faq-a-in"><p class="faq-a">・光明燈に書くのは、姓名、生年月日、住所です。他には書く必要はありません。</p></div></div>
+      </div>
+
+      <div class="faq-item closed">
+        <hr class="faq-line">
+        <button type="button" class="faq-head" aria-expanded="false">
+          <span class="faq-q">廟に参拝できない人のために、代理で光明燈を寄進することは可能ですか?</span>
+          <span class="faq-chev" aria-hidden="true"></span>
+        </button>
+        <div class="faq-a-wrap"><div class="faq-a-in"><p class="faq-a">・希望があれば、代理でも手続きは可能です。光明燈は、もともとは航海中の安全のための光でしたので、人々の生きる道標になります。他の人のために光明燈をお供えすることは、あなたの功徳を積むことにもなります。</p></div></div>
+      </div>
+
+      <div class="faq-item closed">
+        <hr class="faq-line">
+        <button type="button" class="faq-head" aria-expanded="false">
+          <span class="faq-q">光明燈を寄進したあと、他に何かすべきことはありますか?</span>
+          <span class="faq-chev" aria-hidden="true"></span>
+        </button>
+        <div class="faq-a-wrap"><div class="faq-a-in"><p class="faq-a">・祈り、さらに多くの善行を積むことです。旧暦の毎月1日と15日は廟で読経されますが、各自都合のいい日時に廟に来てお線香、生花や果物をお供えして自分の心と向き合い、仏様のご恩に感謝することも大切です。</p></div></div>
+      </div>
+
+      <div class="faq-item closed">
+        <hr class="faq-line">
+        <button type="button" class="faq-head" aria-expanded="false">
+          <span class="faq-q">光明燈の寄進には特別な儀式はありますか?有効期限はありますか?</span>
+          <span class="faq-chev" aria-hidden="true"></span>
+        </button>
+        <div class="faq-a-wrap"><div class="faq-a-in"><p class="faq-a">・廟では点灯の儀式がありますから、生花や果物などのお供え物を持って、ご本人が参拝することをお勧めします。廟の担当者は申込書にあなたの氏名、生年月日、住所を記入して読経します。1年に一度、光明燈を寄進しましょう。</p></div></div>
+      </div>
+
+      <div class="faq-item closed">
+        <hr class="faq-line">
+        <button type="button" class="faq-head" aria-expanded="false">
+          <span class="faq-q">多くの燈を寄進すればするほど、願い事は多く叶うのでしょうか?</span>
+          <span class="faq-chev" aria-hidden="true"></span>
+        </button>
+        <div class="faq-a-wrap"><div class="faq-a-in"><p class="faq-a">・希望があれば多くの燈を寄進することもできます。光明燈を寄進することは、実社会で慈善事業をするなどの功徳を積むことと等しい尊い行為です。</p></div></div>
+      </div>
+
+      <div class="faq-item closed">
+        <hr class="faq-line">
+        <button type="button" class="faq-head" aria-expanded="false">
+          <span class="faq-q">光明燈をお供えする人だけが、ご加護を受けることができるのですか?お金がない場合、どうすれば良いのですか?</span>
+          <span class="faq-chev" aria-hidden="true"></span>
+        </button>
+        <div class="faq-a-wrap"><div class="faq-a-in"><p class="faq-a">・道教では、お金が有るか無いかで人々を区別しません。正しい行いをすることを「心行」と言います。「心燈を灯す」という言葉があるように、常に心行を続けていれば、同じくご加護が受けられます。金銭的なゆとりがある人は、寄付することによって「心行」の気持ちを表すことができるでしょう。</p></div></div>
       </div>
 
       <hr class="faq-line">

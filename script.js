@@ -73,6 +73,88 @@
   }, { passive: true });
 })();
 
+// Desktop nav colour scheme by background (the user's
+// direction, 2026-12-08): the bar is transparent, so its
+// text stays readable only if its scheme follows whatever
+// is sliding underneath. The script samples the page just
+// below the bar at its left end (under the title) and its
+// right end (under the link row) and flags the bar
+// .logo-on-dark / .links-on-dark while a dark surface - a
+// photo, a red section, the footer - is under that end;
+// the desktop block in style.css gives those states the
+// cream scheme. The ends are sampled separately because
+// they travel over different backgrounds (the detail
+// pages' photo rail on the left, the reading column on
+// the right). Desktop sizes only; phones and tablets
+// keep the scroll-state scheme above.
+(function () {
+  var mq = window.matchMedia('(min-width:900px) and (min-height:600px) and (hover:hover) and (pointer:fine)');
+  var nav = document.getElementById('nav');
+  var logo = nav ? nav.querySelector('.logo') : null;
+  var links = nav ? nav.querySelector('.nav-links') : null;
+  if (!nav || !logo || !links) return;
+  // Homepage only (the user's direction, 2026-12-08):
+  // the detail pages keep their earlier scheme - cream
+  // at the top, terra once scrolled - and never take
+  // these classes.
+  if (!document.querySelector('.page.home')) return;
+  var DARK = 'img,picture,video,.footer,.section-red';
+  // The first opaque surface at the point decides: the
+  // walk down the point's element stack stops at a dark
+  // surface (a photo, a red section, the footer) or at
+  // the first element with a fully opaque background of
+  // its own. Translucent overlays - the hero photos
+  // carry a full-cover shade div at black 10% - are
+  // walked through, and the bar's own elements (an open
+  // dropdown) are skipped: the dropdown has no panel, so
+  // what shows through it is the page underneath.
+  function overDark(x, y) {
+    var stack = document.elementsFromPoint(x, y);
+    for (var i = 0; i < stack.length; i++) {
+      var el = stack[i];
+      if (nav.contains(el)) continue;
+      if (el.closest(DARK)) return true;
+      var bg = window.getComputedStyle(el).backgroundColor;
+      var m = /rgba?\(([^)]+)\)/.exec(bg || '');
+      if (m) {
+        var parts = m[1].split(',');
+        if (parts.length < 4 || parseFloat(parts[3]) >= 1) return false;
+      }
+    }
+    return false;
+  }
+  var queued = false;
+  function sample() {
+    queued = false;
+    // While the bar is mid-slide (its show/hide transition
+    // runs after the scroll that triggered it) its bottom
+    // can sit above the viewport: clamp the probe to the
+    // top edge, where it reads the surface the bar is
+    // about to cover, and sample again when the slide
+    // ends (below) so the resting state is exact.
+    var y = Math.max(0, nav.getBoundingClientRect().bottom + 2);
+    var lb = logo.getBoundingClientRect();
+    var kb = links.getBoundingClientRect();
+    var dLogo = overDark(lb.left + lb.width / 2, y);
+    var dLinks = overDark(kb.left + kb.width / 2, y);
+    if (dLogo !== null) nav.classList.toggle('logo-on-dark', dLogo);
+    if (dLinks !== null) nav.classList.toggle('links-on-dark', dLinks);
+  }
+  function request() {
+    if (!mq.matches || queued) return;
+    queued = true;
+    window.requestAnimationFrame(sample);
+  }
+  window.addEventListener('scroll', request, { passive: true });
+  window.addEventListener('resize', request);
+  window.addEventListener('load', request);
+  nav.addEventListener('transitionend', function (e) {
+    if (e.propertyName === 'transform') request();
+  });
+  if (mq.addEventListener) mq.addEventListener('change', request);
+  request();
+})();
+
 // Menu overlay: opens with a top-to-bottom unfold (the .open
 // class in style.css) and folds back up on close; the hidden
 // attribute is only restored once the fold has finished. One

@@ -239,7 +239,13 @@ body.menu-open .menu-btn span:nth-child(3){
 .menu-group.closed + .menu-group{margin-top:calc(20 * var(--u));}
 .menu-group h3{
   position:relative;cursor:pointer;
-  font-size:calc(22 * var(--u));font-weight:600;line-height:1.26;
+  /* Trial (the user's direction, 2026-12-08, following
+     the desktop link row): the opened menu in the
+     title's brush face, Yuji Syuku, at its one real
+     weight - the 600 here was a synthetic bold of a
+     single-weight font. */
+  font-family:'Yuji Syuku',serif;
+  font-size:calc(22 * var(--u));font-weight:400;line-height:1.26;
 }
 .menu-group h3 a{color:inherit;text-decoration:none;}
 .menu-group h3 button{
@@ -276,7 +282,7 @@ body.menu-open .menu-btn span:nth-child(3){
 .menu-chev::before{
   content:"";position:absolute;left:50%;top:50%;
   width:calc(9.9 * var(--u));height:calc(9.9 * var(--u));
-  border-top:calc(1.4 * var(--u)) solid #c97464;border-right:calc(1.4 * var(--u)) solid #c97464;
+  border-top:calc(1.7 * var(--u)) solid #c97464;border-right:calc(1.7 * var(--u)) solid #c97464;
   transform:translate(-50%,-50%) rotate(-135deg);
 }
 /* Each group's links sit in a collapsible wrapper: the groups
@@ -299,7 +305,9 @@ body.menu-open .menu-btn span:nth-child(3){
 .menu-links-in{overflow:hidden;min-height:0;}
 .menu-links a{
   display:block;width:fit-content;
-  font-size:calc(16 * var(--u));font-weight:500;line-height:1.44;
+  /* Same Yuji Syuku trial as the group headings above. */
+  font-family:'Yuji Syuku',serif;
+  font-size:calc(16 * var(--u));font-weight:400;line-height:1.44;
   color:var(--terra);text-decoration:none;
   margin-top:calc(10 * var(--u));
 }
@@ -385,7 +393,7 @@ body.menu-open .menu-btn span:nth-child(3){
      the slight leftward drift the user spotted on 2026-12-04. */
   padding-left:calc(2.88 * var(--u));
   white-space:nowrap;color:#be7568;
-  font-size:calc(18 * var(--u));font-weight:700;line-height:1.4;letter-spacing:calc(2.88 * var(--u));text-align:center;
+  font-size:calc(18 * var(--u));font-weight:600;line-height:1.4;letter-spacing:calc(2.88 * var(--u));text-align:center;
 }
 .card-line{
   display:block;margin:calc(13 * var(--u)) auto 0;
@@ -513,7 +521,7 @@ body.menu-open .menu-btn span:nth-child(3){
   position:absolute;top:calc((468.525 * var(--uy)) + (434.95 * var(--u) / 2));left:calc(38 * var(--u));
   width:calc(326.67 * var(--u));text-align:center;
   color:#BE7568;font-family:"Zen Old Mincho","Noto Serif JP",serif;
-  font-size:calc(15 * var(--uy));font-style:normal;font-weight:600;line-height:1.4;
+  font-size:calc(15 * var(--uy));font-style:normal;font-weight:500;line-height:1.4;
 }
 .card-c-caption{opacity:0;}
 .card-c-caption:first-of-type{opacity:1;}
@@ -533,10 +541,10 @@ body.menu-open .menu-btn span:nth-child(3){
   position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
 }
 .section-body{padding:calc(40 * var(--u)) calc(20 * var(--u)) calc(70 * var(--u));}
-.section-label{font-size:calc(16 * var(--u));font-weight:700;}
+.section-label{font-size:calc(16 * var(--u));font-weight:600;}
 .section-title{
   margin-top:calc(32 * var(--u));
-  font-size:calc(36 * var(--u));font-weight:600;line-height:1.25;
+  font-size:calc(36 * var(--u));font-weight:500;line-height:1.25;
 }
 .section-title span{display:block;}
 .title-line1{padding-left:calc(20 * var(--u));}
@@ -551,7 +559,7 @@ body.menu-open .menu-btn span:nth-child(3){
    everywhere (the browser's auto thickness reads too
    heavy at these sizes; user direction 2026-12-03). */
 .text-link{
-  display:inline-block;font-size:calc(16 * var(--u));font-weight:500;
+  display:inline-block;font-size:calc(16 * var(--u));font-weight:400;
   color:var(--terra);text-decoration:underline;text-decoration-thickness:calc(1 * var(--u));text-underline-offset:calc(3 * var(--u));
 }
 .text-link.light{color:var(--cream);font-size:calc(15 * var(--u));}
@@ -629,14 +637,20 @@ body.menu-open .menu-btn span:nth-child(3){
    user's direction on 2026-12-04: same heading and link
    sizes, the links indented 20 like the menu's, the same
    heading-to-links gap (23), link gap (10) and line height
-   (1.44), and the menu's group gap (33). The links keep the
-   footer's underlines - the menu has none, but the underline
-   styling is the footer's own, set at the user's direction. */
-.fgroup h3{font-size:calc(22 * var(--u));font-weight:600;line-height:1.26;margin-bottom:calc(23 * var(--u));}
+   (1.44), and the menu's group gap (33). The links carried
+   the footer's own underlines until 2026-12-08, when the
+   user had them removed at every size - the desktop links
+   answer hover with the nav's growing hairline instead. */
+.fgroup h3{font-size:calc(22 * var(--u));font-weight:500;line-height:1.26;margin-bottom:calc(23 * var(--u));}
 .fgroup a{
-  display:block;font-size:calc(16 * var(--u));font-weight:500;line-height:1.44;width:fit-content;
+  display:block;font-size:calc(16 * var(--u));font-weight:400;line-height:1.44;width:fit-content;
   margin-left:calc(20 * var(--u));
-  text-decoration:underline;text-decoration-thickness:calc(1 * var(--u));text-underline-offset:calc(3 * var(--u));margin-top:calc(10 * var(--u));
+  /* One step softer than the headings' cream, so the
+     footer's two levels read by colour - the hierarchy
+     the desktop footer already had (the user's
+     direction, 2026-12-08, extended to all sizes). */
+  color:#eaccc4;
+  text-decoration:none;margin-top:calc(10 * var(--u));
 }
 .fgroup a:first-of-type{margin-top:0;}
 .footer-sns{display:flex;justify-content:center;gap:calc(21.6 * var(--u));margin-top:auto;}
@@ -663,7 +677,7 @@ body.menu-open .menu-btn span:nth-child(3){
    draft also carries a stray second copyright line floating
    inside the footer's upper area; the footer's own copyright
    line is the real one, so the stray is not reproduced.) */
-.about{position:relative;height:calc(4731 * var(--u));}
+.about{position:relative;height:calc(4782 * var(--u));}
 .about-hero{
   position:absolute;top:0;left:0;
   width:calc(402 * var(--u));height:calc(900 * var(--u));
@@ -677,10 +691,10 @@ body.menu-open .menu-btn span:nth-child(3){
 .about-hero-shade{position:absolute;inset:0;background:rgba(0,0,0,.1);}
 .about-hero-title{
   position:absolute;top:calc(284 * var(--u));left:50%;transform:translateX(-50%);
-  width:calc(322 * var(--u));text-align:center;color:#fff;font-weight:700;
+  width:calc(322 * var(--u));text-align:center;color:#fff;font-weight:600;
 }
 .about-hero-sub{font-size:calc(24 * var(--u));line-height:1;}
-.about-hero-main{margin-top:calc(8 * var(--u));font-size:calc(64 * var(--u));line-height:1;font-weight:700;white-space:nowrap;}
+.about-hero-main{margin-top:calc(8 * var(--u));font-size:calc(64 * var(--u));line-height:1;font-weight:600;white-space:nowrap;}
 .about-scroll{
   /* The top is the design's 751 on screens at least as tall
      as the hero, but never lower than 149 units above the
@@ -701,50 +715,62 @@ body.menu-open .menu-btn span:nth-child(3){
 .about-scroll-text{
   position:absolute;top:calc(29 * var(--u));left:calc(13 * var(--u));
   transform:translate(-50%,-50%) rotate(90deg);
-  font-family:'Zen Old Mincho','Noto Serif JP',serif;font-weight:600;white-space:nowrap;
+  font-family:'Zen Old Mincho','Noto Serif JP',serif;font-weight:500;white-space:nowrap;
   font-size:calc(14 * var(--u));letter-spacing:calc(0.56 * var(--u));color:#fff;
 }
 .about-welcome{
   position:absolute;top:calc(991 * var(--u));left:50%;transform:translateX(-50%);
   width:calc(200 * var(--u));text-align:center;color:#be7568;
-  font-size:calc(16 * var(--u));font-weight:700;line-height:1.7;letter-spacing:calc(1.28 * var(--u));
+  font-size:calc(16 * var(--u));font-weight:600;line-height:1.7;letter-spacing:calc(1.28 * var(--u));
 }
 .about-intro{
-  position:absolute;top:calc(1194 * var(--u));left:calc(20 * var(--u));
+  position:absolute;top:calc(1245 * var(--u));left:calc(20 * var(--u));
   width:calc(362 * var(--u));color:#be7568;
-  font-size:calc(14 * var(--u));font-weight:500;line-height:1.7;letter-spacing:calc(1.12 * var(--u));
+  font-size:calc(14 * var(--u));font-weight:400;line-height:1.7;letter-spacing:calc(1.12 * var(--u));
 }
 .about-intro .dropcap{font-size:calc(48 * var(--u));}
-.about-intro .strong{font-weight:700;}
+/* The enlarged first letter must not stretch its
+   line (the user's direction, 2026-12-08): with no
+   line-height of its own the letter adds no height
+   to the line box, and a slight downward shift
+   brings the big glyph's metric top back inside
+   the line, so the first line keeps the paragraph's
+   own height exactly - verified: each intro's
+   height with the drop cap equals its height
+   without one, at phone, tablet and desktop sizes.
+   The glyph still paints at its full size, rising
+   into the intro's top margin. */
+.about-intro .dropcap,.grounds-intro .dropcap,.komyo-intro .dropcap,.enmusubi-intro .dropcap,.gods-intro .dropcap{line-height:0;vertical-align:-0.07em;}
+.about-intro .strong{font-weight:600;}
 .about-img-full{
-  position:absolute;top:calc(1665 * var(--u));left:calc(-1 * var(--u));
+  position:absolute;top:calc(1716 * var(--u));left:calc(-1 * var(--u));
   width:calc(403 * var(--u));height:calc(403 * var(--u));max-width:none;object-fit:cover;
 }
 .about-greeting{
-  position:absolute;top:calc(2153 * var(--u));left:calc(39 * var(--u));
+  position:absolute;top:calc(2204 * var(--u));left:calc(39 * var(--u));
   width:calc(322 * var(--u));color:#be7568;
   font-size:calc(14 * var(--u));line-height:1.7;letter-spacing:calc(1.12 * var(--u));
 }
-.about-greeting-title{font-size:calc(18 * var(--u));font-weight:600;letter-spacing:calc(1.44 * var(--u));}
-.about-greeting .w500{font-weight:500;}
+.about-greeting-title{font-size:calc(18 * var(--u));font-weight:500;letter-spacing:calc(1.44 * var(--u));}
+.about-greeting .w500{font-weight:400;}
 .about-img-square{
-  position:absolute;top:calc(2529 * var(--u));left:calc(77 * var(--u));
+  position:absolute;top:calc(2580 * var(--u));left:calc(77 * var(--u));
   width:calc(245 * var(--u));height:calc(245 * var(--u));object-fit:cover;
 }
 .about-chairman{
-  position:absolute;top:calc(2857 * var(--u));left:calc(39 * var(--u));
+  position:absolute;top:calc(2908 * var(--u));left:calc(39 * var(--u));
   width:calc(322 * var(--u));color:#be7568;
-  font-size:calc(14 * var(--u));font-weight:500;line-height:1.7;letter-spacing:calc(1.12 * var(--u));
+  font-size:calc(14 * var(--u));font-weight:400;line-height:1.7;letter-spacing:calc(1.12 * var(--u));
 }
 .about-links{
-  position:absolute;top:calc(3651 * var(--u));left:50%;transform:translateX(-50%);
+  position:absolute;top:calc(3702 * var(--u));left:50%;transform:translateX(-50%);
   display:flex;flex-direction:column;align-items:center;gap:calc(26 * var(--u));
 }
 .about-links a{
-  font-size:calc(16 * var(--u));font-weight:500;color:var(--terra);
+  font-size:calc(16 * var(--u));font-weight:400;color:var(--terra);
   text-decoration:underline;text-decoration-thickness:calc(1 * var(--u));text-underline-offset:calc(3 * var(--u));
 }
-.about .footer{position:absolute;top:calc(3918 * var(--u));left:0;width:100%;margin-top:0;}
+.about .footer{position:absolute;top:calc(3969 * var(--u));left:0;width:100%;margin-top:0;}
 
 /* Gods page (gods.html): one tall canvas at the draft's
    coordinates (402 x 9526), same construction as the About
@@ -763,10 +789,10 @@ body.menu-open .menu-btn span:nth-child(3){
      computed from the sum, so the accordions compose in
      any combination. */
   --s2:0;--s3:0;--s4:0;--s5:0;--s6:0;
-  height:calc((9526 + var(--s2) + var(--s3) + var(--s4) + var(--s5) + var(--s6)) * var(--u));
+  height:calc((9566 + var(--s2) + var(--s3) + var(--s4) + var(--s5) + var(--s6)) * var(--u));
 }
 .gods.list-closed{--s2:-6683;}
-.gods.f3-open{--s3:4504;}
+.gods.f3-open{--s3:3817;}
 .gods.f4-open{--s4:5182;}
 .gods.tg-open{--s5:4179;}
 .gods.jg-open{--s6:2698;}
@@ -783,10 +809,10 @@ body.menu-open .menu-btn span:nth-child(3){
 .gods-hero-shade{position:absolute;inset:0;background:rgba(0,0,0,.1);}
 .gods-hero-title{
   position:absolute;top:calc(284 * var(--u));left:50%;transform:translateX(-50%);
-  width:calc(256 * var(--u));text-align:center;color:#fff;font-weight:700;
+  width:calc(256 * var(--u));text-align:center;color:#fff;font-weight:600;
 }
 .gods-hero-sub{font-size:calc(24 * var(--u));line-height:1;}
-.gods-hero-main{margin-top:calc(8 * var(--u));font-size:calc(64 * var(--u));line-height:1;font-weight:700;white-space:nowrap;}
+.gods-hero-main{margin-top:calc(8 * var(--u));font-size:calc(64 * var(--u));line-height:1;font-weight:600;white-space:nowrap;}
 .gods-scroll{
   /* The top is the design's 751 on screens at least as tall
      as the hero, but never lower than 149 units above the
@@ -807,25 +833,25 @@ body.menu-open .menu-btn span:nth-child(3){
 .gods-scroll-text{
   position:absolute;top:calc(29 * var(--u));left:calc(13 * var(--u));
   transform:translate(-50%,-50%) rotate(90deg);
-  font-family:'Zen Old Mincho','Noto Serif JP',serif;font-weight:600;white-space:nowrap;
+  font-family:'Zen Old Mincho','Noto Serif JP',serif;font-weight:500;white-space:nowrap;
   font-size:calc(14 * var(--u));letter-spacing:calc(0.56 * var(--u));color:#fff;
 }
 .gods-lead span{
   position:absolute;transform:translateX(-50%);white-space:nowrap;
-  color:#be7568;font-size:calc(16 * var(--u));font-weight:700;
+  color:#be7568;font-size:calc(16 * var(--u));font-weight:600;
   line-height:1.7;letter-spacing:calc(1.28 * var(--u));
 }
 .gods-lead-1{left:calc(174.5 * var(--u));top:calc(994 * var(--u));}
 .gods-lead-2{left:calc(245 * var(--u));top:calc(1025 * var(--u));}
 .gods-intro{
-  position:absolute;top:calc(1106 * var(--u));left:calc(20 * var(--u));
+  position:absolute;top:calc(1146 * var(--u));left:calc(20 * var(--u));
   width:calc(362 * var(--u));color:#be7568;
-  font-size:calc(14 * var(--u));font-weight:500;line-height:1.7;letter-spacing:calc(1.12 * var(--u));
+  font-size:calc(14 * var(--u));font-weight:400;line-height:1.7;letter-spacing:calc(1.12 * var(--u));
 }
 .gods-intro .dropcap{font-size:calc(48 * var(--u));}
 /* Floor header above the gods list */
 .gods-floor-top{
-  position:absolute;top:calc(1377 * var(--u));left:calc(20 * var(--u));
+  position:absolute;top:calc(1417 * var(--u));left:calc(20 * var(--u));
   width:calc(362 * var(--u));height:calc(60 * var(--u));
   margin:0;padding:0;border:0;background:none;appearance:none;
   font:inherit;color:inherit;text-align:left;cursor:pointer;
@@ -833,7 +859,7 @@ body.menu-open .menu-btn span:nth-child(3){
 .gods-floor-line{position:absolute;top:0;left:0;width:calc(362 * var(--u));border-top:1px solid rgba(201,116,100,.4);}
 .gods-floor-name{
   position:absolute;top:calc(9 * var(--u));left:calc(20 * var(--u));
-  color:var(--terra);font-size:calc(16 * var(--u));font-weight:700;
+  color:var(--terra);font-size:calc(16 * var(--u));font-weight:600;
   line-height:1.4;letter-spacing:calc(1.2 * var(--u));
 }
 .gods-floor-sub{display:block;font-size:calc(14 * var(--u));font-weight:400;}
@@ -844,40 +870,40 @@ body.menu-open .menu-btn span:nth-child(3){
 .gods-floor-chev::before{
   content:"";position:absolute;left:50%;top:50%;
   width:calc(8.49 * var(--u));height:calc(8.49 * var(--u));
-  border-top:calc(1.4 * var(--u)) solid #c97464;border-right:calc(1.4 * var(--u)) solid #c97464;
+  border-top:calc(1.4 * var(--u)) solid #be7568;border-right:calc(1.4 * var(--u)) solid #be7568;
   transform:translate(-50%,-50%) rotate(135deg);
 }
 /* The nine gods */
 .god-head{
   position:absolute;left:calc(40 * var(--u));width:calc(322 * var(--u));
-  color:#be7568;font-weight:700;
+  color:#be7568;font-weight:600;
 }
 .god-catch{font-size:calc(14 * var(--u));line-height:1.7;letter-spacing:calc(1.12 * var(--u));}
-.god-name{margin-top:calc(5 * var(--u));font-size:calc(42 * var(--u));line-height:1;font-weight:700;}
+.god-name{margin-top:calc(5 * var(--u));font-size:calc(42 * var(--u));line-height:1;font-weight:600;}
 .god-photo{
   position:absolute;left:calc(40 * var(--u));
   width:calc(322 * var(--u));height:calc(322 * var(--u));object-fit:cover;
 }
 .god-desc{
   position:absolute;left:calc(40 * var(--u));width:calc(322 * var(--u));
-  color:#be7568;font-weight:500;letter-spacing:calc(1.12 * var(--u));
+  color:#be7568;font-weight:400;letter-spacing:calc(1.12 * var(--u));
 }
-.god-lead{font-size:calc(15 * var(--u));font-weight:700;line-height:1.4;letter-spacing:calc(1.2 * var(--u));}
+.god-lead{font-size:calc(15 * var(--u));font-weight:600;line-height:1.4;letter-spacing:calc(1.2 * var(--u));}
 .god-body{margin-top:calc(24 * var(--u));font-size:calc(14 * var(--u));line-height:1.7;}
 .god-tag{
-  position:absolute;top:calc(4308 * var(--u));left:calc(40 * var(--u));
-  font-size:calc(16 * var(--u));font-weight:500;color:var(--terra);
+  position:absolute;top:calc(4348 * var(--u));left:calc(40 * var(--u));
+  font-size:calc(16 * var(--u));font-weight:400;color:var(--terra);
   text-decoration:underline;text-decoration-thickness:calc(1 * var(--u));text-underline-offset:calc(3 * var(--u));white-space:nowrap;
 }
-.gh1{top:calc(1498 * var(--u));}.gh2{top:calc(2208 * var(--u));}.gh3{top:calc(2918 * var(--u));}
-.gh4{top:calc(3654 * var(--u));}.gh5{top:calc(4451 * var(--u));}.gh6{top:calc(5148 * var(--u));}
-.gh7{top:calc(5893 * var(--u));}.gh8{top:calc(6641 * var(--u));}.gh9{top:calc(7389 * var(--u));}
-.gp1{top:calc(1587 * var(--u));}.gp2{top:calc(2299 * var(--u));}.gp3{top:calc(3006 * var(--u));}
-.gp4{top:calc(3762 * var(--u));}.gp5{top:calc(4535 * var(--u));}.gp6{top:calc(5232 * var(--u));}
-.gp7{top:calc(5977 * var(--u));}.gp8{top:calc(6725 * var(--u));}.gp9{top:calc(7515 * var(--u));}
-.gd1{top:calc(1927 * var(--u));}.gd2{top:calc(2640 * var(--u));}.gd3{top:calc(3349 * var(--u));}
-.gd4{top:calc(4097 * var(--u));}.gd5{top:calc(4867 * var(--u));}.gd6{top:calc(5567 * var(--u));}
-.gd7{top:calc(6312 * var(--u));}.gd8{top:calc(7060 * var(--u));}.gd9{top:calc(7850 * var(--u));}
+.gh1{top:calc(1538 * var(--u));}.gh2{top:calc(2248 * var(--u));}.gh3{top:calc(2958 * var(--u));}
+.gh4{top:calc(3694 * var(--u));}.gh5{top:calc(4491 * var(--u));}.gh6{top:calc(5188 * var(--u));}
+.gh7{top:calc(5933 * var(--u));}.gh8{top:calc(6681 * var(--u));}.gh9{top:calc(7429 * var(--u));}
+.gp1{top:calc(1627 * var(--u));}.gp2{top:calc(2339 * var(--u));}.gp3{top:calc(3046 * var(--u));}
+.gp4{top:calc(3802 * var(--u));}.gp5{top:calc(4575 * var(--u));}.gp6{top:calc(5272 * var(--u));}
+.gp7{top:calc(6017 * var(--u));}.gp8{top:calc(6765 * var(--u));}.gp9{top:calc(7555 * var(--u));}
+.gd1{top:calc(1967 * var(--u));}.gd2{top:calc(2680 * var(--u));}.gd3{top:calc(3389 * var(--u));}
+.gd4{top:calc(4137 * var(--u));}.gd5{top:calc(4907 * var(--u));}.gd6{top:calc(5607 * var(--u));}
+.gd7{top:calc(6352 * var(--u));}.gd8{top:calc(7100 * var(--u));}.gd9{top:calc(7890 * var(--u));}
 .gl1{top:calc(2148 * var(--u));}.gl2{top:calc(2855 * var(--u));}.gl3{top:calc(3592 * var(--u));}
 .gl4{top:calc(4396 * var(--u));}.gl5{top:calc(5089 * var(--u));}.gl6{top:calc(5831 * var(--u));}
 .gl7{top:calc(6581 * var(--u));}.gl8{top:calc(7327 * var(--u));}
@@ -889,7 +915,7 @@ body.menu-open .menu-btn span:nth-child(3){
    rules at the end of this section) - the other floors get
    the same treatment as their designs arrive. */
 .gods-floors{
-  position:absolute;top:calc(8120 * var(--u));left:calc(20 * var(--u));
+  position:absolute;top:calc(8160 * var(--u));left:calc(20 * var(--u));
   width:calc(362 * var(--u));
 }
 .gfloor-head{
@@ -903,7 +929,7 @@ body.menu-open .menu-btn span:nth-child(3){
   position:absolute;top:calc(11 * var(--u));left:calc(20 * var(--u));
   color:var(--terra);letter-spacing:calc(1.2 * var(--u));
 }
-.gfloor-rname{display:block;font-size:calc(15 * var(--u));font-weight:700;line-height:1.2;}
+.gfloor-rname{display:block;font-size:calc(15 * var(--u));font-weight:600;line-height:1.2;}
 .gfloor-rsub{display:block;font-size:calc(14 * var(--u));font-weight:400;line-height:1.4;}
 /* In the draft, the 天公廟 / 別棟 subs carry a slightly
    tighter tracking than the other rows: 1.12, not 1.2. */
@@ -917,7 +943,7 @@ body.menu-open .menu-btn span:nth-child(3){
 .gfloor-chev::before{
   content:"";position:absolute;left:50%;top:50%;
   width:calc(8.49 * var(--u));height:calc(8.49 * var(--u));
-  border-top:calc(1 * var(--u)) solid #c97464;border-right:calc(1 * var(--u)) solid #c97464;
+  border-top:calc(1.4 * var(--u)) solid #c97464;border-right:calc(1.4 * var(--u)) solid #c97464;
   transform:translate(-50%,-50%) rotate(45deg);
 }
 .gfloor-body{
@@ -928,38 +954,41 @@ body.menu-open .menu-btn span:nth-child(3){
 .gfloor.open .gfloor-body{grid-template-rows:1fr;}
 /* The 3rd floor's god list (Figma 692:1123): the draft frame
    is the expanded area itself - the list starts 54 under the
-   媽祖殿 row and the area is 4504 tall. Entries reuse the 2F
+   媽祖殿 row and the area is 3817 tall. Entries reuse the 2F
    type styles (.god-catch / .god-name); their text is two
    plain paragraphs (no bold lead) and there are no divider
-   lines. 粉面の媽祖's photo slot is an empty white box in
-   the draft (no photo placed yet), reproduced as drawn. */
+   lines. The draft's first entry （天上聖母（媽祖）) was
+   removed on 2026-12-08 at the user's direction and its
+   photo (maso0044) reassigned to 粉面の媽祖, whose slot was
+   an empty white box in the draft; the remaining entries
+   shifted up by the removed entry's 687 pitch. The draft
+   also sat 粉面's slot 29 too high, so its title overlapped
+   the photo (invisible while the slot was a white box);
+   fp3/fd3 now use the standard offsets (head +86 / +423)
+   and the entry's DOM order is head, photo, desc like the
+   others, so the flow tiers stack it correctly too. */
 .f3-area{
   position:relative;left:calc(20 * var(--u));
-  width:calc(322 * var(--u));height:calc(4504 * var(--u));
+  width:calc(322 * var(--u));height:calc(3817 * var(--u));
 }
 .f3-head,.f4-head,.tg-head{
   position:absolute;left:0;width:calc(322 * var(--u));
-  color:#be7568;font-weight:700;white-space:nowrap;
+  color:#be7568;font-weight:600;white-space:nowrap;
 }
 .f3-photo,.f4-photo,.tg-photo,.jg-photo{
   position:absolute;left:0;width:calc(322 * var(--u));height:calc(322 * var(--u));
   object-fit:cover;
 }
-.f3-white{
-  position:absolute;left:0;width:calc(322 * var(--u));height:calc(322 * var(--u));
-  background:#fff;
-}
 .f3-desc,.f4-desc,.tg-desc,.jg-desc{
   position:absolute;left:0;width:calc(322 * var(--u));
-  color:#be7568;font-size:calc(14 * var(--u));font-weight:500;
+  color:#be7568;font-size:calc(14 * var(--u));font-weight:400;
   line-height:1.7;letter-spacing:calc(1.12 * var(--u));
 }
-.fh1{top:calc(54 * var(--u));}.fp1{top:calc(140 * var(--u));}.fd1{top:calc(477 * var(--u));}
-.fh2{top:calc(741 * var(--u));}.fp2{top:calc(827 * var(--u));}.fd2{top:calc(1164 * var(--u));}
-.fw3{top:calc(1485 * var(--u));}.fd3{top:calc(1818 * var(--u));}.fh3{top:calc(1428 * var(--u));}
-.fh4{top:calc(2082 * var(--u));}.fp4{top:calc(2168 * var(--u));}.fd4{top:calc(2505 * var(--u));}
-.fh5{top:calc(2745 * var(--u));}.fp5{top:calc(2830 * var(--u));}.fd5{top:calc(3166 * var(--u));}
-.fh6{top:calc(3406 * var(--u));}.fp6a{top:calc(3491 * var(--u));}.fp6b{top:calc(3827 * var(--u));}.fd6{top:calc(4163 * var(--u));}
+.fh2{top:calc(54 * var(--u));}.fp2{top:calc(140 * var(--u));}.fd2{top:calc(477 * var(--u));}
+.fp3{top:calc(827 * var(--u));}.fd3{top:calc(1164 * var(--u));}.fh3{top:calc(741 * var(--u));}
+.fh4{top:calc(1395 * var(--u));}.fp4{top:calc(1481 * var(--u));}.fd4{top:calc(1818 * var(--u));}
+.fh5{top:calc(2058 * var(--u));}.fp5{top:calc(2143 * var(--u));}.fd5{top:calc(2479 * var(--u));}
+.fh6{top:calc(2719 * var(--u));}.fp6a{top:calc(2804 * var(--u));}.fp6b{top:calc(3140 * var(--u));}.fd6{top:calc(3476 * var(--u));}
 /* The 4th floor's god list (Figma 692:1161), same
    construction: the draft frame is the expanded area, the
    list starts 49 under the 仏教諸尊 row, area 5182 tall. */
@@ -999,7 +1028,7 @@ body.menu-open .menu-btn span:nth-child(3){
 }
 .jg-head{
   position:absolute;left:0;width:calc(322 * var(--u));
-  color:#c97464;font-weight:700;white-space:nowrap;
+  color:#c97464;font-weight:600;white-space:nowrap;
 }
 .jg-head .god-catch{color:#be7568;}
 .jg-name{font-size:calc(40 * var(--u));}
@@ -1007,14 +1036,14 @@ body.menu-open .menu-btn span:nth-child(3){
 .hj2{top:calc(954 * var(--u));}.pj2{top:calc(1038 * var(--u));}.dj2{top:calc(1377 * var(--u));}
 .hj3{top:calc(1833 * var(--u));}.pj3{top:calc(1917 * var(--u));}.dj3{top:calc(2253 * var(--u));}
 .gods-links{
-  position:absolute;top:calc(8464 * var(--u));left:50%;transform:translateX(-50%);
+  position:absolute;top:calc(8504 * var(--u));left:50%;transform:translateX(-50%);
   display:flex;flex-direction:column;align-items:center;gap:calc(26 * var(--u));
 }
 .gods-links a{
-  font-size:calc(16 * var(--u));font-weight:500;color:var(--terra);
+  font-size:calc(16 * var(--u));font-weight:400;color:var(--terra);
   text-decoration:underline;text-decoration-thickness:calc(1 * var(--u));text-underline-offset:calc(3 * var(--u));white-space:nowrap;
 }
-.gods .footer{position:absolute;top:calc(8713 * var(--u));left:0;width:100%;margin-top:0;}
+.gods .footer{position:absolute;top:calc(8753 * var(--u));left:0;width:100%;margin-top:0;}
 /* The floor header is an accordion button for the gods list.
    The list sits in a full-page wrapper (.gods-list) whose
    height is the collapse: it shrinks from the list's bottom
@@ -1061,7 +1090,7 @@ body.menu-open .menu-btn span:nth-child(3){
    maso0088: the design places the image at 234.67% x 157.42%
    of the frame, offset -61.68% / -27.36% - kept as percentages
    so the crop is exact at any size. */
-.access{position:relative;height:calc(3716 * var(--u));}
+.access{position:relative;height:calc(3711 * var(--u));}
 .access-hero{
   position:absolute;top:0;left:0;
   width:calc(402 * var(--u));height:calc(900 * var(--u));
@@ -1074,29 +1103,29 @@ body.menu-open .menu-btn span:nth-child(3){
 .access-hero-shade{position:absolute;inset:0;background:rgba(0,0,0,.1);}
 .access-hero-title{
   position:absolute;top:calc(284 * var(--u));left:50%;transform:translateX(-50%);
-  width:calc(255 * var(--u));text-align:center;color:#fff;font-weight:700;
+  width:calc(255 * var(--u));text-align:center;color:#fff;font-weight:600;
 }
 .access-hero-sub{font-size:calc(24 * var(--u));line-height:1;}
-.access-hero-main{margin-top:calc(8 * var(--u));font-size:calc(64 * var(--u));line-height:1;font-weight:700;white-space:nowrap;}
+.access-hero-main{margin-top:calc(8 * var(--u));font-size:calc(64 * var(--u));line-height:1;font-weight:600;white-space:nowrap;}
 .access-lead{
   position:absolute;top:calc(982 * var(--u));left:50%;transform:translateX(-50%);
   width:calc(229 * var(--u));text-align:center;color:#be7568;
-  font-size:calc(16 * var(--u));font-weight:700;line-height:1.7;letter-spacing:calc(1.28 * var(--u));white-space:nowrap;
+  font-size:calc(16 * var(--u));font-weight:600;line-height:1.7;letter-spacing:calc(1.28 * var(--u));white-space:nowrap;
 }
 .access-map{
-  position:absolute;top:calc(1178 * var(--u));left:calc(41 * var(--u));
+  position:absolute;top:calc(1173 * var(--u));left:calc(41 * var(--u));
   width:calc(322 * var(--u));height:calc(322 * var(--u));object-fit:cover;
 }
 .access-address{
-  position:absolute;top:calc(1510 * var(--u));left:calc(41 * var(--u));
-  color:#be7568;font-size:calc(14 * var(--u));font-weight:500;
+  position:absolute;top:calc(1505 * var(--u));left:calc(41 * var(--u));
+  color:#be7568;font-size:calc(14 * var(--u));font-weight:400;
   line-height:1.5;letter-spacing:calc(1.12 * var(--u));white-space:nowrap;
 }
 .access-map-btn{
-  position:absolute;top:calc(1574 * var(--u));left:calc(40 * var(--u));
+  position:absolute;top:calc(1569 * var(--u));left:calc(40 * var(--u));
   width:calc(322 * var(--u));height:calc(50 * var(--u));
   border:calc(1 * var(--u)) solid #be7568;color:#be7568;
-  font-size:calc(14 * var(--u));font-weight:600;letter-spacing:calc(1.12 * var(--u));
+  font-size:calc(14 * var(--u));font-weight:500;letter-spacing:calc(1.12 * var(--u));
   display:flex;align-items:center;justify-content:center;text-decoration:none;
 }
 .access-line{position:absolute;left:calc(40 * var(--u));width:calc(200 * var(--u));}
@@ -1106,48 +1135,48 @@ body.menu-open .menu-btn span:nth-child(3){
 .access-line.l4{top:calc(2522 * var(--u));}
 .access-h{
   position:absolute;color:#be7568;
-  font-size:calc(22 * var(--u));font-weight:600;letter-spacing:calc(1.76 * var(--u));white-space:nowrap;
+  font-size:calc(22 * var(--u));font-weight:500;letter-spacing:calc(1.76 * var(--u));white-space:nowrap;
 }
-.access-h-hours{top:calc(1759 * var(--u));left:calc(40 * var(--u));}
-.access-h-train{top:calc(1976 * var(--u));left:calc(41 * var(--u));}
-.access-h-car{top:calc(2277 * var(--u));left:calc(42 * var(--u));}
+.access-h-hours{top:calc(1754 * var(--u));left:calc(40 * var(--u));}
+.access-h-train{top:calc(1971 * var(--u));left:calc(41 * var(--u));}
+.access-h-car{top:calc(2272 * var(--u));left:calc(42 * var(--u));}
 .access-hours-body{
-  position:absolute;top:calc(1818 * var(--u));left:calc(40 * var(--u));
-  color:#be7568;font-size:calc(14 * var(--u));font-weight:500;
+  position:absolute;top:calc(1813 * var(--u));left:calc(40 * var(--u));
+  color:#be7568;font-size:calc(14 * var(--u));font-weight:400;
   line-height:1.7;letter-spacing:calc(1.12 * var(--u));
 }
-.access-hours-body .b{font-size:calc(16 * var(--u));font-weight:700;letter-spacing:calc(1.28 * var(--u));}
+.access-hours-body .b{font-size:calc(16 * var(--u));font-weight:600;letter-spacing:calc(1.28 * var(--u));}
 .access-trains{
-  position:absolute;top:calc(2033 * var(--u));left:calc(40 * var(--u));
+  position:absolute;top:calc(2028 * var(--u));left:calc(40 * var(--u));
   display:flex;flex-direction:column;gap:calc(18 * var(--u));
 }
 .access-train-name{
-  color:#be7568;font-size:calc(16 * var(--u));font-weight:700;
+  color:#be7568;font-size:calc(16 * var(--u));font-weight:600;
   line-height:1.7;letter-spacing:calc(1.28 * var(--u));
 }
 .access-train-station{
-  color:#be7568;font-size:calc(14 * var(--u));font-weight:500;
+  color:#be7568;font-size:calc(14 * var(--u));font-weight:400;
   line-height:1.7;letter-spacing:calc(1.12 * var(--u));white-space:nowrap;
 }
 .access-car-lead{
-  position:absolute;top:calc(2339 * var(--u));left:calc(40 * var(--u));
+  position:absolute;top:calc(2334 * var(--u));left:calc(40 * var(--u));
   width:calc(322 * var(--u));color:#be7568;
-  font-size:calc(16 * var(--u));font-weight:700;line-height:1.7;letter-spacing:calc(1.28 * var(--u));
+  font-size:calc(16 * var(--u));font-weight:600;line-height:1.7;letter-spacing:calc(1.28 * var(--u));
 }
 .access-car-body{
-  position:absolute;top:calc(2366 * var(--u));left:calc(40 * var(--u));
+  position:absolute;top:calc(2361 * var(--u));left:calc(40 * var(--u));
   width:calc(322 * var(--u));color:#be7568;
-  font-size:calc(14 * var(--u));font-weight:500;line-height:1.7;letter-spacing:calc(1.12 * var(--u));
+  font-size:calc(14 * var(--u));font-weight:400;line-height:1.7;letter-spacing:calc(1.12 * var(--u));
 }
 .access-links{
-  position:absolute;top:calc(2657 * var(--u));left:50%;transform:translateX(-50%);
+  position:absolute;top:calc(2652 * var(--u));left:50%;transform:translateX(-50%);
   display:flex;flex-direction:column;align-items:center;gap:calc(26 * var(--u));
 }
 .access-links a{
-  font-size:calc(16 * var(--u));font-weight:500;color:var(--terra);
+  font-size:calc(16 * var(--u));font-weight:400;color:var(--terra);
   text-decoration:underline;text-decoration-thickness:calc(1 * var(--u));text-underline-offset:calc(3 * var(--u));white-space:nowrap;
 }
-.access .footer{position:absolute;top:calc(2903 * var(--u));left:0;width:100%;margin-top:0;}
+.access .footer{position:absolute;top:calc(2898 * var(--u));left:0;width:100%;margin-top:0;}
 
 /* Grounds guide page (Figma 692:841): one tall canvas at the
    draft's coordinates (402 x 4302), like the other detail
@@ -1158,7 +1187,7 @@ body.menu-open .menu-btn span:nth-child(3){
    instance carries a WIDER crop of the photo than card A's
    maso0090.webp, and reusing that asset showed a wrongly
    zoomed KV (the user's check, 2026-12-04). */
-.grounds{position:relative;height:calc(4302 * var(--u));}
+.grounds{position:relative;height:calc(4327 * var(--u));}
 .grounds-hero{
   position:absolute;top:0;left:0;
   width:calc(402 * var(--u));height:calc(900 * var(--u));
@@ -1171,38 +1200,38 @@ body.menu-open .menu-btn span:nth-child(3){
 .grounds-hero-shade{position:absolute;inset:0;background:rgba(0,0,0,.1);}
 .grounds-hero-title{
   position:absolute;top:calc(284 * var(--u));left:50%;transform:translateX(-50%);
-  width:calc(256 * var(--u));text-align:center;color:#fff;font-weight:700;
+  width:calc(256 * var(--u));text-align:center;color:#fff;font-weight:600;
 }
 .grounds-hero-sub{font-size:calc(24 * var(--u));line-height:1;}
-.grounds-hero-main{margin-top:calc(8 * var(--u));font-size:calc(64 * var(--u));line-height:1;font-weight:700;white-space:nowrap;}
+.grounds-hero-main{margin-top:calc(8 * var(--u));font-size:calc(64 * var(--u));line-height:1;font-weight:600;white-space:nowrap;}
 .grounds-lead{
   position:absolute;top:calc(985 * var(--u));left:50%;transform:translateX(-50%);
   width:calc(212 * var(--u));text-align:center;color:#be7568;
-  font-size:calc(16 * var(--u));font-weight:700;line-height:1.7;letter-spacing:calc(1.28 * var(--u));white-space:nowrap;
+  font-size:calc(16 * var(--u));font-weight:600;line-height:1.7;letter-spacing:calc(1.28 * var(--u));white-space:nowrap;
 }
 .grounds-intro{
-  position:absolute;top:calc(1127 * var(--u));left:calc(20 * var(--u));
+  position:absolute;top:calc(1152 * var(--u));left:calc(20 * var(--u));
   width:calc(362 * var(--u));color:#be7568;
-  font-size:calc(14 * var(--u));font-weight:500;line-height:1.7;letter-spacing:calc(1.12 * var(--u));
+  font-size:calc(14 * var(--u));font-weight:400;line-height:1.7;letter-spacing:calc(1.12 * var(--u));
 }
 .grounds-intro .dropcap{font-size:calc(48 * var(--u));}
 .grounds-photo{
   position:absolute;left:calc(40 * var(--u));
   width:calc(322 * var(--u));height:calc(322 * var(--u));object-fit:cover;
 }
-.grounds-photo.p1{top:calc(1413.02 * var(--u));}
-.grounds-photo.p2{top:calc(1840.43 * var(--u));}
-.grounds-photo.p3{top:calc(2279.52 * var(--u));}
+.grounds-photo.p1{top:calc(1438.02 * var(--u));}
+.grounds-photo.p2{top:calc(1865.43 * var(--u));}
+.grounds-photo.p3{top:calc(2304.52 * var(--u));}
 .grounds-cap{
   position:absolute;left:0;width:100%;text-align:center;color:#be7568;
-  font-size:calc(15 * var(--u));font-weight:600;line-height:1.7;letter-spacing:calc(1.2 * var(--u));
+  font-size:calc(15 * var(--u));font-weight:500;line-height:1.7;letter-spacing:calc(1.2 * var(--u));
 }
-.grounds-cap.c1{top:calc(1743.92 * var(--u));}
-.grounds-cap.c2{top:calc(2178.43 * var(--u));}
-.grounds-cap.c3{top:calc(2617.58 * var(--u));}
-.grounds-cap.c4{top:calc(3141.69 * var(--u));}
+.grounds-cap.c1{top:calc(1768.92 * var(--u));}
+.grounds-cap.c2{top:calc(2203.43 * var(--u));}
+.grounds-cap.c3{top:calc(2642.58 * var(--u));}
+.grounds-cap.c4{top:calc(3166.69 * var(--u));}
 .grounds-mapbox{
-  position:absolute;top:calc(2711 * var(--u));left:calc(40 * var(--u));
+  position:absolute;top:calc(2736 * var(--u));left:calc(40 * var(--u));
   width:calc(322 * var(--u));height:calc(420.18 * var(--u));background:#fff;
 }
 /* The single link is centred in the band between the
@@ -1210,21 +1239,21 @@ body.menu-open .menu-btn span:nth-child(3){
    it sat high as drawn in the draft (the user's report,
    2026-12-05). */
 .grounds-links{
-  position:absolute;top:calc(3317 * var(--u));left:50%;transform:translateX(-50%);
+  position:absolute;top:calc(3342 * var(--u));left:50%;transform:translateX(-50%);
   display:flex;flex-direction:column;align-items:center;
 }
 .grounds-links a{
-  font-size:calc(16 * var(--u));font-weight:500;color:var(--terra);
+  font-size:calc(16 * var(--u));font-weight:400;color:var(--terra);
   text-decoration:underline;text-decoration-thickness:calc(1 * var(--u));text-underline-offset:calc(3 * var(--u));white-space:nowrap;
 }
-.grounds .footer{position:absolute;top:calc(3489 * var(--u));left:0;width:100%;margin-top:0;}
+.grounds .footer{position:absolute;top:calc(3514 * var(--u));left:0;width:100%;margin-top:0;}
 
 /* Worship steps page (Figma 692:865): one tall canvas at the
    draft's coordinates (402 x 4385), like the other detail
    pages. The hero is IMG_9216 in the draft's own manual crop
    (the image at 179.03% x 119.96% of the frame, offset
    -48.01% / -3.77%, kept as percentages). */
-.steps{position:relative;height:calc(4385 * var(--u));}
+.steps{position:relative;height:calc(4373 * var(--u));}
 .steps-hero{
   position:absolute;top:0;left:0;
   width:calc(402 * var(--u));height:calc(900 * var(--u));
@@ -1237,14 +1266,14 @@ body.menu-open .menu-btn span:nth-child(3){
 .steps-hero-shade{position:absolute;inset:0;background:rgba(0,0,0,.1);}
 .steps-hero-title{
   position:absolute;top:calc(284 * var(--u));left:50%;transform:translateX(-50%);
-  width:calc(256 * var(--u));text-align:center;color:#fff;font-weight:700;
+  width:calc(256 * var(--u));text-align:center;color:#fff;font-weight:600;
 }
 .steps-hero-sub{font-size:calc(24 * var(--u));line-height:1;}
-.steps-hero-main{margin-top:calc(8 * var(--u));font-size:calc(64 * var(--u));line-height:1;font-weight:700;white-space:nowrap;}
+.steps-hero-main{margin-top:calc(8 * var(--u));font-size:calc(64 * var(--u));line-height:1;font-weight:600;white-space:nowrap;}
 .steps-lead{
   position:absolute;top:calc(998 * var(--u));left:50%;transform:translateX(-50%);
   text-align:center;color:#be7568;
-  font-size:calc(16 * var(--u));font-weight:700;line-height:1.7;letter-spacing:calc(1.28 * var(--u));white-space:nowrap;
+  font-size:calc(16 * var(--u));font-weight:600;line-height:1.7;letter-spacing:calc(1.28 * var(--u));white-space:nowrap;
 }
 /* The four steps: a numbered theme row (a solid circle with
    the step number, then the title), a photo box and the
@@ -1265,54 +1294,54 @@ body.menu-open .menu-btn span:nth-child(3){
   position:absolute;left:calc(40 * var(--u));
   display:flex;align-items:center;gap:calc(14 * var(--u));
 }
-.step-theme.t1{top:calc(1271 * var(--u));}
-.step-theme.t2{top:calc(1803 * var(--u));}
-.step-theme.t3{top:calc(2307 * var(--u));}
-.step-theme.t4{top:calc(2811 * var(--u));}
+.step-theme.t1{top:calc(1259 * var(--u));}
+.step-theme.t2{top:calc(1791 * var(--u));}
+.step-theme.t3{top:calc(2295 * var(--u));}
+.step-theme.t4{top:calc(2799 * var(--u));}
 .step-num{
   width:calc(34 * var(--u));height:calc(34 * var(--u));border-radius:50%;
   background:var(--terra);color:#fff;
   display:flex;align-items:center;justify-content:center;
-  font-size:calc(18 * var(--u));font-weight:600;
+  font-size:calc(18 * var(--u));font-weight:500;
 }
-.step-title{font-size:calc(16 * var(--u));font-weight:600;letter-spacing:calc(1.28 * var(--u));color:var(--terra);white-space:nowrap;}
+.step-title{font-size:calc(16 * var(--u));font-weight:500;letter-spacing:calc(1.28 * var(--u));color:var(--terra);white-space:nowrap;}
 
 .step-photo{
   position:absolute;left:calc(40 * var(--u));
   width:calc(322 * var(--u));height:calc(322 * var(--u));object-fit:cover;
 }
-.step-photo.p1{top:calc(1325 * var(--u));}
-.step-photo.p2{top:calc(1857 * var(--u));}
-.step-photo.p3{top:calc(2361 * var(--u));}
-.step-photo.p4{top:calc(2865 * var(--u));}
+.step-photo.p1{top:calc(1313 * var(--u));}
+.step-photo.p2{top:calc(1845 * var(--u));}
+.step-photo.p3{top:calc(2349 * var(--u));}
+.step-photo.p4{top:calc(2853 * var(--u));}
 .step-desc{
   position:absolute;left:calc(40 * var(--u));width:calc(322 * var(--u));
-  color:#be7568;font-size:calc(14 * var(--u));font-weight:500;line-height:1.7;letter-spacing:calc(1.12 * var(--u));
+  color:#be7568;font-size:calc(14 * var(--u));font-weight:400;line-height:1.7;letter-spacing:calc(1.12 * var(--u));
 }
-.step-desc.d1{top:calc(1661 * var(--u));}
-.step-desc.d2{top:calc(2189 * var(--u));}
-.step-desc.d3{top:calc(2693 * var(--u));}
-.step-desc.d4{top:calc(3197 * var(--u));}
+.step-desc.d1{top:calc(1649 * var(--u));}
+.step-desc.d2{top:calc(2177 * var(--u));}
+.step-desc.d3{top:calc(2681 * var(--u));}
+.step-desc.d4{top:calc(3185 * var(--u));}
 /* The single link is centred in the band between the
    last description (bottom 3245) and the footer (top
    3572) - it sat slightly high as drawn in the draft
    (the user's report, 2026-12-05). */
 .steps-links{
-  position:absolute;top:calc(3397 * var(--u));left:50%;transform:translateX(-50%);
+  position:absolute;top:calc(3385 * var(--u));left:50%;transform:translateX(-50%);
   display:flex;flex-direction:column;align-items:center;
 }
 .steps-links a{
-  font-size:calc(16 * var(--u));font-weight:500;color:var(--terra);
+  font-size:calc(16 * var(--u));font-weight:400;color:var(--terra);
   text-decoration:underline;text-decoration-thickness:calc(1 * var(--u));text-underline-offset:calc(3 * var(--u));white-space:nowrap;
 }
-.steps .footer{position:absolute;top:calc(3572 * var(--u));left:0;width:100%;margin-top:0;}
+.steps .footer{position:absolute;top:calc(3560 * var(--u));left:0;width:100%;margin-top:0;}
 
 /* Light offering page (Figma 692:927): one tall canvas at
    the draft's coordinates (402 x 3887), like the other detail
    pages. The hero is maso0058 in the draft's own manual crop
    (the image at 204.71% x 137.17% of the frame, offset
    -36.4% / -30.48%, kept as percentages). */
-.komyo{position:relative;height:calc(3887 * var(--u));}
+.komyo{position:relative;height:calc(3931 * var(--u));}
 .komyo-hero{
   position:absolute;top:0;left:0;
   width:calc(402 * var(--u));height:calc(900 * var(--u));
@@ -1325,30 +1354,30 @@ body.menu-open .menu-btn span:nth-child(3){
 .komyo-hero-shade{position:absolute;inset:0;background:rgba(0,0,0,.1);}
 .komyo-hero-title{
   position:absolute;top:calc(284 * var(--u));left:50%;transform:translateX(-50%);
-  width:calc(192 * var(--u));text-align:center;color:#fff;font-weight:700;
+  width:calc(192 * var(--u));text-align:center;color:#fff;font-weight:600;
 }
 .komyo-hero-sub{font-size:calc(24 * var(--u));line-height:1;}
-.komyo-hero-main{margin-top:calc(8 * var(--u));font-size:calc(64 * var(--u));line-height:1;font-weight:700;white-space:nowrap;}
+.komyo-hero-main{margin-top:calc(8 * var(--u));font-size:calc(64 * var(--u));line-height:1;font-weight:600;white-space:nowrap;}
 /* The staggered two-line lead, the gods page's pattern:
    line 2 sits lower and further right. */
 .komyo-lead{
   position:absolute;top:calc(989 * var(--u));left:0;width:100%;
-  color:#be7568;font-size:calc(16 * var(--u));font-weight:700;line-height:1.7;letter-spacing:calc(1.28 * var(--u));
+  color:#be7568;font-size:calc(16 * var(--u));font-weight:600;line-height:1.7;letter-spacing:calc(1.28 * var(--u));
 }
 .komyo-lead-a{position:absolute;left:calc(93 * var(--u));}
 .komyo-lead-b{position:absolute;top:calc(31 * var(--u));left:calc(155 * var(--u));}
 .komyo-intro{
-  position:absolute;top:calc(1092 * var(--u));left:calc(20 * var(--u));
+  position:absolute;top:calc(1136 * var(--u));left:calc(20 * var(--u));
   width:calc(362 * var(--u));color:#be7568;
-  font-size:calc(14 * var(--u));font-weight:500;line-height:1.7;letter-spacing:calc(1.12 * var(--u));
+  font-size:calc(14 * var(--u));font-weight:400;line-height:1.7;letter-spacing:calc(1.12 * var(--u));
 }
 .komyo-intro .dropcap{font-size:calc(48 * var(--u));letter-spacing:calc(3.84 * var(--u));}
 .komyo-photo{
-  position:absolute;top:calc(1270 * var(--u));left:calc(40 * var(--u));
+  position:absolute;top:calc(1314 * var(--u));left:calc(40 * var(--u));
   width:calc(322 * var(--u));height:calc(322 * var(--u));object-fit:cover;
 }
 .komyo-story{
-  position:absolute;top:calc(1636 * var(--u));left:calc(40 * var(--u));
+  position:absolute;top:calc(1680 * var(--u));left:calc(40 * var(--u));
   width:calc(322 * var(--u));color:#be7568;
   font-size:calc(16 * var(--u));font-weight:400;line-height:1.7;letter-spacing:calc(1.28 * var(--u));
 }
@@ -1358,20 +1387,20 @@ body.menu-open .menu-btn span:nth-child(3){
 .komyo-line.l3{top:calc(2735 * var(--u));}
 .komyo-sec{
   position:absolute;left:calc(40 * var(--u));width:calc(322 * var(--u));
-  color:#be7568;font-size:calc(14 * var(--u));font-weight:500;line-height:1.7;letter-spacing:calc(1.12 * var(--u));
+  color:#be7568;font-size:calc(14 * var(--u));font-weight:400;line-height:1.7;letter-spacing:calc(1.12 * var(--u));
 }
-.komyo-sec.s1{top:calc(2420 * var(--u));}
-.komyo-sec.s2{top:calc(2601 * var(--u));}
-.komyo-sec-h{font-size:calc(16 * var(--u));font-weight:600;letter-spacing:calc(1.28 * var(--u));}
+.komyo-sec.s1{top:calc(2464 * var(--u));}
+.komyo-sec.s2{top:calc(2645 * var(--u));}
+.komyo-sec-h{font-size:calc(16 * var(--u));font-weight:500;letter-spacing:calc(1.28 * var(--u));}
 .komyo-links{
-  position:absolute;top:calc(2883 * var(--u));left:50%;transform:translateX(-50%);
+  position:absolute;top:calc(2927 * var(--u));left:50%;transform:translateX(-50%);
   display:flex;flex-direction:column;align-items:center;
 }
 .komyo-links a{
-  font-size:calc(16 * var(--u));font-weight:500;color:var(--terra);
+  font-size:calc(16 * var(--u));font-weight:400;color:var(--terra);
   text-decoration:underline;text-decoration-thickness:calc(1 * var(--u));text-underline-offset:calc(3 * var(--u));white-space:nowrap;
 }
-.komyo .footer{position:absolute;top:calc(3074 * var(--u));left:0;width:100%;margin-top:0;}
+.komyo .footer{position:absolute;top:calc(3118 * var(--u));left:0;width:100%;margin-top:0;}
 
 /* Enmusubi page (enmusubi.html): the Figma 縁結び祈願 draft
    (692:910, canvas 402 x 2751 of content - the draft frame is
@@ -1388,7 +1417,7 @@ body.menu-open .menu-btn span:nth-child(3){
    bottom link's rendered text is 「光明灯」 (its layer name
    says よくある質問; the rendered text is followed, as
    before) and points to komyo.html. */
-.enmusubi{position:relative;height:calc(2751 * var(--u));}
+.enmusubi{position:relative;height:calc(2796 * var(--u));}
 .enmusubi-hero{
   position:absolute;top:0;left:0;
   width:calc(402 * var(--u));height:calc(900 * var(--u));
@@ -1401,31 +1430,31 @@ body.menu-open .menu-btn span:nth-child(3){
 .enmusubi-hero-shade{position:absolute;inset:0;background:rgba(0,0,0,.1);}
 .enmusubi-hero-title{
   position:absolute;top:calc(284 * var(--u));left:50%;transform:translateX(-50%);
-  width:calc(192 * var(--u));text-align:center;color:#fff;font-weight:700;
+  width:calc(192 * var(--u));text-align:center;color:#fff;font-weight:600;
 }
 .enmusubi-hero-sub{font-size:calc(24 * var(--u));line-height:1;}
-.enmusubi-hero-main{margin-top:calc(8 * var(--u));font-size:calc(64 * var(--u));line-height:1;font-weight:700;white-space:nowrap;}
+.enmusubi-hero-main{margin-top:calc(8 * var(--u));font-size:calc(64 * var(--u));line-height:1;font-weight:600;white-space:nowrap;}
 .enmusubi-lead{
   position:absolute;top:calc(988 * var(--u));left:0;width:100%;
-  color:#be7568;font-size:calc(16 * var(--u));font-weight:700;line-height:1.7;letter-spacing:calc(1.28 * var(--u));
+  color:#be7568;font-size:calc(16 * var(--u));font-weight:600;line-height:1.7;letter-spacing:calc(1.28 * var(--u));
 }
 .enmusubi-lead-a{position:absolute;left:calc(93 * var(--u));}
 .enmusubi-lead-b{position:absolute;top:calc(31 * var(--u));left:calc(155 * var(--u));}
 .enmusubi-intro{
-  position:absolute;top:calc(1089 * var(--u));left:calc(20 * var(--u));
+  position:absolute;top:calc(1134 * var(--u));left:calc(20 * var(--u));
   width:calc(362 * var(--u));color:#be7568;
-  font-size:calc(14 * var(--u));font-weight:500;line-height:1.7;letter-spacing:calc(1.12 * var(--u));
+  font-size:calc(14 * var(--u));font-weight:400;line-height:1.7;letter-spacing:calc(1.12 * var(--u));
 }
 .enmusubi-intro .dropcap{font-size:calc(48 * var(--u));}
 .enmusubi-links{
-  position:absolute;top:calc(1796 * var(--u));left:50%;transform:translateX(-50%);
+  position:absolute;top:calc(1841 * var(--u));left:50%;transform:translateX(-50%);
   display:flex;flex-direction:column;align-items:center;
 }
 .enmusubi-links a{
-  font-size:calc(16 * var(--u));font-weight:700;color:var(--terra);
+  font-size:calc(16 * var(--u));font-weight:600;color:var(--terra);
   text-decoration:underline;text-decoration-thickness:calc(1 * var(--u));text-underline-offset:calc(3 * var(--u));white-space:nowrap;
 }
-.enmusubi .footer{position:absolute;top:calc(1938 * var(--u));left:0;width:100%;margin-top:0;}
+.enmusubi .footer{position:absolute;top:calc(1983 * var(--u));left:0;width:100%;margin-top:0;}
 
 /* Annual events page (events.html): the Figma お知らせ
    draft (692:943) - the frame is named お知らせ but its hero
@@ -1462,7 +1491,7 @@ body.menu-open .menu-btn span:nth-child(3){
 .events-hero-shade{position:absolute;inset:0;background:rgba(0,0,0,.1);}
 .events-hero-title{
   position:absolute;top:calc(284 * var(--u));left:50%;transform:translateX(-50%);
-  text-align:center;color:#fff;font-size:calc(64 * var(--u));font-weight:700;line-height:1;white-space:nowrap;
+  text-align:center;color:#fff;font-size:calc(64 * var(--u));font-weight:600;line-height:1;white-space:nowrap;
 }
 /* The 982 offset clears the 900-tall hero; it is padding,
    not margin, so it cannot collapse through the main
@@ -1470,13 +1499,13 @@ body.menu-open .menu-btn span:nth-child(3){
 .events-body{padding-top:calc(982 * var(--u));}
 .events-lead{
   text-align:center;color:#be7568;
-  font-size:calc(16 * var(--u));font-weight:700;line-height:1.7;letter-spacing:calc(1.28 * var(--u));
+  font-size:calc(16 * var(--u));font-weight:600;line-height:1.7;letter-spacing:calc(1.28 * var(--u));
 }
-.events-list{margin-top:calc(72 * var(--u));}
+.events-list{margin-top:calc(82 * var(--u));}
 .events-line{display:block;width:calc(362 * var(--u));margin-left:calc(20 * var(--u));border:none;border-top:1px solid rgba(201,116,100,.4);}
 .events-list-title{
   padding:calc(18 * var(--u)) calc(40 * var(--u)) calc(4 * var(--u));
-  font-size:calc(16 * var(--u));font-weight:700;color:var(--terra);letter-spacing:calc(1.2 * var(--u));
+  font-size:calc(16 * var(--u));font-weight:600;color:var(--terra);letter-spacing:calc(1.2 * var(--u));
 }
 .ev-row{
   display:flex;align-items:baseline;
@@ -1484,25 +1513,25 @@ body.menu-open .menu-btn span:nth-child(3){
 }
 .ev-date{
   flex:none;width:calc(96 * var(--u));
-  font-size:calc(15 * var(--u));font-weight:700;color:var(--terra);letter-spacing:calc(1.2 * var(--u));
+  font-size:calc(15 * var(--u));font-weight:600;color:var(--terra);letter-spacing:calc(1.2 * var(--u));
 }
 .ev-name{
-  font-size:calc(15 * var(--u));font-weight:500;color:#be7568;
+  font-size:calc(15 * var(--u));font-weight:400;color:#be7568;
   line-height:1.5;letter-spacing:calc(1.12 * var(--u));
 }
-.ev-row.special .ev-name{color:var(--red);font-weight:700;}
+.ev-row.special .ev-name{color:var(--red);font-weight:600;}
 .ev-sub{
   display:block;margin-top:calc(4 * var(--u));
-  font-size:calc(12 * var(--u));font-weight:500;color:#be7568;letter-spacing:calc(1.12 * var(--u));
+  font-size:calc(12 * var(--u));font-weight:400;color:#be7568;letter-spacing:calc(1.12 * var(--u));
 }
 .ev-block{margin-top:calc(33 * var(--u));}
 .ev-block h2{
   padding:calc(33 * var(--u)) calc(40 * var(--u)) 0;
-  font-size:calc(15 * var(--u));font-weight:700;color:var(--terra);letter-spacing:calc(1.2 * var(--u));
+  font-size:calc(15 * var(--u));font-weight:600;color:var(--terra);letter-spacing:calc(1.2 * var(--u));
 }
 .ev-block p{
   padding:calc(10 * var(--u)) calc(40 * var(--u)) 0;
-  font-size:calc(14 * var(--u));font-weight:500;color:#be7568;
+  font-size:calc(14 * var(--u));font-weight:400;color:#be7568;
   line-height:1.7;letter-spacing:calc(1.12 * var(--u));
 }
 .events .footer{margin-top:calc(125 * var(--u));}
@@ -1548,14 +1577,14 @@ body.menu-open .menu-btn span:nth-child(3){
 .faq-hero-shade{position:absolute;inset:0;background:rgba(0,0,0,.1);}
 .faq-hero-title{
   position:absolute;top:calc(284 * var(--u));left:50%;transform:translateX(-50%);
-  width:calc(256 * var(--u));text-align:center;color:#fff;font-weight:700;
+  width:calc(256 * var(--u));text-align:center;color:#fff;font-weight:600;
 }
 .faq-hero-sub{font-size:calc(24 * var(--u));line-height:1;}
-.faq-hero-main{margin-top:calc(8 * var(--u));font-size:calc(64 * var(--u));line-height:1;font-weight:700;white-space:nowrap;}
+.faq-hero-main{margin-top:calc(8 * var(--u));font-size:calc(64 * var(--u));line-height:1;font-weight:600;white-space:nowrap;}
 .faq-intro{
   position:absolute;top:calc(982 * var(--u));left:50%;transform:translateX(-50%);
   width:calc(200 * var(--u));text-align:center;color:#be7568;
-  font-size:calc(16 * var(--u));font-weight:700;line-height:1.7;letter-spacing:calc(1.28 * var(--u));
+  font-size:calc(16 * var(--u));font-weight:600;line-height:1.7;letter-spacing:calc(1.28 * var(--u));
 }
 .faq-list{position:relative;}
 .faq-line{display:block;width:calc(362 * var(--u));margin-left:calc(20 * var(--u));border:none;border-top:1px solid rgba(201,116,100,.4);}
@@ -1579,7 +1608,7 @@ body.menu-open .menu-btn span:nth-child(3){
 .faq-item{transition:padding-bottom .9s cubic-bezier(.65,0,.35,1);}
 .faq-item.closed{padding-bottom:calc(14 * var(--u));}
 .faq-q{
-  flex:1;font-size:calc(13 * var(--u));font-weight:700;color:var(--terra);
+  flex:1;font-size:calc(13 * var(--u));font-weight:600;color:var(--terra);
   line-height:1.4;letter-spacing:calc(1.2 * var(--u));
 }
 .faq-chev{
@@ -1609,7 +1638,7 @@ body.menu-open .menu-btn span:nth-child(3){
 .faq-a-in{overflow:hidden;min-height:0;}
 .faq-a{
   padding:calc(14 * var(--u)) calc(40 * var(--u)) calc(23 * var(--u));
-  font-size:calc(13 * var(--u));font-weight:500;color:#be7568;
+  font-size:calc(13 * var(--u));font-weight:400;color:#be7568;
   line-height:1.25;letter-spacing:calc(1.04 * var(--u));
 }
 .faq-links{
@@ -1617,41 +1646,51 @@ body.menu-open .menu-btn span:nth-child(3){
   display:flex;flex-direction:column;align-items:center;gap:calc(26 * var(--u));
 }
 .faq-links a{
-  font-size:calc(16 * var(--u));font-weight:700;color:var(--terra);
+  font-size:calc(16 * var(--u));font-weight:600;color:var(--terra);
   text-decoration:underline;text-decoration-thickness:calc(1 * var(--u));text-underline-offset:calc(3 * var(--u));white-space:nowrap;
 }
 .faq .footer{margin-top:calc(125 * var(--u));}
 
-/* Detail pages: on load, the page's lead (the short
-   提要 that stands alone on the first screen at
-   desktop size) rises in with the homepage entrance's
-   motion - 24 up while fading in, 1.8s on the same
-   curve. The hero titles carried this animation until
-   2026-12-07, when the user moved it to the lead and
-   had the titles stand still. Two-part leads take the
-   old sub/main stagger: the first part leads, the
-   second follows. The rise animates the separate
-   `translate` property, never `transform`: several
-   leads centre themselves with transform:
+/* Detail pages: on load, the hero title rises in
+   with the homepage entrance's motion - 24 up while
+   fading in, 1.8s on the same curve, the sub line
+   leading and the main line following (the events
+   title is a single element and rises alone). This
+   is the original 2026-12-04 arrangement for phone
+   and tablet. On 2026-12-07 the user had the
+   animation moved to the lead AT DESKTOP SIZE ONLY
+   and the titles stand still there; the move was
+   wrongly applied at every size, and the user had
+   it put back here on 2026-12-08 - the desktop
+   layer below carries the lead version instead.
+   The rise animates the separate `translate`
+   property, never `transform`: several animated
+   elements centre themselves with transform:
    translateX(-50%) on phones (and the tablet layer
    resets that to none), and a transform animation
-   would override it and leave the lead shifted -
+   would override it and leave the element shifted -
    the bug the user caught on 2026-12-07. The
    individual translate property composes with any
-   transform of the lead's own instead. */
+   transform of the element's own instead. */
 @keyframes hero-rise{
   from{opacity:0;translate:0 calc(24 * var(--u));}
   to{opacity:1;translate:0 0;}
 }
-.about-welcome,.access-lead,.grounds-lead,.steps-lead,
-.events-lead,.faq-intro,
-.gods-lead-1,.komyo-lead-a,.enmusubi-lead-a{
+.about-hero-sub,.access-hero-sub,.grounds-hero-sub,.steps-hero-sub,
+.komyo-hero-sub,.enmusubi-hero-sub,.gods-hero-sub,.faq-hero-sub,
+.events-hero-title{
   animation:hero-rise 1.8s cubic-bezier(.22,.61,.36,1) .1s both;
 }
-.gods-lead-2,.komyo-lead-b,.enmusubi-lead-b{
+.about-hero-main,.access-hero-main,.grounds-hero-main,.steps-hero-main,
+.komyo-hero-main,.enmusubi-hero-main,.gods-hero-main,.faq-hero-main{
   animation:hero-rise 1.8s cubic-bezier(.22,.61,.36,1) .3s both;
 }
 @media (prefers-reduced-motion: reduce){
+  .about-hero-sub,.access-hero-sub,.grounds-hero-sub,.steps-hero-sub,
+  .komyo-hero-sub,.enmusubi-hero-sub,.gods-hero-sub,.faq-hero-sub,
+  .events-hero-title,
+  .about-hero-main,.access-hero-main,.grounds-hero-main,.steps-hero-main,
+  .komyo-hero-main,.enmusubi-hero-main,.gods-hero-main,.faq-hero-main,
   .about-welcome,.access-lead,.grounds-lead,.steps-lead,
   .events-lead,.faq-intro,
   .gods-lead-1,.komyo-lead-a,.enmusubi-lead-a,
@@ -1745,7 +1784,7 @@ body.menu-open .menu-btn span:nth-child(3){
   .tab .menu-links a{font-size:18px;margin-top:9px;}
   .tab .menu-group.g3 .menu-links a{margin-top:8px;}
   .tab .menu-chev{left:calc(100% - 21px);top:16px;width:10px;height:18px;}
-  .tab .menu-chev::before{width:11.9px;height:11.9px;border-width:1.7px;}
+  .tab .menu-chev::before{width:11.9px;height:11.9px;border-width:2px;}
   .tab .menu-sns{height:26px;gap:24px;margin-bottom:48px;}
 
   /* Card A: the same centred composition, at tablet
@@ -2095,8 +2134,8 @@ body.menu-open .menu-btn span:nth-child(3){
   .gods-intro .dropcap{font-size:54px;}
   .gods-floor-top{position:relative;top:auto;left:auto;display:block;width:100%;max-width:680px;height:60px;margin:72px auto 0;}
   .gods-floor-line{width:100%;}
-  .gods-floor-name{top:9px;left:20px;font-size:17px;}
-  .gods-floor-sub{font-size:15px;}
+  .gods-floor-name{top:9px;left:20px;font-size:16px;}
+  .gods-floor-sub{font-size:14px;}
   .gods-floor-chev{top:18px;left:auto;right:15px;width:26px;height:26px;}
   .gods-floor-chev::before{width:9.2px;height:9.2px;border-width:1.5px;}
   .gods-list{
@@ -2109,14 +2148,19 @@ body.menu-open .menu-btn span:nth-child(3){
   /* Each god's catch and name are centred over the
      photo below them, not set in the wide text column's
      left edge (the user's direction, 2026-12-05). */
-  .god-head{position:static;width:auto;max-width:680px;margin:80px auto 0;text-align:center;}
+  /* The gods' name heads and descriptions take the
+     photo's measure and centre as a block, so their
+     left edge is the photo's left edge and the text
+     itself aligns left to it (the user's direction,
+     2026-12-08; the heads were centred before). */
+  .god-head{position:static;width:340px;max-width:100%;margin:80px auto 0;text-align:left;}
   .gh1{margin-top:56px;}
-  .god-catch{font-size:15px;}
-  .god-name{font-size:44px;margin-top:6px;}
-  .god-photo{position:static;display:block;width:400px;height:400px;margin:24px auto 0;}
-  .god-desc{position:static;width:auto;max-width:680px;margin:28px auto 0;}
-  .god-lead{font-size:17px;}
-  .god-body{font-size:15px;line-height:1.8;margin-top:20px;}
+  .god-catch{font-size:14px;}
+  .god-name{font-size:38px;margin-top:6px;}
+  .god-photo{position:static;display:block;width:340px;height:340px;margin:24px auto 0;}
+  .god-desc{position:static;width:340px;max-width:100%;margin:28px auto 0;}
+  .god-lead{font-size:16px;}
+  .god-body{font-size:14px;line-height:1.8;margin-top:20px;}
   .god-tag{position:static;display:block;width:auto;max-width:680px;margin:24px auto 0;font-size:17px;text-decoration-thickness:1px;}
   .gods-floors{position:static;width:auto;max-width:680px;margin:0 auto;}
   .gods:not(.list-closed) .gods-floors{margin-top:72px;}
@@ -2125,21 +2169,20 @@ body.menu-open .menu-btn span:nth-child(3){
   .gfloor-line{width:100%;}
   .gods-floors-bottom{display:block;}
   .gfloor-texts{top:11px;left:20px;}
-  .gfloor-rname{font-size:16px;}
-  .gfloor-rsub{font-size:15px;}
+  .gfloor-rname{font-size:15px;}
+  .gfloor-rsub{font-size:14px;}
   .gfloor-chev{top:18px;left:auto;right:15px;width:26px;height:26px;}
-  .gfloor-chev::before{width:9.2px;height:9.2px;border-width:1.1px;}
+  .gfloor-chev::before{width:9.2px;height:9.2px;border-width:1.5px;}
   /* The areas keep air under their last god's text:
      the fixed phone heights carried trailing space
      before the next floor's divider line, which flow
      layout lost, so the text sat flush on the line
      (the user's report, 2026-12-05). */
   .f3-area,.f4-area,.tg-area,.jg-area{position:static;width:auto;height:auto;padding-bottom:64px;}
-  .f3-head,.f4-head,.tg-head,.jg-head{position:static;width:auto;margin-top:64px;text-align:center;}
-  .f3-photo,.f4-photo,.tg-photo,.jg-photo{position:static;display:block;width:400px;height:400px;margin:20px auto 0;}
-  .f3-white{position:static;width:400px;height:400px;margin:20px auto 0;}
-  .f3-desc,.f4-desc,.tg-desc,.jg-desc{position:static;width:auto;margin-top:20px;font-size:15px;line-height:1.8;}
-  .jg-name{font-size:42px;}
+  .f3-head,.f4-head,.tg-head,.jg-head{position:static;width:340px;max-width:100%;margin:64px auto 0;text-align:left;}
+  .f3-photo,.f4-photo,.tg-photo,.jg-photo{position:static;display:block;width:340px;height:340px;margin:20px auto 0;}
+  .f3-desc,.f4-desc,.tg-desc,.jg-desc{position:static;width:340px;max-width:100%;margin:20px auto 0;font-size:14px;line-height:1.8;}
+  .jg-name{font-size:36px;}
   .gods-links{position:static;transform:none;margin:88px auto 0;gap:28px;}
   .gods-links a{font-size:18px;text-decoration-thickness:1px;}
   .gods .footer{position:static;transform:none;margin-top:96px;}
@@ -2232,7 +2275,8 @@ body.menu-open .menu-btn span:nth-child(3){
   .grounds-photo,.komyo-photo{width:320px;height:320px;margin-top:64px;}
   .grounds-mapbox{width:320px;margin-top:64px;}
   .step-photo{width:320px;height:320px;margin-top:24px;}
-  .god-photo,.f3-photo,.f4-photo,.tg-photo,.jg-photo,.f3-white{width:320px;height:320px;}
+  .god-photo,.f3-photo,.f4-photo,.tg-photo,.jg-photo{width:280px;height:280px;}
+  .god-head,.god-desc,.f3-head,.f4-head,.tg-head,.jg-head,.f3-desc,.f4-desc,.tg-desc,.jg-desc{width:280px;}
   .grounds-intro,.komyo-intro,.enmusubi-intro,.gods-intro{font-size:15px;margin-top:48px;}
   .grounds-intro .dropcap,.komyo-intro .dropcap,.enmusubi-intro .dropcap,.gods-intro .dropcap{font-size:46px;}
   .access-line,.komyo-line{margin-top:56px;margin-left:max(0px, calc(50% - 300px));}
@@ -2258,13 +2302,13 @@ body.menu-open .menu-btn span:nth-child(3){
   .gods-floor-top{margin-top:56px;}
   .god-head{margin-top:64px;}
   .gh1{margin-top:48px;}
-  .god-name{font-size:38px;}
-  .jg-name{font-size:36px;}
+  .god-name{font-size:33px;}
+  .jg-name{font-size:31px;}
   .god-desc{margin-top:24px;}
-  .god-body{font-size:14px;}
+  .god-body{font-size:13px;}
   .gods:not(.list-closed) .gods-floors{margin-top:56px;}
   .f3-head,.f4-head,.tg-head,.jg-head{margin-top:48px;}
-  .f3-desc,.f4-desc,.tg-desc,.jg-desc{font-size:14px;}
+  .f3-desc,.f4-desc,.tg-desc,.jg-desc{font-size:13px;}
   .f3-area,.f4-area,.tg-area,.jg-area{padding-bottom:56px;}
   .access-links,.grounds-links,.steps-links,.komyo-links,.enmusubi-links,.faq-links,.gods-links{margin-top:76px;}
   .access-links a,.grounds-links a,.steps-links a,.komyo-links a,.enmusubi-links a,.faq-links a,.gods-links a{font-size:16px;}
@@ -2344,10 +2388,37 @@ body.menu-open .menu-btn span:nth-child(3){
      floats on the content; the logo's terra scrolled
      colour above is what keeps it readable there. */
   .tab .nav.scrolled:not(.nav-hidden){background:transparent;}
+  /* Automatic colour scheme by background (the user's
+     direction, 2026-12-08): script.js samples what is
+     sliding under the bar's two ends and flags the bar
+     .logo-on-dark / .links-on-dark while a dark surface
+     (a photo, a red section, the footer) is underneath,
+     so the cream scheme follows the background rather
+     than the scroll position alone. The ends are flagged
+     separately: the title travels over the detail pages'
+     photo rail while the links travel over the reading
+     column, and the two change at different moments. */
+  .tab .nav .logo{transition:color .3s ease;}
+  .tab .nav.scrolled.logo-on-dark .logo,.tab .nav.logo-on-dark .logo{color:var(--cream);}
+  .tab .nav-top{transition:color .3s ease;}
+  .tab .nav.links-on-dark .nav-top{color:var(--cream);}
+  .tab .nav.links-on-dark a.nav-top:hover,.tab .nav.links-on-dark .nav-item:hover .nav-top{color:#f3d5c8;}
+  .tab .nav.links-on-dark .nav-drop a{color:#eaccc4;}
+  .tab .nav.links-on-dark .nav-drop a:hover{color:var(--cream);}
+  /* The SNS icons swap their file instead of taking a
+     filter: each nav link carries the cream variant
+     beside the terra one, and the dark scheme shows
+     that. A filter cannot do this job - applied to the
+     image it fills the glyphs' knocked-out centres (the
+     Facebook f, the Instagram camera ring) with the
+     filter's colour and the marks come out solid. */
+  .tab .nav-sns .sns-alt{display:none;}
+  .tab .nav.links-on-dark .nav-sns img:not(.sns-alt){display:none;}
+  .tab .nav.links-on-dark .nav-sns .sns-alt{display:block;}
   .tab .nav .logo-h,.tab .nav>.logo,.tab .nav-sns{align-self:center;}
   .tab .nav-links{display:flex;align-items:stretch;gap:44px;margin-left:auto;}
   .tab .nav-item{position:relative;display:flex;align-items:center;}
-  .tab .nav-top{display:block;padding:8px 2px;font-size:14px;font-weight:600;color:#be7568;text-decoration:none;white-space:nowrap;}
+  .tab .nav-top{display:block;padding:8px 2px;font-size:14px;font-weight:400;color:#be7568;text-decoration:none;white-space:nowrap;}
   .tab a.nav-top:hover,.tab .nav-item:hover .nav-top{color:var(--red);}
   /* The dropdowns carry no panel (the user's
      direction): the links alone appear over the page,
@@ -2362,7 +2433,7 @@ body.menu-open .menu-btn span:nth-child(3){
     position:relative;width:fit-content;
     display:block;padding:4px 20px 4px 2px;font-size:13px;color:var(--terra);text-decoration:none;white-space:nowrap;
     opacity:0;transform:translateY(-6px);
-    transition:opacity .5s cubic-bezier(.22,.61,.36,1),transform .5s cubic-bezier(.22,.61,.36,1);
+    transition:opacity .5s cubic-bezier(.22,.61,.36,1),transform .5s cubic-bezier(.22,.61,.36,1),color .3s ease;
   }
   /* On hover a hairline grows in under the link's
      text (the user's direction): the line spans the
@@ -2383,6 +2454,10 @@ body.menu-open .menu-btn span:nth-child(3){
   .tab .nav-item:hover .nav-drop a,.tab .nav-item:focus-within .nav-drop a{opacity:1;transform:translateY(0);}
   .tab .nav-drop a:hover{color:var(--red);}
   .tab .nav-sns{margin-left:44px;}
+  /* Trial (the user's direction, 2026-12-08): the
+     desktop link row - parents and dropdown children
+     alike - in the title's brush face, Yuji Syuku. */
+  .tab .nav-top,.tab .nav-drop a{font-family:'Yuji Syuku',serif;}
   /* Title and hamburger a step smaller (the user's
      direction, 2026-12-06): 26 -> 24 and 24 -> 21.
      The title stays centred by the bar's grid tracks.
@@ -2642,6 +2717,21 @@ body.menu-open .menu-btn span:nth-child(3){
   .tab .fgroup h3{font-size:16px;}
   .tab .fgroup a{font-size:13px;margin-left:0;margin-top:10px;color:#eaccc4;}
   .tab .fgroup a:first-of-type{margin-top:0;}
+  /* The footer links take the nav dropdowns' underline
+     animation at this size (the user's direction,
+     2026-12-08): the printed underline steps aside and
+     a hairline in the link's own colour grows under
+     the text on hover - the same move the menu bar's
+     children make (the link is already fit-content, so
+     the line hugs the text exactly). Below desktop the
+     printed underline stays. */
+  .tab .fgroup a{position:relative;text-decoration:none;}
+  .tab .fgroup a::after{
+    content:"";position:absolute;left:0;bottom:-1px;
+    width:0;height:1px;background:currentColor;
+    transition:width .35s ease;
+  }
+  .tab .fgroup a:hover::after{width:100%;}
   .tab .footer-sns{margin-top:112px;}
   .tab .footer-sns img{height:18px;}
   /* The copyright line is small print at the very
@@ -2651,6 +2741,103 @@ body.menu-open .menu-btn span:nth-child(3){
      red sits under it. */
   .tab .footer-copy{font-size:12px;}
 }
+@media (min-width:900px) and (min-height:600px) and (hover:hover) and (pointer:fine){
+  /* The phone/tablet text weights dropped one step
+     in the base layer (the user's direction,
+     2026-12-08: 700->600, 600->500, 500->400, 400
+     already the floor). The desktop design keeps
+     the weights it was tuned at, so the affected
+     selectors take their original values back here,
+     grouped by weight; no selector appears in more
+     than one group. */
+  .card-a-lead,
+  .section-label,
+  .about-hero-title,
+  .about-hero-main,
+  .about-welcome,
+  .about-intro .strong,
+  .gods-hero-title,
+  .gods-hero-main,
+  .gods-lead span,
+  .gods-floor-name,
+  .god-head,
+  .god-name,
+  .god-lead,
+  .gfloor-rname,
+  .f3-head,.f4-head,.tg-head,
+  .jg-head,
+  .access-hero-title,
+  .access-hero-main,
+  .access-lead,
+  .access-hours-body .b,
+  .access-train-name,
+  .access-car-lead,
+  .grounds-hero-title,
+  .grounds-hero-main,
+  .grounds-lead,
+  .steps-hero-title,
+  .steps-hero-main,
+  .steps-lead,
+  .komyo-hero-title,
+  .komyo-hero-main,
+  .komyo-lead,
+  .enmusubi-hero-title,
+  .enmusubi-hero-main,
+  .enmusubi-lead,
+  .enmusubi-links a,
+  .events-hero-title,
+  .events-lead,
+  .events-list-title,
+  .ev-date,
+  .ev-row.special .ev-name,
+  .ev-block h2,
+  .faq-hero-title,
+  .faq-hero-main,
+  .faq-intro,
+  .faq-q,
+  .faq-links a{font-weight:700;}
+  .card-c-caption,
+  .section-title,
+  .fgroup h3,
+  .about-scroll-text,
+  .about-greeting-title,
+  .gods-scroll-text,
+  .access-map-btn,
+  .access-h,
+  .grounds-cap,
+  .step-num,
+  .step-title,
+  .komyo-sec-h{font-weight:600;}
+  .text-link,
+  .fgroup a,
+  .about-intro,
+  .about-greeting .w500,
+  .about-chairman,
+  .about-links a,
+  .gods-intro,
+  .god-desc,
+  .god-tag,
+  .f3-desc,.f4-desc,.tg-desc,.jg-desc,
+  .gods-links a,
+  .access-address,
+  .access-hours-body,
+  .access-train-station,
+  .access-car-body,
+  .access-links a,
+  .grounds-intro,
+  .grounds-links a,
+  .step-desc,
+  .steps-links a,
+  .komyo-intro,
+  .komyo-sec,
+  .komyo-links a,
+  .enmusubi-intro,
+  .ev-name,
+  .ev-sub,
+  .ev-block p,
+  .faq-a{font-weight:500;}
+}
+
 
 /* ============================================================
    Detail pages, desktop (2026-12-06, the user's
@@ -2785,7 +2972,7 @@ body.menu-open .menu-btn span:nth-child(3){
   .god-head{max-width:720px;margin-top:88px;}
   .god-catch{font-size:14px;}
   .god-name{font-size:40px;}
-  .god-photo{width:480px;height:auto;aspect-ratio:1/1;}
+  .god-photo{width:400px;height:auto;aspect-ratio:1/1;}
   .god-desc{max-width:720px;}
   .god-lead{font-size:15px;}
   .god-body{font-size:14px;line-height:1.75;}
@@ -2796,9 +2983,17 @@ body.menu-open .menu-btn span:nth-child(3){
   .gfloor-rsub{font-size:14px;}
   .f3-area,.f4-area,.tg-area,.jg-area{padding-bottom:72px;}
   .f3-head,.f4-head,.tg-head,.jg-head{margin-top:72px;}
-  .f3-photo,.f4-photo,.tg-photo,.jg-photo{width:480px;height:auto;aspect-ratio:1/1;}
-  .f3-white{width:480px;height:auto;aspect-ratio:1/1;}
+  .f3-photo,.f4-photo,.tg-photo,.jg-photo{width:400px;height:auto;aspect-ratio:1/1;}
   .f3-desc,.f4-desc,.tg-desc,.jg-desc{font-size:14px;line-height:1.75;}
+  /* The gods' heads and descriptions take the photo's
+     measure at this size too, centred as blocks, so
+     their text starts at the photo's left edge (the
+     tablet layer's alignment, carried up). The measure
+     stepped down with the photo (480 -> 400) when the
+     whole gods list shrank a step, 2026-12-08. */
+  .god-head,.god-desc,.god-tag,.f3-head,.f4-head,.tg-head,.jg-head,.f3-desc,.f4-desc,.tg-desc,.jg-desc{
+    width:400px;max-width:100%;margin-left:auto;margin-right:auto;
+  }
   .jg-name{font-size:38px;}
 }
 
@@ -2826,11 +3021,19 @@ body.menu-open .menu-btn span:nth-child(3){
   .about-links a,.access-links a,.grounds-links a,.steps-links a,
   .komyo-links a,.enmusubi-links a,.faq-links a,.gods-links a{font-size:14px;}
   .komyo-sec-h{font-size:15px;}
-  .gods-floor-name{font-size:15px;}
+  .gods-floor-name{font-size:14px;}
   .about-greeting-title,.access-h,.step-title,.events-list-title{font-size:18px;}
   .ev-block h2{font-size:17px;}
-  .god-name{font-size:36px;}
-  .jg-name{font-size:34px;}
+  .god-name{font-size:30px;}
+  .jg-name{font-size:28px;}
+  /* The gods list and floors step down once more
+     (the user's direction, 2026-12-08: the whole
+     block, expanded content and photos included,
+     read a size too big). The shared groups above
+     keep their sizes for the other pages; only the
+     gods' own text steps down here. */
+  .god-lead,.god-tag,.gfloor-rname{font-size:13px;}
+  .god-body,.god-catch,.f3-desc,.f4-desc,.tg-desc,.jg-desc,.gods-floor-sub,.gfloor-rsub{font-size:12px;}
   .about-intro .dropcap,.grounds-intro .dropcap,.komyo-intro .dropcap,
   .enmusubi-intro .dropcap,.gods-intro .dropcap{font-size:44px;}
 }
@@ -2859,6 +3062,29 @@ body.menu-open .menu-btn span:nth-child(3){
    ============================================================ */
 @media (min-width:900px) and (min-height:600px) and (hover:hover) and (pointer:fine){
   .split{display:flex;align-items:flex-start;}
+  /* At this size the entrance animation belongs to
+     the lead, not the title (the user's direction,
+     2026-12-07, desktop only): the titles stand
+     still and each page's lead - the short 提要
+     that stands alone on the first screen beside
+     the rail - rises in instead, two-part leads
+     taking the same stagger. Below this size the
+     base layer's title version runs. */
+  .about-hero-sub,.access-hero-sub,.grounds-hero-sub,.steps-hero-sub,
+  .komyo-hero-sub,.enmusubi-hero-sub,.gods-hero-sub,.faq-hero-sub,
+  .events-hero-title,
+  .about-hero-main,.access-hero-main,.grounds-hero-main,.steps-hero-main,
+  .komyo-hero-main,.enmusubi-hero-main,.gods-hero-main,.faq-hero-main{
+    animation:none;
+  }
+  .about-welcome,.access-lead,.grounds-lead,.steps-lead,
+  .events-lead,.faq-intro,
+  .gods-lead-1,.komyo-lead-a,.enmusubi-lead-a{
+    animation:hero-rise 1.8s cubic-bezier(.22,.61,.36,1) .1s both;
+  }
+  .gods-lead-2,.komyo-lead-b,.enmusubi-lead-b{
+    animation:hero-rise 1.8s cubic-bezier(.22,.61,.36,1) .3s both;
+  }
   /* The right column's own bottom is lengthened
      (the user's direction): the article gets extra
      empty length below its last block, inside the
@@ -2971,18 +3197,18 @@ body.menu-open .menu-btn span:nth-child(3){
    hover to answer. */
 @media (min-width:900px) and (min-height:600px) and (hover:hover) and (pointer:fine){
   .text-link,
-  .fgroup a,
   .about-links a,.access-links a,.grounds-links a,.steps-links a,
   .komyo-links a,.enmusubi-links a,.faq-links a,.gods-links a,.god-tag{
     transition:color .25s ease,text-underline-offset .25s ease;
   }
+  .fgroup a{transition:color .25s ease;}
   .text-link:hover,
   .about-links a:hover,.access-links a:hover,.grounds-links a:hover,.steps-links a:hover,
   .komyo-links a:hover,.enmusubi-links a:hover,.faq-links a:hover,.gods-links a:hover,.god-tag:hover{
     color:var(--red);text-underline-offset:6px;
   }
   .text-link.light:hover{color:#f3d5c8;}
-  .fgroup a:hover{color:#f3d5c8;text-underline-offset:6px;}
+  .fgroup a:hover{color:#f3d5c8;}
   .tab .menu-links a{transition:color .25s ease;}
   .tab .menu-links a:hover{color:var(--terra);}
   .tab .menu-sns a,.tab .footer-sns a,.tab .nav-sns a{transition:opacity .25s ease;}
