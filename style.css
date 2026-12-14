@@ -239,13 +239,12 @@ body.menu-open .menu-btn span:nth-child(3){
 .menu-group.closed + .menu-group{margin-top:calc(20 * var(--u));}
 .menu-group h3{
   position:relative;cursor:pointer;
-  /* Trial (the user's direction, 2026-12-08, following
-     the desktop link row): the opened menu in the
-     title's brush face, Yuji Syuku, at its one real
-     weight - the 600 here was a synthetic bold of a
-     single-weight font. */
-  font-family:'Yuji Syuku',serif;
-  font-size:calc(22 * var(--u));font-weight:400;line-height:1.26;
+  /* The opened menu was tried in the title's brush
+     face, Yuji Syuku, on 2026-12-08; the user took
+     the navigation back to the body face on
+     2026-12-09, so the headings are Zen Old Mincho
+     again at the stepped-down 500. */
+  font-size:calc(22 * var(--u));font-weight:500;line-height:1.26;
 }
 .menu-group h3 a{color:inherit;text-decoration:none;}
 .menu-group h3 button{
@@ -305,8 +304,8 @@ body.menu-open .menu-btn span:nth-child(3){
 .menu-links-in{overflow:hidden;min-height:0;}
 .menu-links a{
   display:block;width:fit-content;
-  /* Same Yuji Syuku trial as the group headings above. */
-  font-family:'Yuji Syuku',serif;
+  /* Back in the body face with the headings (the
+     2026-12-09 revert of the Yuji Syuku trial). */
   font-size:calc(16 * var(--u));font-weight:400;line-height:1.44;
   color:var(--terra);text-decoration:none;
   margin-top:calc(10 * var(--u));
@@ -437,28 +436,17 @@ body.menu-open .menu-btn span:nth-child(3){
    desktop source swap) generates no box of its own
    below desktop size. */
 .card-a-media picture{display:block;}
-.card-dots{
-  position:absolute;top:calc(820 * var(--uy));left:50%;transform:translateX(-50%);
-  display:flex;gap:calc(6 * var(--u));
+/* The card's page number, centred at the bottom like a
+   book's folio (the user's direction, 2026-12-14, replacing
+   the progress dots): cards B/C/D are pages 1/2/3. It sits
+   at the dots' old height. No animation. Its size is on
+   the height unit, like the card text above it, so the
+   number shrinks and grows with the content on shorter
+   or taller phones (the user's direction, 2026-12-14). */
+.card-page{
+  position:absolute;top:calc(848 * var(--uy));left:50%;transform:translateX(-50%);
+  color:#be7568;font-size:calc(13 * var(--uy));font-weight:500;line-height:1;
 }
-.card-dots .dot{
-  width:calc(6 * var(--u));height:calc(6 * var(--u));border-radius:50%;
-  background:#be7568;opacity:.5;
-}
-.card-dots .dot.active{opacity:1;}
-/* When a soft settle lands on a card, that card's active dot
-   plays a springy scale bounce - the user's requested pairing
-   for the settle (2026-12-04), a hint of which of the three
-   cards you are on. script.js adds .ping to the row on
-   arrival and removes it again so the next settle replays. */
-@keyframes dot-ping{
-  0%{transform:scale(1);}
-  35%{transform:scale(1.7);}
-  55%{transform:scale(.8);}
-  75%{transform:scale(1.25);}
-  100%{transform:scale(1);}
-}
-.card-dots.ping .dot.active{animation:dot-ping .65s ease-out;}
 /* Card C's two photos: the slot itself (.card-c-media) gives
    them their position and size; this only takes them out of
    the flow. */
@@ -548,7 +536,15 @@ body.menu-open .menu-btn span:nth-child(3){
 }
 .section-title span{display:block;}
 .title-line1{padding-left:calc(20 * var(--u));}
-.title-line2{text-align:right;}
+/* Line 2 takes the same inset from the right that
+   line 1 takes from the left (the user's report,
+   2026-12-09: flush right, its gap to the edge was
+   the bare container padding while line 1 sat the
+   padding plus its indent in, so the stagger read
+   lopsided on phone and tablet). The desktop block
+   resets this - its composition is the fixed 10em
+   block the user already approved. */
+.title-line2{text-align:right;padding-right:calc(20 * var(--u));}
 .section-text{margin-top:calc(32 * var(--u));font-size:calc(14 * var(--u));line-height:1.5;}
 .section-text p + p{margin-top:calc(21 * var(--u));}
 .section-links{margin-top:calc(64 * var(--u));display:flex;flex-direction:column;gap:calc(11 * var(--u));align-items:flex-start;}
@@ -648,8 +644,12 @@ body.menu-open .menu-btn span:nth-child(3){
   /* One step softer than the headings' cream, so the
      footer's two levels read by colour - the hierarchy
      the desktop footer already had (the user's
-     direction, 2026-12-08, extended to all sizes). */
-  color:#eaccc4;
+     direction, 2026-12-08, extended to all sizes).
+     The step was #eaccc4 at first; the user found it
+     too pale to read on the red and had it deepened
+     to #f3d5c8 on 2026-12-09 - still one step below
+     the headings, but warmer and clearer. */
+  color:#f3d5c8;
   text-decoration:none;margin-top:calc(10 * var(--u));
 }
 .fgroup a:first-of-type{margin-top:0;}
@@ -858,7 +858,7 @@ body.menu-open .menu-btn span:nth-child(3){
 }
 .gods-floor-line{position:absolute;top:0;left:0;width:calc(362 * var(--u));border-top:1px solid rgba(201,116,100,.4);}
 .gods-floor-name{
-  position:absolute;top:calc(9 * var(--u));left:calc(20 * var(--u));
+  position:absolute;top:calc(13 * var(--u));left:calc(20 * var(--u));
   color:var(--terra);font-size:calc(16 * var(--u));font-weight:600;
   line-height:1.4;letter-spacing:calc(1.2 * var(--u));
 }
@@ -901,7 +901,7 @@ body.menu-open .menu-btn span:nth-child(3){
 .gp1{top:calc(1627 * var(--u));}.gp2{top:calc(2339 * var(--u));}.gp3{top:calc(3046 * var(--u));}
 .gp4{top:calc(3802 * var(--u));}.gp5{top:calc(4575 * var(--u));}.gp6{top:calc(5272 * var(--u));}
 .gp7{top:calc(6017 * var(--u));}.gp8{top:calc(6765 * var(--u));}.gp9{top:calc(7555 * var(--u));}
-.gd1{top:calc(1967 * var(--u));}.gd2{top:calc(2680 * var(--u));}.gd3{top:calc(3389 * var(--u));}
+.gd1{top:calc(1967 * var(--u));}.gd2{top:calc(2664 * var(--u));}.gd3{top:calc(3389 * var(--u));}
 .gd4{top:calc(4137 * var(--u));}.gd5{top:calc(4907 * var(--u));}.gd6{top:calc(5607 * var(--u));}
 .gd7{top:calc(6352 * var(--u));}.gd8{top:calc(7100 * var(--u));}.gd9{top:calc(7890 * var(--u));}
 .gl1{top:calc(2148 * var(--u));}.gl2{top:calc(2855 * var(--u));}.gl3{top:calc(3592 * var(--u));}
@@ -926,7 +926,7 @@ body.menu-open .menu-btn span:nth-child(3){
 .gfloor-line{position:absolute;top:0;left:0;width:calc(362 * var(--u));border-top:1px solid rgba(201,116,100,.4);}
 .gods-floors-bottom{position:relative;margin:0;border:0;border-top:1px solid rgba(201,116,100,.4);}
 .gfloor-texts{
-  position:absolute;top:calc(11 * var(--u));left:calc(20 * var(--u));
+  position:absolute;top:calc(15 * var(--u));left:calc(20 * var(--u));
   color:var(--terra);letter-spacing:calc(1.2 * var(--u));
 }
 .gfloor-rname{display:block;font-size:calc(15 * var(--u));font-weight:600;line-height:1.2;}
@@ -1112,9 +1112,17 @@ body.menu-open .menu-btn span:nth-child(3){
   width:calc(229 * var(--u));text-align:center;color:#be7568;
   font-size:calc(16 * var(--u));font-weight:600;line-height:1.7;letter-spacing:calc(1.28 * var(--u));white-space:nowrap;
 }
+/* The embedded Google map (the user's direction,
+   2026-12-13): Google's own embed, standard colours,
+   draggable, in the screenshot's exact box at every
+   size; display:block keeps the inline baseline gap
+   out of the phone canvas. No tint layer or filter:
+   every overlay/filter trial made the map vanish in
+   the user's browser, so it stays plain. */
 .access-map{
   position:absolute;top:calc(1173 * var(--u));left:calc(41 * var(--u));
-  width:calc(322 * var(--u));height:calc(322 * var(--u));object-fit:cover;
+  width:calc(322 * var(--u));height:calc(322 * var(--u));
+  display:block;border:0;background:#f8ece8;
 }
 .access-address{
   position:absolute;top:calc(1505 * var(--u));left:calc(41 * var(--u));
@@ -1137,17 +1145,23 @@ body.menu-open .menu-btn span:nth-child(3){
   position:absolute;color:#be7568;
   font-size:calc(22 * var(--u));font-weight:500;letter-spacing:calc(1.76 * var(--u));white-space:nowrap;
 }
-.access-h-hours{top:calc(1754 * var(--u));left:calc(40 * var(--u));}
-.access-h-train{top:calc(1971 * var(--u));left:calc(41 * var(--u));}
-.access-h-car{top:calc(2272 * var(--u));left:calc(42 * var(--u));}
+/* Each section sits centred between its divider lines
+   (the user's direction, 2026-12-13, as on the komyo
+   page): the draft's tops left the content a little
+   high in every span, so each section moves down as
+   one block - hours +6, train +9, car +7 - keeping
+   its internal spacing. */
+.access-h-hours{top:calc(1760 * var(--u));left:calc(40 * var(--u));}
+.access-h-train{top:calc(1980 * var(--u));left:calc(41 * var(--u));}
+.access-h-car{top:calc(2279 * var(--u));left:calc(42 * var(--u));}
 .access-hours-body{
-  position:absolute;top:calc(1813 * var(--u));left:calc(40 * var(--u));
+  position:absolute;top:calc(1819 * var(--u));left:calc(40 * var(--u));
   color:#be7568;font-size:calc(14 * var(--u));font-weight:400;
   line-height:1.7;letter-spacing:calc(1.12 * var(--u));
 }
 .access-hours-body .b{font-size:calc(16 * var(--u));font-weight:600;letter-spacing:calc(1.28 * var(--u));}
 .access-trains{
-  position:absolute;top:calc(2028 * var(--u));left:calc(40 * var(--u));
+  position:absolute;top:calc(2037 * var(--u));left:calc(40 * var(--u));
   display:flex;flex-direction:column;gap:calc(18 * var(--u));
 }
 .access-train-name{
@@ -1159,12 +1173,12 @@ body.menu-open .menu-btn span:nth-child(3){
   line-height:1.7;letter-spacing:calc(1.12 * var(--u));white-space:nowrap;
 }
 .access-car-lead{
-  position:absolute;top:calc(2334 * var(--u));left:calc(40 * var(--u));
+  position:absolute;top:calc(2341 * var(--u));left:calc(40 * var(--u));
   width:calc(322 * var(--u));color:#be7568;
   font-size:calc(16 * var(--u));font-weight:600;line-height:1.7;letter-spacing:calc(1.28 * var(--u));
 }
 .access-car-body{
-  position:absolute;top:calc(2361 * var(--u));left:calc(40 * var(--u));
+  position:absolute;top:calc(2368 * var(--u));left:calc(40 * var(--u));
   width:calc(322 * var(--u));color:#be7568;
   font-size:calc(14 * var(--u));font-weight:400;line-height:1.7;letter-spacing:calc(1.12 * var(--u));
 }
@@ -1187,7 +1201,7 @@ body.menu-open .menu-btn span:nth-child(3){
    instance carries a WIDER crop of the photo than card A's
    maso0090.webp, and reusing that asset showed a wrongly
    zoomed KV (the user's check, 2026-12-04). */
-.grounds{position:relative;height:calc(4327 * var(--u));}
+.grounds{position:relative;height:calc(4255 * var(--u));}
 .grounds-hero{
   position:absolute;top:0;left:0;
   width:calc(402 * var(--u));height:calc(900 * var(--u));
@@ -1219,19 +1233,19 @@ body.menu-open .menu-btn span:nth-child(3){
   position:absolute;left:calc(40 * var(--u));
   width:calc(322 * var(--u));height:calc(322 * var(--u));object-fit:cover;
 }
-.grounds-photo.p1{top:calc(1438.02 * var(--u));}
-.grounds-photo.p2{top:calc(1865.43 * var(--u));}
-.grounds-photo.p3{top:calc(2304.52 * var(--u));}
+.grounds-photo.p1{top:calc(1366.02 * var(--u));}
+.grounds-photo.p2{top:calc(1793.43 * var(--u));}
+.grounds-photo.p3{top:calc(2232.52 * var(--u));}
 .grounds-cap{
   position:absolute;left:0;width:100%;text-align:center;color:#be7568;
   font-size:calc(15 * var(--u));font-weight:500;line-height:1.7;letter-spacing:calc(1.2 * var(--u));
 }
-.grounds-cap.c1{top:calc(1768.92 * var(--u));}
-.grounds-cap.c2{top:calc(2203.43 * var(--u));}
-.grounds-cap.c3{top:calc(2642.58 * var(--u));}
-.grounds-cap.c4{top:calc(3166.69 * var(--u));}
+.grounds-cap.c1{top:calc(1696.92 * var(--u));}
+.grounds-cap.c2{top:calc(2131.43 * var(--u));}
+.grounds-cap.c3{top:calc(2570.58 * var(--u));}
+.grounds-cap.c4{top:calc(3094.69 * var(--u));}
 .grounds-mapbox{
-  position:absolute;top:calc(2736 * var(--u));left:calc(40 * var(--u));
+  position:absolute;top:calc(2680 * var(--u));left:calc(40 * var(--u));
   width:calc(322 * var(--u));height:calc(420.18 * var(--u));background:#fff;
 }
 /* The single link is centred in the band between the
@@ -1239,14 +1253,14 @@ body.menu-open .menu-btn span:nth-child(3){
    it sat high as drawn in the draft (the user's report,
    2026-12-05). */
 .grounds-links{
-  position:absolute;top:calc(3342 * var(--u));left:50%;transform:translateX(-50%);
+  position:absolute;top:calc(3270 * var(--u));left:50%;transform:translateX(-50%);
   display:flex;flex-direction:column;align-items:center;
 }
 .grounds-links a{
   font-size:calc(16 * var(--u));font-weight:400;color:var(--terra);
   text-decoration:underline;text-decoration-thickness:calc(1 * var(--u));text-underline-offset:calc(3 * var(--u));white-space:nowrap;
 }
-.grounds .footer{position:absolute;top:calc(3514 * var(--u));left:0;width:100%;margin-top:0;}
+.grounds .footer{position:absolute;top:calc(3442 * var(--u));left:0;width:100%;margin-top:0;}
 
 /* Worship steps page (Figma 692:865): one tall canvas at the
    draft's coordinates (402 x 4385), like the other detail
@@ -1341,7 +1355,7 @@ body.menu-open .menu-btn span:nth-child(3){
    pages. The hero is maso0058 in the draft's own manual crop
    (the image at 204.71% x 137.17% of the frame, offset
    -36.4% / -30.48%, kept as percentages). */
-.komyo{position:relative;height:calc(3931 * var(--u));}
+.komyo{position:relative;height:calc(3888 * var(--u));}
 .komyo-hero{
   position:absolute;top:0;left:0;
   width:calc(402 * var(--u));height:calc(900 * var(--u));
@@ -1373,34 +1387,39 @@ body.menu-open .menu-btn span:nth-child(3){
 }
 .komyo-intro .dropcap{font-size:calc(48 * var(--u));letter-spacing:calc(3.84 * var(--u));}
 .komyo-photo{
-  position:absolute;top:calc(1314 * var(--u));left:calc(40 * var(--u));
+  position:absolute;top:calc(1271 * var(--u));left:calc(40 * var(--u));
   width:calc(322 * var(--u));height:calc(322 * var(--u));object-fit:cover;
 }
 .komyo-story{
-  position:absolute;top:calc(1680 * var(--u));left:calc(40 * var(--u));
+  position:absolute;top:calc(1637 * var(--u));left:calc(40 * var(--u));
   width:calc(322 * var(--u));color:#be7568;
   font-size:calc(16 * var(--u));font-weight:400;line-height:1.7;letter-spacing:calc(1.28 * var(--u));
 }
 .komyo-line{position:absolute;left:calc(40 * var(--u));width:calc(200 * var(--u));}
-.komyo-line.l1{top:calc(2358 * var(--u));}
-.komyo-line.l2{top:calc(2541 * var(--u));}
-.komyo-line.l3{top:calc(2735 * var(--u));}
+.komyo-line.l1{top:calc(2315 * var(--u));}
+.komyo-line.l2{top:calc(2498 * var(--u));}
+.komyo-line.l3{top:calc(2692 * var(--u));}
 .komyo-sec{
   position:absolute;left:calc(40 * var(--u));width:calc(322 * var(--u));
   color:#be7568;font-size:calc(14 * var(--u));font-weight:400;line-height:1.7;letter-spacing:calc(1.12 * var(--u));
 }
-.komyo-sec.s1{top:calc(2464 * var(--u));}
-.komyo-sec.s2{top:calc(2645 * var(--u));}
+/* The sections sit centred between their divider lines
+   (the user's direction, 2026-12-13), not at the draft's
+   tops, which left them hard against the lower line:
+   each top is the midpoint of the line-to-line span
+   less half the section's height. */
+.komyo-sec.s1{top:calc(2370 * var(--u));}
+.komyo-sec.s2{top:calc(2558 * var(--u));}
 .komyo-sec-h{font-size:calc(16 * var(--u));font-weight:500;letter-spacing:calc(1.28 * var(--u));}
 .komyo-links{
-  position:absolute;top:calc(2927 * var(--u));left:50%;transform:translateX(-50%);
+  position:absolute;top:calc(2884 * var(--u));left:50%;transform:translateX(-50%);
   display:flex;flex-direction:column;align-items:center;
 }
 .komyo-links a{
   font-size:calc(16 * var(--u));font-weight:400;color:var(--terra);
   text-decoration:underline;text-decoration-thickness:calc(1 * var(--u));text-underline-offset:calc(3 * var(--u));white-space:nowrap;
 }
-.komyo .footer{position:absolute;top:calc(3118 * var(--u));left:0;width:100%;margin-top:0;}
+.komyo .footer{position:absolute;top:calc(3075 * var(--u));left:0;width:100%;margin-top:0;}
 
 /* Enmusubi page (enmusubi.html): the Figma 縁結び祈願 draft
    (692:910, canvas 402 x 2751 of content - the draft frame is
@@ -1651,6 +1670,12 @@ body.menu-open .menu-btn span:nth-child(3){
 }
 .faq .footer{margin-top:calc(125 * var(--u));}
 
+/* The detail hero titles were tried in the brush
+   face, Yuji Syuku, on 2026-12-09 and reverted the
+   same morning at the user's direction - they stay
+   in the body face, Zen Old Mincho; only the site
+   title uses the brush face. */
+
 /* Detail pages: on load, the hero title rises in
    with the homepage entrance's motion - 24 up while
    fading in, 1.8s on the same curve, the sub line
@@ -1809,8 +1834,7 @@ body.menu-open .menu-btn span:nth-child(3){
      crowds the card (the user's report, 2026-12-05). The
      caps keep the phone's B:D ratio (16:15), and the
      line-height opens up a touch for air. */
-  .home .card-dots{gap:8px;}
-  .home .card-dots .dot{width:8px;height:8px;}
+  .home .card-page{font-size:14px;}
   .home .card .text-link{font-size:18px;}
   .home .card-center-text{font-size:20px;line-height:1.8;}
   .home .card-d .card-center-text{font-size:19px;}
@@ -1972,9 +1996,15 @@ body.menu-open .menu-btn span:nth-child(3){
   .access-address{position:static;width:auto;max-width:680px;margin:28px auto 0;font-size:15px;line-height:1.7;text-align:center;}
   .access-map-btn{position:static;width:322px;height:50px;margin:22px auto 0;font-size:15px;border-width:1px;}
   /* The divider lines keep the design's 200px length and
-     align to the reading column's left edge. */
-  .access-line{position:static;display:block;width:200px;margin:64px 0 0 max(0px, calc(50% - 340px));}
-  .access-h{position:static;width:auto;max-width:680px;margin:22px auto 0;font-size:22px;}
+     align to the reading column's left edge. Each section
+     is centred between its lines (the user's direction,
+     2026-12-13, as on the komyo page): the 64 + 22 margins
+     around a section become 43 + 43, the same total, and
+     the first line keeps its 64 below the map button.
+     Desktop inherits these margins. */
+  .access-line{position:static;display:block;width:200px;margin:43px 0 0 max(0px, calc(50% - 340px));}
+  .access-line.l1{margin-top:64px;}
+  .access-h{position:static;width:auto;max-width:680px;margin:43px auto 0;font-size:22px;}
   .access-hours-body{position:static;width:auto;max-width:680px;margin:16px auto 0;font-size:15px;line-height:1.8;}
   .access-hours-body .b{font-size:17px;}
   .access-trains{position:static;width:auto;max-width:680px;margin:20px auto 0;gap:20px;}
@@ -2037,8 +2067,14 @@ body.menu-open .menu-btn span:nth-child(3){
   .komyo-intro .dropcap{font-size:54px;}
   .komyo-photo{position:static;display:block;width:400px;height:400px;margin:72px auto 0;}
   .komyo-story{position:static;width:auto;max-width:680px;margin:72px auto 0;font-size:17px;line-height:1.8;}
-  .komyo-line{position:static;display:block;width:200px;margin:64px 0 0 max(0px, calc(50% - 340px));}
-  .komyo-sec{position:static;width:auto;max-width:680px;margin:20px auto 0;font-size:15px;line-height:1.8;}
+  /* Each section is centred between its divider lines
+     (the user's direction, 2026-12-13): the 64 + 20
+     margins around a section become 42 + 42, the same
+     total, and the first line keeps its 64 below the
+     story. Desktop inherits these margins. */
+  .komyo-line{position:static;display:block;width:200px;margin:42px 0 0 max(0px, calc(50% - 340px));}
+  .komyo-line.l1{margin-top:64px;}
+  .komyo-sec{position:static;width:auto;max-width:680px;margin:42px auto 0;font-size:15px;line-height:1.8;}
   .komyo-sec-h{font-size:17px;}
   .komyo-links{position:static;transform:none;margin:88px auto 0;}
   .komyo-links a{font-size:18px;text-decoration-thickness:1px;}
@@ -2134,7 +2170,7 @@ body.menu-open .menu-btn span:nth-child(3){
   .gods-intro .dropcap{font-size:54px;}
   .gods-floor-top{position:relative;top:auto;left:auto;display:block;width:100%;max-width:680px;height:60px;margin:72px auto 0;}
   .gods-floor-line{width:100%;}
-  .gods-floor-name{top:9px;left:20px;font-size:16px;}
+  .gods-floor-name{top:13px;left:20px;font-size:16px;}
   .gods-floor-sub{font-size:14px;}
   .gods-floor-chev{top:18px;left:auto;right:15px;width:26px;height:26px;}
   .gods-floor-chev::before{width:9.2px;height:9.2px;border-width:1.5px;}
@@ -2168,7 +2204,7 @@ body.menu-open .menu-btn span:nth-child(3){
   .gfloor-head{height:60px;}
   .gfloor-line{width:100%;}
   .gods-floors-bottom{display:block;}
-  .gfloor-texts{top:11px;left:20px;}
+  .gfloor-texts{top:15px;left:20px;}
   .gfloor-rname{font-size:15px;}
   .gfloor-rsub{font-size:14px;}
   .gfloor-chev{top:18px;left:auto;right:15px;width:26px;height:26px;}
@@ -2280,7 +2316,18 @@ body.menu-open .menu-btn span:nth-child(3){
   .grounds-intro,.komyo-intro,.enmusubi-intro,.gods-intro{font-size:15px;margin-top:48px;}
   .grounds-intro .dropcap,.komyo-intro .dropcap,.enmusubi-intro .dropcap,.gods-intro .dropcap{font-size:46px;}
   .access-line,.komyo-line{margin-top:56px;margin-left:max(0px, calc(50% - 300px));}
-  .access-h{font-size:20px;margin-top:18px;}
+  /* Komyo sections centred between their lines at this
+     tier too: 56 + 20 around a section becomes 38 + 38,
+     first line keeping its 56 below the story. */
+  .komyo-line{margin-top:38px;}
+  .komyo-line.l1{margin-top:56px;}
+  .komyo-sec{margin-top:38px;}
+  /* Access sections centred between their lines at this
+     tier too: 56 + 18 around a section becomes 37 + 37,
+     first line keeping its 56 below the map button. */
+  .access-line{margin-top:37px;}
+  .access-line.l1{margin-top:56px;}
+  .access-h{font-size:20px;margin-top:37px;}
   .access-address,.access-train-station,.access-car-body,.step-desc,.komyo-sec{font-size:14px;}
   .access-train-name,.access-car-lead,.komyo-sec-h{font-size:16px;}
   .step-theme{margin-top:56px;}
@@ -2383,10 +2430,21 @@ body.menu-open .menu-btn span:nth-child(3){
      scheme the on-dark pages always had. */
   .tab .nav .logo{color:var(--cream);}
   .tab .nav.scrolled:not(.nav-hidden) .logo{color:#be7568;}
+  /* Detail pages keep the cream title in every state
+     (the user's direction, 2026-12-13): at this size
+     the title's left end always rides over the sticky
+     hero photo rail, and over the red footer once the
+     rail releases, so the scrolled terra above - which
+     now governs the homepage alone - only made it
+     harder to read there. The menu-open state is not
+     overridden: its ground is cream, and the menu
+     cannot be opened at this size anyway. */
+  .tab:not(.home) .nav.scrolled:not(.nav-hidden) .logo{color:var(--cream);}
   /* And no cream ground ever at this size (the user's
      direction): even when the bar returns mid-page it
-     floats on the content; the logo's terra scrolled
-     colour above is what keeps it readable there. */
+     floats on the content; on the homepage the logo's
+     terra scrolled colour above is what keeps it
+     readable there. */
   .tab .nav.scrolled:not(.nav-hidden){background:transparent;}
   /* Automatic colour scheme by background (the user's
      direction, 2026-12-08): script.js samples what is
@@ -2418,7 +2476,7 @@ body.menu-open .menu-btn span:nth-child(3){
   .tab .nav .logo-h,.tab .nav>.logo,.tab .nav-sns{align-self:center;}
   .tab .nav-links{display:flex;align-items:stretch;gap:44px;margin-left:auto;}
   .tab .nav-item{position:relative;display:flex;align-items:center;}
-  .tab .nav-top{display:block;padding:8px 2px;font-size:14px;font-weight:400;color:#be7568;text-decoration:none;white-space:nowrap;}
+  .tab .nav-top{display:block;padding:8px 2px;font-size:14px;font-weight:600;color:#be7568;text-decoration:none;white-space:nowrap;}
   .tab a.nav-top:hover,.tab .nav-item:hover .nav-top{color:var(--red);}
   /* The dropdowns carry no panel (the user's
      direction): the links alone appear over the page,
@@ -2454,10 +2512,11 @@ body.menu-open .menu-btn span:nth-child(3){
   .tab .nav-item:hover .nav-drop a,.tab .nav-item:focus-within .nav-drop a{opacity:1;transform:translateY(0);}
   .tab .nav-drop a:hover{color:var(--red);}
   .tab .nav-sns{margin-left:44px;}
-  /* Trial (the user's direction, 2026-12-08): the
-     desktop link row - parents and dropdown children
-     alike - in the title's brush face, Yuji Syuku. */
-  .tab .nav-top,.tab .nav-drop a{font-family:'Yuji Syuku',serif;}
+  /* The desktop link row was tried in the title's
+     brush face, Yuji Syuku, on 2026-12-08; the user
+     took the navigation back to the body face on
+     2026-12-09, so no font rule sits here any more -
+     the row inherits Zen Old Mincho like the text. */
   /* Title and hamburger a step smaller (the user's
      direction, 2026-12-06): 26 -> 24 and 24 -> 21.
      The title stays centred by the bar's grid tracks.
@@ -2577,9 +2636,9 @@ body.menu-open .menu-btn span:nth-child(3){
      statement at 28, the body the standard 16 with a
      Japanese-text line height, and the divider and
      ornament scale down with them. */
-  .home .card-a-lead{margin-left:48px;margin-right:48px;font-size:20px;letter-spacing:3px;padding-left:3px;}
+  .home .card-a-lead{margin-left:48px;margin-right:48px;font-size:22px;letter-spacing:3px;padding-left:3px;}
   .home .card-line{width:24px;margin-top:16px;}
-  .home .card-a-body{margin-left:48px;margin-right:48px;font-size:14px;line-height:1.75;margin-top:12px;}
+  .home .card-a-body{margin-left:48px;margin-right:48px;font-size:15px;line-height:1.75;margin-top:12px;}
   .home .card-a-ornament{width:80px;height:41.25px;margin-top:40px;}
 
   /* Card B sits in the right column for one screen;
@@ -2605,16 +2664,16 @@ body.menu-open .menu-btn span:nth-child(3){
      centre.) */
   .home .card-d-link{margin-top:56px;}
 
-  .home .card-dots{display:none;}
+  .home .card-page{display:none;}
   /* Card B's text takes the hero body's size (the
      user's direction: match the text above it). */
-  .home .card-b .card-center-text{font-size:14px;line-height:1.75;}
+  .home .card-b .card-center-text{font-size:15px;line-height:1.75;}
   .home .card-center-text{font-size:23px;line-height:1.9;}
   /* Card D's text and link take the same size as card
      B's text and the hero body (the user's direction:
      unify them - at 22/19 they read too large beside
      the rest). */
-  .home .card-d .card-center-text{font-size:14px;line-height:1.75;}
+  .home .card-d .card-center-text{font-size:15px;line-height:1.75;}
   .home .card .text-link{font-size:19px;}
   .home .card-d .text-link{font-size:14px;}
 
@@ -2688,6 +2747,7 @@ body.menu-open .menu-btn span:nth-child(3){
      and the indent to the draft's ratio (20 of 36)
      puts line 2 back where the draft has it. */
   .home .title-line1{padding-left:16px;}
+  .home .title-line2{padding-right:0;}
   /* The text's measure is capped at 480px (the
      user's direction): it is the widest child, so
      the cap sets the whole group's width - uncapped,
@@ -2702,7 +2762,18 @@ body.menu-open .menu-btn span:nth-child(3){
   .home .section .text-link{font-size:14px;}
 
   .tab .footer{padding:88px 48px 12px;}
-  .home .footer-ornament{width:80px;height:41.23px;margin-bottom:80px;}
+  /* The dragon ornament sits above the SNS icons at
+     desktop size (the user's direction, 2026-12-14),
+     not at the footer's top: flex order moves it
+     between the link list and the SNS row, and the
+     SNS row's old 112 top margin becomes the
+     ornament's, so the group keeps its distance
+     from the links. Below desktop nothing changes. */
+  .tab .footer-list{order:1;}
+  .tab .footer-ornament{order:2;}
+  .tab .footer-sns{order:3;}
+  .tab .footer-copy{order:4;}
+  .home .footer-ornament{width:64px;height:32.98px;margin:44px auto 28px;}
   /* The footer takes the opened menu's desktop
      typesetting (the user's direction): the same
      1280 measure, headings at the menu's 20px, links
@@ -2715,7 +2786,7 @@ body.menu-open .menu-btn span:nth-child(3){
      footer's own, kept by the user's earlier ruling. */
   .tab .footer-list{width:100%;max-width:1280px;margin-left:auto;margin-right:auto;}
   .tab .fgroup h3{font-size:16px;}
-  .tab .fgroup a{font-size:13px;margin-left:0;margin-top:10px;color:#eaccc4;}
+  .tab .fgroup a{font-size:13px;margin-left:0;margin-top:10px;color:#f3d5c8;}
   .tab .fgroup a:first-of-type{margin-top:0;}
   /* The footer links take the nav dropdowns' underline
      animation at this size (the user's direction,
@@ -2732,7 +2803,7 @@ body.menu-open .menu-btn span:nth-child(3){
     transition:width .35s ease;
   }
   .tab .fgroup a:hover::after{width:100%;}
-  .tab .footer-sns{margin-top:112px;}
+  .tab .footer-sns{margin-top:0;}
   .tab .footer-sns img{height:18px;}
   /* The copyright line is small print at the very
      bottom of the page: 12px (the common desktop
@@ -2917,6 +2988,10 @@ body.menu-open .menu-btn span:nth-child(3){
   .grounds-intro{max-width:720px;margin-top:64px;font-size:14px;line-height:1.75;}
   .grounds-intro .dropcap{font-size:48px;}
   .grounds-photo{width:480px;height:auto;aspect-ratio:1/1;margin-top:80px;}
+  /* The first photo sits closer to the intro text
+     (the user, 2026-12-14); phone shifts the whole
+     block below the intro up by 72 units instead. */
+  .grounds-photo.p1{margin-top:48px;}
   .grounds-cap{font-size:14px;}
   .grounds-mapbox{width:480px;margin-top:80px;}
 
@@ -3034,6 +3109,13 @@ body.menu-open .menu-btn span:nth-child(3){
      gods' own text steps down here. */
   .god-lead,.god-tag,.gfloor-rname{font-size:13px;}
   .god-body,.god-catch,.f3-desc,.f4-desc,.tg-desc,.jg-desc,.gods-floor-sub,.gfloor-rsub{font-size:12px;}
+  /* The floor rows keep their 60px height while their
+     text stepped down, so the tablet layer's fixed tops
+     (9px / 11px) left the text sitting high between the
+     divider lines (the user's report, 2026-12-13).
+     Centre the text block in the row instead, so it
+     stays centred whatever the type size. */
+  .gods-floor-name,.gfloor-texts{top:50%;transform:translateY(calc(-50% + 4px));}
   .about-intro .dropcap,.grounds-intro .dropcap,.komyo-intro .dropcap,
   .enmusubi-intro .dropcap,.gods-intro .dropcap{font-size:44px;}
 }
@@ -3085,6 +3167,7 @@ body.menu-open .menu-btn span:nth-child(3){
   .gods-lead-2,.komyo-lead-b,.enmusubi-lead-b{
     animation:hero-rise 1.8s cubic-bezier(.22,.61,.36,1) .3s both;
   }
+
   /* The right column's own bottom is lengthened
      (the user's direction): the article gets extra
      empty length below its last block, inside the
@@ -3167,7 +3250,7 @@ body.menu-open .menu-btn span:nth-child(3){
   .about .footer-ornament,.access .footer-ornament,.grounds .footer-ornament,
   .steps .footer-ornament,.komyo .footer-ornament,.enmusubi .footer-ornament,
   .events .footer-ornament,.faq .footer-ornament,.gods .footer-ornament{
-    display:block;width:80px;height:41.23px;margin:0 auto 80px;
+    display:block;width:64px;height:32.98px;margin:44px auto 28px;
   }
 
   /* The bar used to keep its scrolled treatment from
@@ -3208,7 +3291,7 @@ body.menu-open .menu-btn span:nth-child(3){
     color:var(--red);text-underline-offset:6px;
   }
   .text-link.light:hover{color:#f3d5c8;}
-  .fgroup a:hover{color:#f3d5c8;}
+  .fgroup a:hover{color:#f8f2ed;}
   .tab .menu-links a{transition:color .25s ease;}
   .tab .menu-links a:hover{color:var(--terra);}
   .tab .menu-sns a,.tab .footer-sns a,.tab .nav-sns a{transition:opacity .25s ease;}
@@ -3217,3 +3300,137 @@ body.menu-open .menu-btn span:nth-child(3){
   .access-map-btn:hover{background-color:#be7568;color:var(--cream);}
 }
 
+
+/* Language switch in the footer (the user's direction,
+   2026-12-14): Japanese / Traditional Chinese. The active
+   language reads full cream, the other softened. */
+.lang-switch{
+  display:block;margin:calc(28 * var(--u)) auto 0;padding:0;
+  background:none;border:none;cursor:pointer;
+  color:#f3d5c8;font-family:inherit;
+  font-size:calc(13 * var(--u));letter-spacing:.08em;
+}
+.lang-switch .lang-sep{margin:0 .7em;opacity:.6;}
+html[data-lang="zh-TW"] .lang-switch .lang-zh{color:var(--cream);font-weight:600;}
+html:not([data-lang="zh-TW"]) .lang-switch .lang-ja{color:var(--cream);font-weight:600;}
+
+/* Traditional Chinese homepage panels (phone trial,
+   2026-12-14): hidden unless zh-TW is active on a phone,
+   where they replace the three Japanese sections. Each
+   panel is a landscape full-bleed photo, like the user's
+   reference, with the page title set horizontally in
+   the centre and its number above it. */
+.zh-sections{display:none;}
+@media (max-width:599px){
+  html[data-lang="zh-TW"] .home .section{display:none;}
+  html[data-lang="zh-TW"] .zh-sections{
+    display:flex;flex-direction:column;gap:calc(8 * var(--u));
+    background:var(--cream);padding:calc(8 * var(--u)) 0;
+  }
+}
+.zh-panel{
+  position:relative;display:block;height:calc(272 * var(--u));
+  overflow:hidden;text-decoration:none;
+}
+.zh-panel img{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+}
+.zh-panel::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(rgba(60,30,25,.12),rgba(60,30,25,.28));
+}
+.zh-panel-title{
+  position:absolute;z-index:1;top:50%;left:50%;
+  transform:translate(-50%,-50%);
+  white-space:nowrap;
+  color:var(--cream);
+  font-family:'Noto Serif TC','Zen Old Mincho',serif;
+  font-size:calc(24 * var(--u));font-weight:600;
+  letter-spacing:.34em;line-height:1;
+  padding-left:.34em;
+  text-shadow:0 1px 12px rgba(40,18,14,.45);
+}
+.zh-panel-num{
+  position:absolute;z-index:1;top:calc(50% - 38 * var(--u));
+  left:50%;transform:translateX(-50%);
+  color:var(--cream);
+  font-family:'Noto Serif TC','Zen Old Mincho',serif;
+  font-size:calc(15 * var(--u));letter-spacing:.18em;line-height:1;
+  text-shadow:0 1px 10px rgba(40,18,14,.45);
+}
+
+/* The access panel's photo sits closer (the user's
+   direction, 2026-12-14). */
+.zh-panel-access img{transform:scale(1.45);}
+
+/* In Traditional Chinese the whole page sets in Noto
+   Serif TC, so Taiwan glyph forms are used throughout. */
+html[data-lang="zh-TW"] body{
+  font-family:'Noto Serif TC','Zen Old Mincho','Noto Serif JP',serif;
+}
+
+/* zh-TW homepage cards (phone, 2026-12-14): below the KV
+   only the text introduction card (B) and the
+   photo-switch card (C) remain; card D is
+   Japanese-edition only. */
+@media (max-width:599px){
+  html[data-lang="zh-TW"] .home .card-d{display:none;}
+}
+
+/* zh-TW desktop homepage (2026-12-14): the cards match
+   the phone edition - KV, text introduction card, photo
+   card, no card D - and the four panels below sit in a
+   2x2 grid instead of the Japanese sections. */
+@media (min-width:900px) and (min-height:600px) and (hover:hover) and (pointer:fine){
+  html[data-lang="zh-TW"] .home .concept{
+    grid-template-rows:100vh 100vh 400vh;
+  }
+  html[data-lang="zh-TW"] .home .card-d{display:none;}
+  html[data-lang="zh-TW"] .home .section{display:none;}
+  html[data-lang="zh-TW"] .zh-sections{
+    display:grid;grid-template-columns:1fr 1fr;
+    gap:8px;background:var(--cream);padding:8px 0;
+  }
+  html[data-lang="zh-TW"] .zh-panel{height:33.33vw;}
+  html[data-lang="zh-TW"] .zh-panel-title{font-size:28px;}
+  html[data-lang="zh-TW"] .zh-panel-num{
+    top:calc(50% - 46px);font-size:15px;
+  }
+}
+
+/* The language switch is chrome, not page content: fixed
+   size from tablet up, like the rest of the footer. */
+@media (min-width:600px) and (min-height:600px){
+  .lang-switch{font-size:13px;margin-top:28px;}
+}
+
+/* Desktop language switch (2026-12-14): bottom-right of
+   the footer, its right edge aligned with the footer
+   list's 1280 measure - the 年度祭典 group's right edge. */
+@media (min-width:900px) and (min-height:600px) and (hover:hover) and (pointer:fine){
+  /* top/left/width reset: the phone layer positions
+     detail footers absolutely on the design canvas, and
+     those offsets must not follow the footer here. */
+  .tab .footer{position:relative;top:auto;left:auto;width:auto;}
+  .tab .lang-switch{
+    position:absolute;margin:0;
+    right:calc((100% - min(1280px, 100% - 96px)) / 2);
+    bottom:12px;
+  }
+}
+
+/* zh-TW phone leads (2026-12-14): the staggered two-line
+   leads were positioned for the Japanese line lengths;
+   the shorter Chinese lines left the group off-centre.
+   Recentred as a group, stagger kept. The FAQ intro
+   wraps to fewer lines in Chinese, so it drops half a
+   line to stay centred in its band. */
+@media (max-width:599px){
+  html[data-lang="zh-TW"] .komyo-lead-a,
+  html[data-lang="zh-TW"] .enmusubi-lead-a{left:calc(119 * var(--u));}
+  html[data-lang="zh-TW"] .komyo-lead-b,
+  html[data-lang="zh-TW"] .enmusubi-lead-b{left:calc(181 * var(--u));}
+  html[data-lang="zh-TW"] .gods-lead-1{left:calc(165.5 * var(--u));}
+  html[data-lang="zh-TW"] .gods-lead-2{left:calc(236 * var(--u));}
+  html[data-lang="zh-TW"] .faq-intro{top:calc(995 * var(--u));}
+}

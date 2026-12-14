@@ -6,7 +6,7 @@
 <title>東京媽祖廟</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;500;600;700&family=Yuji+Syuku&family=Zen+Old+Mincho:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;500;600;700&family=Noto+Serif+TC:wght@400;600&family=Yuji+Syuku&family=Zen+Old+Mincho:wght@400;500;600;700;900&display=swap" rel="stylesheet">
 <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon.png">
 <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
 <link rel="stylesheet" href="style.css">
@@ -179,6 +179,7 @@ html.entered .card-a-body{
 }
 </style>
 <noscript><style>.loader{display:none;}</style></noscript>
+<script>try{var l=localStorage.getItem("maso-lang");if(l){document.documentElement.dataset.lang=l;document.documentElement.lang=l;}}catch(e){}</script>
 </head>
 <body>
 
@@ -386,7 +387,7 @@ html.entered .card-a-body{
     <div class="card card-b">
       <div class="card-stage">
       <p class="card-center-text">代表としての媽祖様は、<br>遠い昔、福建から来ました。<br>海を渡る人々が、<br>故郷の神様をそっと胸に抱いて。<br><br>台湾の人にとって、<br>神様は遠い存在ではありません。<br>家族の健康、仕事、恋、受験。<br>願いごとの数だけ、<br>寄り添ってくれる神様がいます。</p>
-      <div class="card-dots" aria-hidden="true"><span class="dot active"></span><span class="dot"></span><span class="dot"></span></div>
+      <div class="card-page" aria-hidden="true">1</div>
       </div>
     </div>
 
@@ -412,7 +413,7 @@ html.entered .card-a-body{
       <p class="card-c-caption"></p>
       <p class="card-c-caption"></p>
       <p class="card-c-caption"></p>
-      <div class="card-dots" aria-hidden="true"><span class="dot"></span><span class="dot active"></span><span class="dot"></span></div>
+      <div class="card-page" aria-hidden="true">2</div>
       </div>
     </div>
     </div>
@@ -422,7 +423,7 @@ html.entered .card-a-body{
       <div class="card-stage">
       <p class="card-center-text">線香の煙のなかで、<br>人々は静かに手を合わせます。<br>そこにあるのは、<br>むずかしい教えより、<br>海の向こうから受けついだ、<br>あたたかい祈りの心です。</p>
       <a class="text-link card-d-link" href="about.html">東京媽祖廟について</a>
-      <div class="card-dots" aria-hidden="true"><span class="dot"></span><span class="dot"></span><span class="dot active"></span></div>
+      <div class="card-page" aria-hidden="true">3</div>
       </div>
     </div>
   </section>
@@ -483,6 +484,37 @@ html.entered .card-a-body{
     </div>
   </section>
 
+  <!-- Traditional Chinese homepage panels (the user's
+       direction, 2026-12-14): in zh-TW on phone, the three
+       Japanese sections above are replaced by these four
+       full-bleed photo panels - access, komyo, grounds,
+       events - each a background photo with the detail
+       page's title set vertically in the centre, after
+       the reference the user supplied. Photos are the
+       detail pages' own hero images. -->
+  <div class="zh-sections">
+    <a class="zh-panel zh-panel-access" href="access.html">
+      <img src="assets/maso0088.webp" alt="" loading="lazy" decoding="async">
+      <span class="zh-panel-num">01</span>
+      <span class="zh-panel-title">交通指南</span>
+    </a>
+    <a class="zh-panel" href="komyo.html">
+      <img src="assets/maso0058.webp" alt="" loading="lazy" decoding="async">
+      <span class="zh-panel-num">02</span>
+      <span class="zh-panel-title">光明燈</span>
+    </a>
+    <a class="zh-panel" href="grounds.html">
+      <img src="assets/maso0090-hero.webp" alt="" loading="lazy" decoding="async">
+      <span class="zh-panel-num">03</span>
+      <span class="zh-panel-title">境內導覽</span>
+    </a>
+    <a class="zh-panel" href="events.html">
+      <img src="assets/img9219.webp" alt="" loading="lazy" decoding="async">
+      <span class="zh-panel-num">04</span>
+      <span class="zh-panel-title">年度祭典</span>
+    </a>
+  </div>
+
   <!-- Footer (homepage only: the dragon emblem at the
        footer's top separates it from the red grounds section
        above - the two share the same red and blended
@@ -515,6 +547,7 @@ html.entered .card-a-body{
       </div>
     </nav>
     <div class="footer-sns"><a href="#" aria-label="Instagram"><img src="assets/sns-instagram.svg" alt="Instagram"></a><a href="https://www.facebook.com/TokyoMASO/?ref=embed_page" target="_blank" rel="noopener" aria-label="Facebook"><img src="assets/sns-facebook.svg" alt="Facebook"></a></div>
+    <button class="lang-switch" type="button" aria-label="語言切換 / 言語切替"><span class="lang-ja">日本語</span><span class="lang-sep">|</span><span class="lang-zh">繁體中文</span></button>
     <p class="footer-copy">© 2026 東京媽祖廟</p>
   </footer>
 
