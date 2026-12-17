@@ -6,7 +6,7 @@
 <title>東京媽祖廟</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;500;600;700&family=Noto+Serif+TC:wght@400;600&family=Yuji+Syuku&family=Zen+Old+Mincho:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;500;600;700&family=Noto+Serif+TC:wght@400;600&family=Noto+Serif+KR:wght@400;600&family=Noto+Serif+Myanmar:wght@400;600&family=Yuji+Syuku&family=Zen+Old+Mincho:wght@400;500;600;700;900&display=swap" rel="stylesheet">
 <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon.png">
 <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
 <link rel="stylesheet" href="style.css">
@@ -282,7 +282,7 @@ html.entered .card-a-body{
     <h1 class="logo-h"><a class="logo" href="index.html">東京媽祖廟</a></h1>
     <nav class="nav-links" aria-label="メインメニュー">
       <div class="nav-item">
-        <span class="nav-top">東京媽祖廟</span>
+        <span class="nav-top nav-temple-name">東京媽祖廟</span>
         <div class="nav-drop">
           <a href="about.html">東京媽祖廟について</a>
           <a href="gods.html">神様たち</a>
@@ -318,7 +318,7 @@ html.entered .card-a-body{
   <div class="menu-overlay" id="menuOverlay" hidden data-lenis-prevent>
     <nav class="menu-list" aria-label="メニュー">
       <div class="menu-group closed">
-        <h3><button type="button" aria-expanded="false">東京媽祖廟<span class="menu-chev" aria-hidden="true"></span></button></h3>
+        <h3><button type="button" aria-expanded="false"><span class="menu-group-name">東京媽祖廟</span><span class="menu-chev" aria-hidden="true"></span></button></h3>
         <div class="menu-links"><div class="menu-links-in">
           <a href="about.html">東京媽祖廟について</a>
           <a href="gods.html">神様たち</a>
@@ -345,6 +345,7 @@ html.entered .card-a-body{
       </div>
     </nav>
     <div class="menu-sns"><a href="#" aria-label="Instagram"><img src="assets/sns-menu-instagram.svg" alt="Instagram"></a><a href="https://www.facebook.com/TokyoMASO/?ref=embed_page" target="_blank" rel="noopener" aria-label="Facebook"><img src="assets/sns-menu-facebook.svg" alt="Facebook"></a></div>
+    <button type="button" class="lang-switch lang-switch-menu" aria-label="語言切換 / 言語切替"><span class="lang-zh" data-set-lang="zh-TW">繁體中文</span><span class="lang-sep">|</span><span class="lang-ja" data-set-lang="ja">日本語</span><span class="lang-sep">|</span><span class="lang-en" data-set-lang="en">English</span><span class="lang-sep">|</span><span class="lang-ko" data-set-lang="ko">한국어</span><span class="lang-sep">|</span><span class="lang-my" data-set-lang="my">မြန်မာ</span></button>
   </div>
 
   <!-- Concept cards (2026-12-03 redesign: no hero, four cards;
@@ -503,7 +504,7 @@ html.entered .card-a-body{
       <span class="zh-panel-num">02</span>
       <span class="zh-panel-title">光明燈</span>
     </a>
-    <a class="zh-panel" href="grounds.html">
+    <a class="zh-panel zh-panel-grounds" href="grounds.html">
       <img src="assets/maso0090-hero.webp" alt="" loading="lazy" decoding="async">
       <span class="zh-panel-num">03</span>
       <span class="zh-panel-title">境內導覽</span>
@@ -526,16 +527,16 @@ html.entered .card-a-body{
     <img class="footer-ornament" src="assets/roof-ornament-cream.webp" alt="">
     <nav class="footer-list" aria-label="フッター">
       <div class="fgroup">
-        <h3>東京媽祖廟</h3>
+        <h3 class="footer-temple-name">東京媽祖廟</h3>
         <a href="about.html">東京媽祖廟について</a>
         <a href="gods.html">神様たち</a>
+        <a href="faq.html">よくある質問</a>
+        <a href="access.html">アクセス</a>
       </div>
       <div class="fgroup">
         <h3>お参り</h3>
         <a href="grounds.html">境内案内</a>
         <a href="steps.html">参拝手順</a>
-        <a href="access.html">アクセス</a>
-        <a href="faq.html">よくある質問</a>
       </div>
       <div class="fgroup">
         <h3>ご祈願</h3>
@@ -547,9 +548,9 @@ html.entered .card-a-body{
       </div>
     </nav>
     <div class="footer-sns"><a href="#" aria-label="Instagram"><img src="assets/sns-instagram.svg" alt="Instagram"></a><a href="https://www.facebook.com/TokyoMASO/?ref=embed_page" target="_blank" rel="noopener" aria-label="Facebook"><img src="assets/sns-facebook.svg" alt="Facebook"></a></div>
-    <button class="lang-switch" type="button" aria-label="語言切換 / 言語切替"><span class="lang-ja">日本語</span><span class="lang-sep">|</span><span class="lang-zh">繁體中文</span></button>
+    <button class="lang-switch" type="button" aria-label="語言切換 / 言語切替"><span class="lang-zh" data-set-lang="zh-TW">繁體中文</span><span class="lang-sep">|</span><span class="lang-ja" data-set-lang="ja">日本語</span><span class="lang-sep">|</span><span class="lang-en" data-set-lang="en">English</span><span class="lang-sep">|</span><span class="lang-ko" data-set-lang="ko">한국어</span><span class="lang-sep">|</span><span class="lang-my" data-set-lang="my">မြန်မာ</span></button>
     <p class="footer-copy">© 2026 東京媽祖廟</p>
-  </footer>
+    </footer>
 
 </div>
 <script src="lenis.min.js"></script>

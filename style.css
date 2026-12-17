@@ -690,7 +690,7 @@ body.menu-open .menu-btn span:nth-child(3){
 }
 .about-hero-shade{position:absolute;inset:0;background:rgba(0,0,0,.1);}
 .about-hero-title{
-  position:absolute;top:calc(284 * var(--u));left:50%;transform:translateX(-50%);
+  position:absolute;top:calc(360 * var(--u));left:50%;transform:translate(-50%,-50%);
   width:calc(322 * var(--u));text-align:center;color:#fff;font-weight:600;
 }
 .about-hero-sub{font-size:calc(24 * var(--u));line-height:1;}
@@ -724,8 +724,8 @@ body.menu-open .menu-btn span:nth-child(3){
   font-size:calc(16 * var(--u));font-weight:600;line-height:1.7;letter-spacing:calc(1.28 * var(--u));
 }
 .about-intro{
-  position:absolute;top:calc(1245 * var(--u));left:calc(20 * var(--u));
-  width:calc(362 * var(--u));color:#be7568;
+  position:absolute;top:calc(1245 * var(--u));left:calc(40 * var(--u));
+  width:calc(322 * var(--u));color:#be7568;
   font-size:calc(14 * var(--u));font-weight:400;line-height:1.7;letter-spacing:calc(1.12 * var(--u));
 }
 .about-intro .dropcap{font-size:calc(48 * var(--u));}
@@ -808,7 +808,7 @@ body.menu-open .menu-btn span:nth-child(3){
 }
 .gods-hero-shade{position:absolute;inset:0;background:rgba(0,0,0,.1);}
 .gods-hero-title{
-  position:absolute;top:calc(284 * var(--u));left:50%;transform:translateX(-50%);
+  position:absolute;top:calc(360 * var(--u));left:50%;transform:translate(-50%,-50%);
   width:calc(256 * var(--u));text-align:center;color:#fff;font-weight:600;
 }
 .gods-hero-sub{font-size:calc(24 * var(--u));line-height:1;}
@@ -844,8 +844,8 @@ body.menu-open .menu-btn span:nth-child(3){
 .gods-lead-1{left:calc(174.5 * var(--u));top:calc(994 * var(--u));}
 .gods-lead-2{left:calc(245 * var(--u));top:calc(1025 * var(--u));}
 .gods-intro{
-  position:absolute;top:calc(1146 * var(--u));left:calc(20 * var(--u));
-  width:calc(362 * var(--u));color:#be7568;
+  position:absolute;top:calc(1146 * var(--u));left:calc(40 * var(--u));
+  width:calc(322 * var(--u));color:#be7568;
   font-size:calc(14 * var(--u));font-weight:400;line-height:1.7;letter-spacing:calc(1.12 * var(--u));
 }
 .gods-intro .dropcap{font-size:calc(48 * var(--u));}
@@ -901,7 +901,7 @@ body.menu-open .menu-btn span:nth-child(3){
 .gp1{top:calc(1627 * var(--u));}.gp2{top:calc(2339 * var(--u));}.gp3{top:calc(3046 * var(--u));}
 .gp4{top:calc(3802 * var(--u));}.gp5{top:calc(4575 * var(--u));}.gp6{top:calc(5272 * var(--u));}
 .gp7{top:calc(6017 * var(--u));}.gp8{top:calc(6765 * var(--u));}.gp9{top:calc(7555 * var(--u));}
-.gd1{top:calc(1967 * var(--u));}.gd2{top:calc(2664 * var(--u));}.gd3{top:calc(3389 * var(--u));}
+.gd1{top:calc(1967 * var(--u));}.gd2{top:calc(2686 * var(--u));}.gd3{top:calc(3389 * var(--u));}
 .gd4{top:calc(4137 * var(--u));}.gd5{top:calc(4907 * var(--u));}.gd6{top:calc(5607 * var(--u));}
 .gd7{top:calc(6352 * var(--u));}.gd8{top:calc(7100 * var(--u));}.gd9{top:calc(7890 * var(--u));}
 .gl1{top:calc(2148 * var(--u));}.gl2{top:calc(2855 * var(--u));}.gl3{top:calc(3592 * var(--u));}
@@ -1102,7 +1102,7 @@ body.menu-open .menu-btn span:nth-child(3){
 }
 .access-hero-shade{position:absolute;inset:0;background:rgba(0,0,0,.1);}
 .access-hero-title{
-  position:absolute;top:calc(284 * var(--u));left:50%;transform:translateX(-50%);
+  position:absolute;top:calc(360 * var(--u));left:50%;transform:translate(-50%,-50%);
   width:calc(255 * var(--u));text-align:center;color:#fff;font-weight:600;
 }
 .access-hero-sub{font-size:calc(24 * var(--u));line-height:1;}
@@ -1201,7 +1201,7 @@ body.menu-open .menu-btn span:nth-child(3){
    instance carries a WIDER crop of the photo than card A's
    maso0090.webp, and reusing that asset showed a wrongly
    zoomed KV (the user's check, 2026-12-04). */
-.grounds{position:relative;height:calc(4255 * var(--u));}
+.grounds{position:relative;height:calc(4277 * var(--u));}
 .grounds-hero{
   position:absolute;top:0;left:0;
   width:calc(402 * var(--u));height:calc(900 * var(--u));
@@ -1213,7 +1213,7 @@ body.menu-open .menu-btn span:nth-child(3){
 }
 .grounds-hero-shade{position:absolute;inset:0;background:rgba(0,0,0,.1);}
 .grounds-hero-title{
-  position:absolute;top:calc(284 * var(--u));left:50%;transform:translateX(-50%);
+  position:absolute;top:calc(360 * var(--u));left:50%;transform:translate(-50%,-50%);
   width:calc(256 * var(--u));text-align:center;color:#fff;font-weight:600;
 }
 .grounds-hero-sub{font-size:calc(24 * var(--u));line-height:1;}
@@ -1224,8 +1224,8 @@ body.menu-open .menu-btn span:nth-child(3){
   font-size:calc(16 * var(--u));font-weight:600;line-height:1.7;letter-spacing:calc(1.28 * var(--u));white-space:nowrap;
 }
 .grounds-intro{
-  position:absolute;top:calc(1152 * var(--u));left:calc(20 * var(--u));
-  width:calc(362 * var(--u));color:#be7568;
+  position:absolute;top:calc(1152 * var(--u));left:calc(40 * var(--u));
+  width:calc(322 * var(--u));color:#be7568;
   font-size:calc(14 * var(--u));font-weight:400;line-height:1.7;letter-spacing:calc(1.12 * var(--u));
 }
 .grounds-intro .dropcap{font-size:calc(48 * var(--u));}
@@ -1233,17 +1233,17 @@ body.menu-open .menu-btn span:nth-child(3){
   position:absolute;left:calc(40 * var(--u));
   width:calc(322 * var(--u));height:calc(322 * var(--u));object-fit:cover;
 }
-.grounds-photo.p1{top:calc(1366.02 * var(--u));}
-.grounds-photo.p2{top:calc(1793.43 * var(--u));}
-.grounds-photo.p3{top:calc(2232.52 * var(--u));}
+.grounds-photo.p1{top:calc(1388.02 * var(--u));}
+.grounds-photo.p2{top:calc(1815.43 * var(--u));}
+.grounds-photo.p3{top:calc(2254.52 * var(--u));}
 .grounds-cap{
   position:absolute;left:0;width:100%;text-align:center;color:#be7568;
   font-size:calc(15 * var(--u));font-weight:500;line-height:1.7;letter-spacing:calc(1.2 * var(--u));
 }
-.grounds-cap.c1{top:calc(1696.92 * var(--u));}
-.grounds-cap.c2{top:calc(2131.43 * var(--u));}
-.grounds-cap.c3{top:calc(2570.58 * var(--u));}
-.grounds-cap.c4{top:calc(3094.69 * var(--u));}
+.grounds-cap.c1{top:calc(1718.92 * var(--u));}
+.grounds-cap.c2{top:calc(2153.43 * var(--u));}
+.grounds-cap.c3{top:calc(2592.58 * var(--u));}
+.grounds-cap.c4{top:calc(3116.69 * var(--u));}
 .grounds-mapbox{
   position:absolute;top:calc(2680 * var(--u));left:calc(40 * var(--u));
   width:calc(322 * var(--u));height:calc(420.18 * var(--u));background:#fff;
@@ -1253,14 +1253,14 @@ body.menu-open .menu-btn span:nth-child(3){
    it sat high as drawn in the draft (the user's report,
    2026-12-05). */
 .grounds-links{
-  position:absolute;top:calc(3270 * var(--u));left:50%;transform:translateX(-50%);
+  position:absolute;top:calc(3292 * var(--u));left:50%;transform:translateX(-50%);
   display:flex;flex-direction:column;align-items:center;
 }
 .grounds-links a{
   font-size:calc(16 * var(--u));font-weight:400;color:var(--terra);
   text-decoration:underline;text-decoration-thickness:calc(1 * var(--u));text-underline-offset:calc(3 * var(--u));white-space:nowrap;
 }
-.grounds .footer{position:absolute;top:calc(3442 * var(--u));left:0;width:100%;margin-top:0;}
+.grounds .footer{position:absolute;top:calc(3464 * var(--u));left:0;width:100%;margin-top:0;}
 
 /* Worship steps page (Figma 692:865): one tall canvas at the
    draft's coordinates (402 x 4385), like the other detail
@@ -1279,7 +1279,7 @@ body.menu-open .menu-btn span:nth-child(3){
 }
 .steps-hero-shade{position:absolute;inset:0;background:rgba(0,0,0,.1);}
 .steps-hero-title{
-  position:absolute;top:calc(284 * var(--u));left:50%;transform:translateX(-50%);
+  position:absolute;top:calc(360 * var(--u));left:50%;transform:translate(-50%,-50%);
   width:calc(256 * var(--u));text-align:center;color:#fff;font-weight:600;
 }
 .steps-hero-sub{font-size:calc(24 * var(--u));line-height:1;}
@@ -1316,7 +1316,8 @@ body.menu-open .menu-btn span:nth-child(3){
   width:calc(34 * var(--u));height:calc(34 * var(--u));border-radius:50%;
   background:var(--terra);color:#fff;
   display:flex;align-items:center;justify-content:center;
-  font-size:calc(18 * var(--u));font-weight:500;
+  font-size:calc(18 * var(--u));font-weight:500;line-height:1;
+  padding-bottom:calc(2 * var(--u));box-sizing:border-box;
 }
 .step-title{font-size:calc(16 * var(--u));font-weight:500;letter-spacing:calc(1.28 * var(--u));color:var(--terra);white-space:nowrap;}
 
@@ -1367,7 +1368,7 @@ body.menu-open .menu-btn span:nth-child(3){
 }
 .komyo-hero-shade{position:absolute;inset:0;background:rgba(0,0,0,.1);}
 .komyo-hero-title{
-  position:absolute;top:calc(284 * var(--u));left:50%;transform:translateX(-50%);
+  position:absolute;top:calc(360 * var(--u));left:50%;transform:translate(-50%,-50%);
   width:calc(192 * var(--u));text-align:center;color:#fff;font-weight:600;
 }
 .komyo-hero-sub{font-size:calc(24 * var(--u));line-height:1;}
@@ -1381,8 +1382,8 @@ body.menu-open .menu-btn span:nth-child(3){
 .komyo-lead-a{position:absolute;left:calc(93 * var(--u));}
 .komyo-lead-b{position:absolute;top:calc(31 * var(--u));left:calc(155 * var(--u));}
 .komyo-intro{
-  position:absolute;top:calc(1136 * var(--u));left:calc(20 * var(--u));
-  width:calc(362 * var(--u));color:#be7568;
+  position:absolute;top:calc(1136 * var(--u));left:calc(40 * var(--u));
+  width:calc(322 * var(--u));color:#be7568;
   font-size:calc(14 * var(--u));font-weight:400;line-height:1.7;letter-spacing:calc(1.12 * var(--u));
 }
 .komyo-intro .dropcap{font-size:calc(48 * var(--u));letter-spacing:calc(3.84 * var(--u));}
@@ -1436,7 +1437,7 @@ body.menu-open .menu-btn span:nth-child(3){
    bottom link's rendered text is 「光明灯」 (its layer name
    says よくある質問; the rendered text is followed, as
    before) and points to komyo.html. */
-.enmusubi{position:relative;height:calc(2796 * var(--u));}
+.enmusubi{position:relative;height:calc(3355 * var(--u));}
 .enmusubi-hero{
   position:absolute;top:0;left:0;
   width:calc(402 * var(--u));height:calc(900 * var(--u));
@@ -1448,7 +1449,7 @@ body.menu-open .menu-btn span:nth-child(3){
 }
 .enmusubi-hero-shade{position:absolute;inset:0;background:rgba(0,0,0,.1);}
 .enmusubi-hero-title{
-  position:absolute;top:calc(284 * var(--u));left:50%;transform:translateX(-50%);
+  position:absolute;top:calc(360 * var(--u));left:50%;transform:translate(-50%,-50%);
   width:calc(192 * var(--u));text-align:center;color:#fff;font-weight:600;
 }
 .enmusubi-hero-sub{font-size:calc(24 * var(--u));line-height:1;}
@@ -1460,20 +1461,20 @@ body.menu-open .menu-btn span:nth-child(3){
 .enmusubi-lead-a{position:absolute;left:calc(93 * var(--u));}
 .enmusubi-lead-b{position:absolute;top:calc(31 * var(--u));left:calc(155 * var(--u));}
 .enmusubi-intro{
-  position:absolute;top:calc(1134 * var(--u));left:calc(20 * var(--u));
-  width:calc(362 * var(--u));color:#be7568;
+  position:absolute;top:calc(1134 * var(--u));left:calc(40 * var(--u));
+  width:calc(322 * var(--u));color:#be7568;
   font-size:calc(14 * var(--u));font-weight:400;line-height:1.7;letter-spacing:calc(1.12 * var(--u));
 }
 .enmusubi-intro .dropcap{font-size:calc(48 * var(--u));}
 .enmusubi-links{
-  position:absolute;top:calc(1841 * var(--u));left:50%;transform:translateX(-50%);
+  position:absolute;top:calc(2400 * var(--u));left:50%;transform:translateX(-50%);
   display:flex;flex-direction:column;align-items:center;
 }
 .enmusubi-links a{
   font-size:calc(16 * var(--u));font-weight:600;color:var(--terra);
   text-decoration:underline;text-decoration-thickness:calc(1 * var(--u));text-underline-offset:calc(3 * var(--u));white-space:nowrap;
 }
-.enmusubi .footer{position:absolute;top:calc(1983 * var(--u));left:0;width:100%;margin-top:0;}
+.enmusubi .footer{position:absolute;top:calc(2542 * var(--u));left:0;width:100%;margin-top:0;}
 
 /* Annual events page (events.html): the Figma お知らせ
    draft (692:943) - the frame is named お知らせ but its hero
@@ -1509,7 +1510,7 @@ body.menu-open .menu-btn span:nth-child(3){
 }
 .events-hero-shade{position:absolute;inset:0;background:rgba(0,0,0,.1);}
 .events-hero-title{
-  position:absolute;top:calc(284 * var(--u));left:50%;transform:translateX(-50%);
+  position:absolute;top:calc(360 * var(--u));left:50%;transform:translate(-50%,-50%);
   text-align:center;color:#fff;font-size:calc(64 * var(--u));font-weight:600;line-height:1;white-space:nowrap;
 }
 /* The 982 offset clears the 900-tall hero; it is padding,
@@ -1595,7 +1596,7 @@ body.menu-open .menu-btn span:nth-child(3){
 }
 .faq-hero-shade{position:absolute;inset:0;background:rgba(0,0,0,.1);}
 .faq-hero-title{
-  position:absolute;top:calc(284 * var(--u));left:50%;transform:translateX(-50%);
+  position:absolute;top:calc(360 * var(--u));left:50%;transform:translate(-50%,-50%);
   width:calc(256 * var(--u));text-align:center;color:#fff;font-weight:600;
 }
 .faq-hero-sub{font-size:calc(24 * var(--u));line-height:1;}
@@ -1799,9 +1800,9 @@ body.menu-open .menu-btn span:nth-child(3){
      fluid-unit gaps in place (the user's "half-adjusted"
      report, 2026-12-05). */
   .tab .menu-list{margin:128px 48px 48px;width:auto;}
-  .tab .menu-group{margin-top:40px;}
-  .tab .menu-group.g3,.tab .menu-group.solo{margin-top:40px;}
-  .tab .menu-group.closed + .menu-group{margin-top:24px;}
+  .tab .menu-group{margin-top:28px;}
+  .tab .menu-group.g3,.tab .menu-group.solo{margin-top:28px;}
+  .tab .menu-group.closed + .menu-group{margin-top:18px;}
   .tab .menu-group h3{font-size:27px;}
   .tab .menu-links{margin-top:20px;margin-left:20px;}
   .tab .menu-group:first-child .menu-links{margin-top:28px;}
@@ -1926,12 +1927,12 @@ body.menu-open .menu-btn span:nth-child(3){
      flow, at fixed sizes. The footer leaves the canvas
      and takes the shared tablet footer above. */
   .about{height:auto;}
-  .about-hero{position:relative;width:100%;height:68vh;}
+  .about-hero{position:relative;width:100%;height:auto;aspect-ratio:1/1;}
   .about-hero img{left:0;width:100%;height:100%;object-fit:cover;}
-  .about-hero-title{top:calc(68vh * 284 / 900);width:auto;}
+  .about-hero-title{top:50%;transform:translate(-50%,-50%);width:auto;}
   .about-hero-sub{font-size:26px;}
   .about-hero-main{font-size:84px;margin-top:10px;}
-  .about-scroll{top:calc(68vh - 118px);left:auto;right:36px;width:19px;height:70px;}
+  .about-scroll{top:calc(100vw - 118px);left:auto;right:36px;width:19px;height:70px;}
   .about-scroll-arrow{left:5px;width:70px;}
   .about-scroll-text{top:29px;left:13px;font-size:14px;letter-spacing:.56px;}
   .about-welcome{
@@ -1986,9 +1987,9 @@ body.menu-open .menu-btn span:nth-child(3){
 
   /* Access */
   .access{height:auto;}
-  .access-hero{position:relative;width:100%;height:68vh;}
+  .access-hero{position:relative;width:100%;height:auto;aspect-ratio:1/1;}
   .access-hero img{left:0;top:0;width:100%;height:100%;object-fit:cover;}
-  .access-hero-title{top:calc(68vh * 284 / 900);width:auto;}
+  .access-hero-title{top:50%;transform:translate(-50%,-50%);width:auto;}
   .access-hero-sub{font-size:26px;}
   .access-hero-main{font-size:84px;margin-top:10px;}
   .access-lead{position:static;transform:none;width:auto;max-width:680px;margin:76px auto 0;font-size:19px;line-height:1.8;}
@@ -2018,9 +2019,9 @@ body.menu-open .menu-btn span:nth-child(3){
 
   /* Grounds */
   .grounds{height:auto;}
-  .grounds-hero{position:relative;width:100%;height:68vh;}
+  .grounds-hero{position:relative;width:100%;height:auto;aspect-ratio:1/1;}
   .grounds-hero img{left:0;top:0;width:100%;height:100%;object-fit:cover;}
-  .grounds-hero-title{top:calc(68vh * 284 / 900);width:auto;}
+  .grounds-hero-title{top:50%;transform:translate(-50%,-50%);width:auto;}
   .grounds-hero-sub{font-size:26px;}
   .grounds-hero-main{font-size:84px;margin-top:10px;}
   .grounds-lead{position:static;transform:none;width:auto;max-width:680px;margin:76px auto 0;font-size:19px;line-height:1.8;}
@@ -2035,9 +2036,9 @@ body.menu-open .menu-btn span:nth-child(3){
 
   /* Steps */
   .steps{height:auto;}
-  .steps-hero{position:relative;width:100%;height:68vh;}
+  .steps-hero{position:relative;width:100%;height:auto;aspect-ratio:1/1;}
   .steps-hero img{left:0;top:0;width:100%;height:100%;object-fit:cover;}
-  .steps-hero-title{top:calc(68vh * 284 / 900);width:auto;}
+  .steps-hero-title{top:50%;transform:translate(-50%,-50%);width:auto;}
   .steps-hero-sub{font-size:26px;}
   .steps-hero-main{font-size:84px;margin-top:10px;}
   .steps-lead{position:static;transform:none;width:auto;margin:76px auto 0;font-size:19px;line-height:1.8;}
@@ -2053,9 +2054,9 @@ body.menu-open .menu-btn span:nth-child(3){
 
   /* Komyo */
   .komyo{height:auto;}
-  .komyo-hero{position:relative;width:100%;height:68vh;}
+  .komyo-hero{position:relative;width:100%;height:auto;aspect-ratio:1/1;}
   .komyo-hero img{left:0;top:0;width:100%;height:100%;object-fit:cover;}
-  .komyo-hero-title{top:calc(68vh * 284 / 900);width:auto;}
+  .komyo-hero-title{top:50%;transform:translate(-50%,-50%);width:auto;}
   .komyo-hero-sub{font-size:26px;}
   .komyo-hero-main{font-size:84px;margin-top:10px;}
   /* The staggered lead becomes two flow lines, the
@@ -2085,9 +2086,9 @@ body.menu-open .menu-btn span:nth-child(3){
      flow - a void of the phone's size would read as a
      defect at this scale. */
   .enmusubi{height:auto;}
-  .enmusubi-hero{position:relative;width:100%;height:68vh;}
+  .enmusubi-hero{position:relative;width:100%;height:auto;aspect-ratio:1/1;}
   .enmusubi-hero img{left:0;top:0;width:100%;height:100%;object-fit:cover;}
-  .enmusubi-hero-title{top:calc(68vh * 284 / 900);width:auto;}
+  .enmusubi-hero-title{top:50%;transform:translate(-50%,-50%);width:auto;}
   .enmusubi-hero-sub{font-size:26px;}
   .enmusubi-hero-main{font-size:84px;margin-top:10px;}
   .enmusubi-lead{position:static;width:auto;max-width:680px;margin:76px auto 0;font-size:19px;}
@@ -2103,9 +2104,9 @@ body.menu-open .menu-btn span:nth-child(3){
      absolute frame, the body keeps its flow under a
      fixed top padding, and the list and note blocks take
      the reading column). */
-  .events-hero{position:relative;width:100%;height:68vh;}
+  .events-hero{position:relative;width:100%;height:auto;aspect-ratio:1/1;}
   .events-hero img{left:0;top:0;width:100%;height:100%;object-fit:cover;}
-  .events-hero-title{top:calc(68vh * 284 / 900);font-size:84px;}
+  .events-hero-title{top:50%;transform:translate(-50%,-50%);font-size:84px;}
   .events-body{padding-top:76px;}
   .events-lead{font-size:19px;line-height:1.8;}
   .events-list{max-width:680px;margin:72px auto 0;}
@@ -2125,9 +2126,9 @@ body.menu-open .menu-btn span:nth-child(3){
      the reading column; the grid unfold mechanism is
      untouched, only its sizes are capped). */
   .faq{padding-top:0;}
-  .faq-hero{position:relative;width:100%;height:68vh;}
+  .faq-hero{position:relative;width:100%;height:auto;aspect-ratio:1/1;}
   .faq-hero img{left:0;top:0;width:100%;height:100%;object-fit:cover;}
-  .faq-hero-title{top:calc(68vh * 284 / 900);width:auto;}
+  .faq-hero-title{top:50%;transform:translate(-50%,-50%);width:auto;}
   .faq-hero-sub{font-size:26px;}
   .faq-hero-main{font-size:84px;margin-top:10px;}
   .faq-intro{position:static;transform:none;width:auto;max-width:680px;margin:76px auto 0;font-size:19px;line-height:1.8;}
@@ -2155,12 +2156,12 @@ body.menu-open .menu-btn span:nth-child(3){
      stack with margins; the floor bodies' grid unfold
      already flows, so the openings compose as before. */
   .gods{height:auto;}
-  .gods-hero{position:relative;width:100%;height:68vh;}
+  .gods-hero{position:relative;width:100%;height:auto;aspect-ratio:1/1;}
   .gods-hero img{left:0;top:0;width:100%;height:100%;object-fit:cover;}
-  .gods-hero-title{top:calc(68vh * 284 / 900);width:auto;}
+  .gods-hero-title{top:50%;transform:translate(-50%,-50%);width:auto;}
   .gods-hero-sub{font-size:26px;}
   .gods-hero-main{font-size:84px;margin-top:10px;}
-  .gods-scroll{top:calc(68vh - 118px);left:auto;right:36px;width:19px;height:70px;}
+  .gods-scroll{top:calc(100vw - 118px);left:auto;right:36px;width:19px;height:70px;}
   .gods-scroll-arrow{left:5px;width:70px;}
   .gods-scroll-text{top:29px;left:13px;font-size:14px;letter-spacing:.56px;}
   .gods-lead{margin-top:76px;text-align:center;}
@@ -2257,9 +2258,9 @@ body.menu-open .menu-btn span:nth-child(3){
   .tab .fgroup a{font-size:14px;}
   .tab .footer-copy{font-size:11.5px;}
   .tab .menu-list{margin:112px 40px 48px;width:auto;}
-  .tab .menu-group{margin-top:34px;}
-  .tab .menu-group.g3,.tab .menu-group.solo{margin-top:34px;}
-  .tab .menu-group.closed + .menu-group{margin-top:20px;}
+  .tab .menu-group{margin-top:24px;}
+  .tab .menu-group.g3,.tab .menu-group.solo{margin-top:24px;}
+  .tab .menu-group.closed + .menu-group{margin-top:16px;}
   .home .card-center-text{font-size:16px;}
   .home .card-d .card-center-text{font-size:15px;}
   .home .card .text-link{font-size:16px;}
@@ -2953,7 +2954,7 @@ body.menu-open .menu-btn span:nth-child(3){
 
   /* About */
   .about-welcome{max-width:480px;margin-top:88px;font-size:17px;letter-spacing:1.36px;}
-  .about-intro{max-width:720px;margin-top:64px;font-size:14px;line-height:1.75;letter-spacing:1.12px;}
+  .about-intro{max-width:620px;margin-top:64px;font-size:14px;line-height:1.75;letter-spacing:1.12px;}
   .about-intro .dropcap{font-size:48px;}
   .about-img-full{max-width:720px;margin-top:80px;}
   .about-greeting{max-width:720px;margin-top:80px;font-size:14px;line-height:1.75;letter-spacing:1.12px;}
@@ -2985,7 +2986,7 @@ body.menu-open .menu-btn span:nth-child(3){
 
   /* Grounds */
   .grounds-lead{max-width:720px;margin-top:88px;font-size:17px;}
-  .grounds-intro{max-width:720px;margin-top:64px;font-size:14px;line-height:1.75;}
+  .grounds-intro{max-width:620px;margin-top:64px;font-size:14px;line-height:1.75;}
   .grounds-intro .dropcap{font-size:48px;}
   .grounds-photo{width:480px;height:auto;aspect-ratio:1/1;margin-top:80px;}
   /* The first photo sits closer to the intro text
@@ -3005,7 +3006,7 @@ body.menu-open .menu-btn span:nth-child(3){
 
   /* Komyo */
   .komyo-lead{max-width:720px;margin-top:88px;font-size:17px;}
-  .komyo-intro{max-width:720px;margin-top:64px;font-size:14px;line-height:1.75;}
+  .komyo-intro{max-width:620px;margin-top:64px;font-size:14px;line-height:1.75;}
   .komyo-intro .dropcap{font-size:48px;}
   .komyo-photo{width:480px;height:auto;aspect-ratio:1/1;margin-top:80px;}
   .komyo-story{max-width:720px;margin-top:80px;font-size:14px;line-height:1.75;}
@@ -3015,7 +3016,7 @@ body.menu-open .menu-btn span:nth-child(3){
 
   /* Enmusubi */
   .enmusubi-lead{max-width:720px;margin-top:88px;font-size:17px;}
-  .enmusubi-intro{max-width:720px;margin-top:64px;font-size:14px;line-height:1.75;}
+  .enmusubi-intro{max-width:620px;margin-top:64px;font-size:14px;line-height:1.75;}
   .enmusubi-intro .dropcap{font-size:48px;}
 
   /* Events */
@@ -3039,7 +3040,7 @@ body.menu-open .menu-btn span:nth-child(3){
   /* Gods */
   .gods-lead{margin-top:88px;}
   .gods-lead span{font-size:17px;}
-  .gods-intro{max-width:720px;margin-top:64px;font-size:14px;line-height:1.75;}
+  .gods-intro{max-width:620px;margin-top:64px;font-size:14px;line-height:1.75;}
   .gods-intro .dropcap{font-size:48px;}
   .gods-floor-top{max-width:760px;margin-top:80px;}
   .gods-floor-name{font-size:16px;}
@@ -3312,7 +3313,10 @@ body.menu-open .menu-btn span:nth-child(3){
 }
 .lang-switch .lang-sep{margin:0 .7em;opacity:.6;}
 html[data-lang="zh-TW"] .lang-switch .lang-zh{color:var(--cream);font-weight:600;}
-html:not([data-lang="zh-TW"]) .lang-switch .lang-ja{color:var(--cream);font-weight:600;}
+html[data-lang="ja"] .lang-switch .lang-ja,
+html:not([data-lang]) .lang-switch .lang-ja{color:var(--cream);font-weight:600;}
+html[data-lang="en"] .lang-switch .lang-en{color:var(--cream);font-weight:600;}
+html[data-lang="ko"] .lang-switch .lang-ko{color:var(--cream);font-weight:600;}
 
 /* Traditional Chinese homepage panels (phone trial,
    2026-12-14): hidden unless zh-TW is active on a phone,
@@ -3412,8 +3416,8 @@ html[data-lang="zh-TW"] body{
      detail footers absolutely on the design canvas, and
      those offsets must not follow the footer here. */
   .tab .footer{position:relative;top:auto;left:auto;width:auto;}
-  .tab .lang-switch{
-    position:absolute;margin:0;
+  .tab .footer .lang-switch{
+    position:absolute;margin:0;font-size:12px;
     right:calc((100% - min(1280px, 100% - 96px)) / 2);
     bottom:12px;
   }
@@ -3433,4 +3437,382 @@ html[data-lang="zh-TW"] body{
   html[data-lang="zh-TW"] .gods-lead-1{left:calc(165.5 * var(--u));}
   html[data-lang="zh-TW"] .gods-lead-2{left:calc(236 * var(--u));}
   html[data-lang="zh-TW"] .faq-intro{top:calc(995 * var(--u));}
+}
+
+/* zh 03 grounds panel photo zoomed a little
+   (the user, 2026-12-16), like the access panel. */
+.zh-panel-grounds img{transform:scale(1.2) translateX(-0.75%);}
+
+/* Second language switch under the opened menu
+   (the user, 2026-12-16): terra on the menu's cream
+   ground instead of the footer's cream on red. */
+.lang-switch-menu{color:#d89c90;margin-top:calc(22 * var(--u));margin-bottom:0;}
+html[data-lang="zh-TW"] .lang-switch-menu .lang-zh{color:var(--terra);}
+html[data-lang="ja"] .lang-switch-menu .lang-ja,
+html:not([data-lang]) .lang-switch-menu .lang-ja{color:var(--terra);}
+html[data-lang="en"] .lang-switch-menu .lang-en{color:var(--terra);}
+html[data-lang="ko"] .lang-switch-menu .lang-ko{color:var(--terra);}
+@media (min-width:600px){
+  .lang-switch-menu{font-size:13px;margin-top:22px;}
+}
+
+@media (max-width:599px){.menu-overlay .menu-sns{margin-bottom:0;}}
+
+/* Tablet menu: a closed group's link block must not keep
+   its top margin (the first group's 28px outranked the
+   closed rule and left a big gap under the first heading
+   - the user's report, 2026-12-16). */
+@media (min-width:600px) and (min-height:600px){
+  .tab .menu-group.closed .menu-links{margin-top:0;}
+}
+
+/* Enmusubi flow (2026-12-16): the eight steps from the
+   temple's own site (maso.jp), set as a numbered list
+   under the intro. Phone: absolute block on the canvas;
+   tablet/desktop: reading column. */
+.enmusubi-flow{
+  position:absolute;top:calc(1300 * var(--u));left:calc(40 * var(--u));
+  width:calc(322 * var(--u));color:#be7568;
+}
+.enmusubi-flow-h{
+  font-size:calc(16 * var(--u));font-weight:600;line-height:1.7;
+  letter-spacing:calc(1.28 * var(--u));text-align:center;
+}
+.enmusubi-steps{list-style:none;margin:calc(36 * var(--u)) 0 0;padding:0;}
+.enmusubi-steps li{
+  display:flex;gap:calc(16 * var(--u));
+  padding:calc(20 * var(--u)) 0;
+  border-top:1px solid rgba(201,116,100,.4);
+}
+.enmusubi-steps li:last-child{border-bottom:1px solid rgba(201,116,100,.4);}
+.enmusubi-step-num{
+  flex:none;width:calc(24 * var(--u));height:calc(24 * var(--u));
+  border:1px solid #be7568;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:calc(13 * var(--u));line-height:1;
+}
+.enmusubi-steps p{
+  margin:0;font-size:calc(14 * var(--u));font-weight:400;
+  line-height:1.7;letter-spacing:calc(1.12 * var(--u));
+}
+@media (min-width:600px) and (min-height:600px){
+  .enmusubi-flow{position:static;width:auto;max-width:680px;margin:72px auto 0;}
+  .enmusubi-flow-h{font-size:19px;letter-spacing:1.52px;}
+  .enmusubi-steps{margin-top:40px;}
+  .enmusubi-steps li{gap:20px;padding:24px 0;}
+  .enmusubi-step-num{width:28px;height:28px;font-size:15px;}
+  .enmusubi-steps p{font-size:16px;line-height:1.8;letter-spacing:1.28px;}
+  .enmusubi-links{margin-top:88px;}
+}
+@media (min-width:900px) and (min-height:600px) and (hover:hover) and (pointer:fine){
+  .enmusubi-flow{max-width:620px;margin-top:64px;}
+  .enmusubi-flow-h{font-size:18px;}
+  .enmusubi-steps p{font-size:14px;line-height:1.75;}
+}
+
+/* English edition layout adjustments (the user,
+   2026-12-16): English runs longer, so a few nowrap
+   titles wrap or step down, and the tablet footer
+   groups may wrap instead of overflowing. */
+html:is([data-lang="en"],[data-lang="ko"],[data-lang="my"]) .step-title{white-space:normal;}
+html:is([data-lang="en"],[data-lang="ko"],[data-lang="my"]) .access-train-name,
+html:is([data-lang="en"],[data-lang="ko"],[data-lang="my"]) .access-train-station{white-space:normal;}
+@media (max-width:599px){
+  html:is([data-lang="en"],[data-lang="ko"],[data-lang="my"]) .events-hero-title{font-size:calc(44 * var(--u));}
+  html:is([data-lang="en"],[data-lang="ko"],[data-lang="my"]) .step-title{font-size:calc(15 * var(--u));}
+}
+@media (min-width:600px) and (max-width:899px) and (min-height:600px){
+  html:is([data-lang="en"],[data-lang="ko"],[data-lang="my"]) .footer-list{flex-wrap:wrap;row-gap:32px;}
+}
+@media (max-width:599px){
+  html:is([data-lang="en"],[data-lang="ko"],[data-lang="my"]) .god-name{font-size:calc(30 * var(--u));line-height:1.15;}
+  html:is([data-lang="en"],[data-lang="ko"],[data-lang="my"]) .jg-name{font-size:calc(28 * var(--u));line-height:1.15;}
+}
+
+/* English detail-page heroes (the user, 2026-12-16):
+   English titles are far longer than the kanji ones,
+   so they wrap and step down instead of overflowing
+   the hero. */
+html:is([data-lang="en"],[data-lang="ko"],[data-lang="my"]) .about-hero-main,
+html:is([data-lang="en"],[data-lang="ko"],[data-lang="my"]) .gods-hero-main,
+html:is([data-lang="en"],[data-lang="ko"],[data-lang="my"]) .access-hero-main,
+html:is([data-lang="en"],[data-lang="ko"],[data-lang="my"]) .grounds-hero-main,
+html:is([data-lang="en"],[data-lang="ko"],[data-lang="my"]) .steps-hero-main,
+html:is([data-lang="en"],[data-lang="ko"],[data-lang="my"]) .komyo-hero-main,
+html:is([data-lang="en"],[data-lang="ko"],[data-lang="my"]) .enmusubi-hero-main,
+html:is([data-lang="en"],[data-lang="ko"],[data-lang="my"]) .faq-hero-main,
+html:is([data-lang="en"],[data-lang="ko"],[data-lang="my"]) .events-hero-title{
+  white-space:normal;line-height:1.15;
+  max-width:92vw;margin-left:auto;margin-right:auto;
+}
+@media (max-width:599px){
+  html:is([data-lang="en"],[data-lang="ko"],[data-lang="my"]) .about-hero-main,
+  html:is([data-lang="en"],[data-lang="ko"],[data-lang="my"]) .gods-hero-main,
+  html:is([data-lang="en"],[data-lang="ko"],[data-lang="my"]) .access-hero-main,
+  html:is([data-lang="en"],[data-lang="ko"],[data-lang="my"]) .grounds-hero-main,
+  html:is([data-lang="en"],[data-lang="ko"],[data-lang="my"]) .steps-hero-main,
+  html:is([data-lang="en"],[data-lang="ko"],[data-lang="my"]) .komyo-hero-main,
+  html:is([data-lang="en"],[data-lang="ko"],[data-lang="my"]) .enmusubi-hero-main,
+  html:is([data-lang="en"],[data-lang="ko"],[data-lang="my"]) .faq-hero-main{font-size:calc(42 * var(--u));}
+}
+@media (min-width:600px) and (min-height:600px){
+  html:is([data-lang="en"],[data-lang="ko"],[data-lang="my"]) .about-hero-main,
+  html:is([data-lang="en"],[data-lang="ko"],[data-lang="my"]) .gods-hero-main,
+  html:is([data-lang="en"],[data-lang="ko"],[data-lang="my"]) .access-hero-main,
+  html:is([data-lang="en"],[data-lang="ko"],[data-lang="my"]) .grounds-hero-main,
+  html:is([data-lang="en"],[data-lang="ko"],[data-lang="my"]) .steps-hero-main,
+  html:is([data-lang="en"],[data-lang="ko"],[data-lang="my"]) .komyo-hero-main,
+  html:is([data-lang="en"],[data-lang="ko"],[data-lang="my"]) .enmusubi-hero-main,
+  html:is([data-lang="en"],[data-lang="ko"],[data-lang="my"]) .faq-hero-main{font-size:52px;max-width:88vw;}
+}
+@media (min-width:900px) and (min-height:600px) and (hover:hover) and (pointer:fine){
+  html:is([data-lang="en"],[data-lang="ko"],[data-lang="my"]) .about-hero-main,
+  html:is([data-lang="en"],[data-lang="ko"],[data-lang="my"]) .gods-hero-main,
+  html:is([data-lang="en"],[data-lang="ko"],[data-lang="my"]) .access-hero-main,
+  html:is([data-lang="en"],[data-lang="ko"],[data-lang="my"]) .grounds-hero-main,
+  html:is([data-lang="en"],[data-lang="ko"],[data-lang="my"]) .steps-hero-main,
+  html:is([data-lang="en"],[data-lang="ko"],[data-lang="my"]) .komyo-hero-main,
+  html:is([data-lang="en"],[data-lang="ko"],[data-lang="my"]) .enmusubi-hero-main,
+  html:is([data-lang="en"],[data-lang="ko"],[data-lang="my"]) .faq-hero-main{font-size:44px;max-width:44vw;}
+}
+@media (max-width:599px){
+  /* English section titles: one line each, stepped
+     down so the two-line stagger matches the Japanese
+     composition instead of wrapping mid-phrase. */
+  html:is([data-lang="en"],[data-lang="ko"],[data-lang="my"]) .section-title{font-size:calc(29 * var(--u));}
+  html:is([data-lang="en"],[data-lang="ko"],[data-lang="my"]) .section-title span{white-space:nowrap;}
+}
+/* English KV lead: the wide tracking suits kanji,
+   not Latin - tighten it in English at every size. */
+html:is([data-lang="en"],[data-lang="ko"],[data-lang="my"]) .card-a-lead{letter-spacing:.06em;padding-left:.06em;}
+
+/* English tracking audit (the user, 2026-12-16): the
+   site's ~0.08em letter-spacing is tuned for kanji;
+   Latin text wants near-normal spacing. One scoped
+   override for the English edition, logo excluded so
+   the kanji title keeps its design spacing. */
+html:is([data-lang="en"],[data-lang="ko"],[data-lang="my"]) body *:not(.logo):not(.scroll-text){
+  letter-spacing:.01em !important;
+}
+html:is([data-lang="en"],[data-lang="ko"],[data-lang="my"]) .card-a-lead{letter-spacing:.06em !important;}
+html:is([data-lang="en"],[data-lang="ko"],[data-lang="my"]) .about-main-name{display:none;}
+@media (max-width:599px){
+  html:is([data-lang="en"],[data-lang="ko"],[data-lang="my"]) .god-catch{font-size:calc(12.5 * var(--u));}
+  html:is([data-lang="en"],[data-lang="ko"],[data-lang="my"]) .god-name{font-size:calc(28 * var(--u));}
+}
+@media (max-width:599px){
+  /* English long lines wrap instead of running off
+     the screen; sizes step down so wrapped heads
+     still clear the photo below. */
+  html:is([data-lang="en"],[data-lang="ko"],[data-lang="my"]) .f3-head,
+  html:is([data-lang="en"],[data-lang="ko"],[data-lang="my"]) .f4-head,
+  html:is([data-lang="en"],[data-lang="ko"],[data-lang="my"]) .tg-head,
+  html:is([data-lang="en"],[data-lang="ko"],[data-lang="my"]) .jg-head,
+  html:is([data-lang="en"],[data-lang="ko"],[data-lang="my"]) .god-head{white-space:normal;}
+  html:is([data-lang="en"],[data-lang="ko"],[data-lang="my"]) .god-catch{font-size:calc(11.5 * var(--u));line-height:1.5;}
+  html:is([data-lang="en"],[data-lang="ko"],[data-lang="my"]) .god-name{font-size:calc(26 * var(--u));}
+  html:is([data-lang="en"],[data-lang="ko"],[data-lang="my"]) .jg-name{font-size:calc(26 * var(--u));}
+  html:is([data-lang="en"],[data-lang="ko"],[data-lang="my"]) .gfloor-texts{width:calc(280 * var(--u));}
+  html:is([data-lang="en"],[data-lang="ko"],[data-lang="my"]) .gfloor-rname,
+  html:is([data-lang="en"],[data-lang="ko"],[data-lang="my"]) .gfloor-rsub{white-space:normal;}
+}
+
+@media (max-width:599px){
+  /* English gods page flows like the tablet tier
+     (the user, 2026-12-16): English text is too long
+     for the phone canvas's fixed slots, so entries
+     stack with margins and every accordion composes
+     by flow instead of shift variables. */
+  html:is([data-lang="en"],[data-lang="ko"],[data-lang="my"]) .gods{height:auto;padding-top:calc(900 * var(--u));}
+  html:is([data-lang="en"],[data-lang="ko"],[data-lang="my"]) .gods-lead{margin-top:calc(76 * var(--u));text-align:center;}
+  html:is([data-lang="en"],[data-lang="ko"],[data-lang="my"]) .gods-lead span{position:static;transform:none;display:block;white-space:normal;}
+  html:is([data-lang="en"],[data-lang="ko"],[data-lang="my"]) .gods-lead-2{margin-top:calc(4 * var(--u));margin-left:calc(64 * var(--u));}
+  html:is([data-lang="en"],[data-lang="ko"],[data-lang="my"]) .gods-intro{position:static;width:auto;margin:calc(56 * var(--u)) calc(40 * var(--u)) 0;}
+  html:is([data-lang="en"],[data-lang="ko"],[data-lang="my"]) .gods-floor-top{position:relative;top:auto;left:auto;display:block;width:calc(100% - 40 * var(--u));height:calc(60 * var(--u));margin:calc(64 * var(--u)) calc(20 * var(--u)) 0;}
+  html:is([data-lang="en"],[data-lang="ko"],[data-lang="my"]) .gods-floor-line{width:100%;}
+  html:is([data-lang="en"],[data-lang="ko"],[data-lang="my"]) .gods-floor-chev{left:auto;right:calc(15 * var(--u));}
+  html:is([data-lang="en"],[data-lang="ko"],[data-lang="my"]) .gods-list{position:static;height:auto;overflow:visible;pointer-events:auto;display:grid;grid-template-rows:1fr;transition:grid-template-rows .9s cubic-bezier(.65,0,.35,1);}
+  html:is([data-lang="en"],[data-lang="ko"],[data-lang="my"]) .gods-list-in{overflow:hidden;min-height:0;}
+  html:is([data-lang="en"],[data-lang="ko"],[data-lang="my"]) .gods.list-closed .gods-list{grid-template-rows:0fr;height:auto;}
+  html:is([data-lang="en"],[data-lang="ko"],[data-lang="my"]) .god-head{position:static;width:auto;margin:calc(72 * var(--u)) calc(40 * var(--u)) 0;}
+  html:is([data-lang="en"],[data-lang="ko"],[data-lang="my"]) .gh1{margin-top:calc(48 * var(--u));}
+  html:is([data-lang="en"],[data-lang="ko"],[data-lang="my"]) .god-photo{position:static;display:block;width:calc(322 * var(--u));height:calc(322 * var(--u));margin:calc(20 * var(--u)) auto 0;}
+  html:is([data-lang="en"],[data-lang="ko"],[data-lang="my"]) .god-desc{position:static;width:auto;margin:calc(24 * var(--u)) calc(40 * var(--u)) 0;}
+  html:is([data-lang="en"],[data-lang="ko"],[data-lang="my"]) .god-tag{position:static;display:block;margin:calc(20 * var(--u)) calc(40 * var(--u)) 0;white-space:normal;}
+  html:is([data-lang="en"],[data-lang="ko"],[data-lang="my"]) .gods-floors{position:static;width:auto;margin:calc(64 * var(--u)) calc(20 * var(--u)) 0;transform:none;}
+  html:is([data-lang="en"],[data-lang="ko"],[data-lang="my"]) .gfloor-line{width:100%;}
+  html:is([data-lang="en"],[data-lang="ko"],[data-lang="my"]) .gfloor-chev{left:auto;right:calc(15 * var(--u));}
+  html:is([data-lang="en"],[data-lang="ko"],[data-lang="my"]) .f3-area,html:is([data-lang="en"],[data-lang="ko"],[data-lang="my"]) .f4-area,
+  html:is([data-lang="en"],[data-lang="ko"],[data-lang="my"]) .tg-area,html:is([data-lang="en"],[data-lang="ko"],[data-lang="my"]) .jg-area{position:static;width:auto;height:auto;padding-bottom:calc(56 * var(--u));}
+  html:is([data-lang="en"],[data-lang="ko"],[data-lang="my"]) .f3-head,html:is([data-lang="en"],[data-lang="ko"],[data-lang="my"]) .f4-head,
+  html:is([data-lang="en"],[data-lang="ko"],[data-lang="my"]) .tg-head,html:is([data-lang="en"],[data-lang="ko"],[data-lang="my"]) .jg-head{position:static;width:auto;margin:calc(56 * var(--u)) calc(20 * var(--u)) 0;}
+  html:is([data-lang="en"],[data-lang="ko"],[data-lang="my"]) .f3-photo,html:is([data-lang="en"],[data-lang="ko"],[data-lang="my"]) .f4-photo,
+  html:is([data-lang="en"],[data-lang="ko"],[data-lang="my"]) .tg-photo,html:is([data-lang="en"],[data-lang="ko"],[data-lang="my"]) .jg-photo{position:static;display:block;width:calc(322 * var(--u));height:calc(322 * var(--u));margin:calc(20 * var(--u)) auto 0;}
+  html:is([data-lang="en"],[data-lang="ko"],[data-lang="my"]) .f3-desc,html:is([data-lang="en"],[data-lang="ko"],[data-lang="my"]) .f4-desc,
+  html:is([data-lang="en"],[data-lang="ko"],[data-lang="my"]) .tg-desc,html:is([data-lang="en"],[data-lang="ko"],[data-lang="my"]) .jg-desc{position:static;width:auto;margin:calc(20 * var(--u)) calc(20 * var(--u)) 0;}
+  html:is([data-lang="en"],[data-lang="ko"],[data-lang="my"]) .gods-links{position:static;transform:none;margin-top:calc(72 * var(--u));}
+  html:is([data-lang="en"],[data-lang="ko"],[data-lang="my"]) .gods .footer{position:static;transform:none;margin-top:calc(80 * var(--u));}
+}
+@media (max-width:599px){
+  html:is([data-lang="en"],[data-lang="ko"],[data-lang="my"]) .gods-floor-name{width:calc(290 * var(--u));white-space:normal;}
+}
+@media (max-width:599px){
+  html:is([data-lang="en"],[data-lang="ko"],[data-lang="my"]) .gods.list-closed .gods-floors{transform:none;}
+  html:is([data-lang="en"],[data-lang="ko"],[data-lang="my"]) .gods-floor-top{box-shadow:inset 0 1px 0 rgba(201,116,100,.4);}
+  html:is([data-lang="en"],[data-lang="ko"],[data-lang="my"]) .gods-floor-line{display:none;}
+}
+@media (max-width:599px){
+  html:is([data-lang="en"],[data-lang="ko"],[data-lang="my"]) .gods.list-closed .gods-floors{margin-top:0;}
+}
+@media (max-width:599px){
+  /* Match the 2F row to the other floor rows. */
+  html:is([data-lang="en"],[data-lang="ko"],[data-lang="my"]) .gods-floor-name{top:calc(15 * var(--u));font-size:calc(15 * var(--u));line-height:1.2;}
+}
+
+@media (max-width:599px){
+  /* English access page flows (the user, 2026-12-16):
+     long lines wrap and sections stack with margins
+     instead of the canvas's fixed slots. */
+  html:is([data-lang="en"],[data-lang="ko"],[data-lang="my"]) .access{height:auto;padding-top:calc(900 * var(--u));}
+  html:is([data-lang="en"],[data-lang="ko"],[data-lang="my"]) .access-lead{position:static;transform:none;width:auto;white-space:normal;margin:calc(72 * var(--u)) calc(40 * var(--u)) 0;text-align:center;}
+  html:is([data-lang="en"],[data-lang="ko"],[data-lang="my"]) .access-map{position:static;width:calc(322 * var(--u));height:calc(322 * var(--u));margin:calc(56 * var(--u)) auto 0;}
+  html:is([data-lang="en"],[data-lang="ko"],[data-lang="my"]) .access-address{position:static;margin:calc(16 * var(--u)) calc(40 * var(--u)) 0;white-space:normal;}
+  html:is([data-lang="en"],[data-lang="ko"],[data-lang="my"]) .access-map-btn{position:static;margin:calc(20 * var(--u)) auto 0;}
+  html:is([data-lang="en"],[data-lang="ko"],[data-lang="my"]) .access-line{position:static;display:block;margin:calc(56 * var(--u)) 0 0 calc(40 * var(--u));}
+  html:is([data-lang="en"],[data-lang="ko"],[data-lang="my"]) .access-h{position:static;margin:calc(40 * var(--u)) calc(40 * var(--u)) 0;white-space:normal;}
+  html:is([data-lang="en"],[data-lang="ko"],[data-lang="my"]) .access-hours-body,
+  html:is([data-lang="en"],[data-lang="ko"],[data-lang="my"]) .access-trains,
+  html:is([data-lang="en"],[data-lang="ko"],[data-lang="my"]) .access-car-lead,
+  html:is([data-lang="en"],[data-lang="ko"],[data-lang="my"]) .access-car-body{position:static;width:auto;margin:calc(24 * var(--u)) calc(40 * var(--u)) 0;}
+  html:is([data-lang="en"],[data-lang="ko"],[data-lang="my"]) .access-train-station{white-space:normal;}
+  html:is([data-lang="en"],[data-lang="ko"],[data-lang="my"]) .access-links{position:static;transform:none;margin-top:calc(72 * var(--u));}
+  html:is([data-lang="en"],[data-lang="ko"],[data-lang="my"]) .access .footer{position:static;margin-top:calc(80 * var(--u));}
+}
+
+@media (max-width:599px){
+  /* English komyo page flows like the Japanese
+     composition (the user, 2026-12-16). */
+  html:is([data-lang="en"],[data-lang="ko"],[data-lang="my"]) .komyo{height:auto;padding-top:calc(900 * var(--u));}
+  html:is([data-lang="en"],[data-lang="ko"],[data-lang="my"]) .komyo-lead{position:static;margin-top:calc(76 * var(--u));text-align:center;}
+  html:is([data-lang="en"],[data-lang="ko"],[data-lang="my"]) .komyo-lead-a,html:is([data-lang="en"],[data-lang="ko"],[data-lang="my"]) .komyo-lead-b{position:static;}
+  html:is([data-lang="en"],[data-lang="ko"],[data-lang="my"]) .komyo-lead-b{margin-top:calc(4 * var(--u));margin-left:calc(72 * var(--u));}
+  html:is([data-lang="en"],[data-lang="ko"],[data-lang="my"]) .komyo-intro{position:static;width:auto;margin:calc(56 * var(--u)) calc(40 * var(--u)) 0;}
+  html:is([data-lang="en"],[data-lang="ko"],[data-lang="my"]) .komyo-photo{position:static;display:block;margin:calc(48 * var(--u)) auto 0;}
+  html:is([data-lang="en"],[data-lang="ko"],[data-lang="my"]) .komyo-story{position:static;width:auto;margin:calc(48 * var(--u)) calc(40 * var(--u)) 0;}
+  html:is([data-lang="en"],[data-lang="ko"],[data-lang="my"]) .komyo-line{position:static;display:block;margin:calc(56 * var(--u)) 0 0 calc(40 * var(--u));}
+  html:is([data-lang="en"],[data-lang="ko"],[data-lang="my"]) .komyo-sec{position:static;width:auto;margin:calc(40 * var(--u)) calc(40 * var(--u)) 0;}
+  html:is([data-lang="en"],[data-lang="ko"],[data-lang="my"]) .komyo-links{position:static;transform:none;margin-top:calc(72 * var(--u));}
+  html:is([data-lang="en"],[data-lang="ko"],[data-lang="my"]) .komyo .footer{position:static;margin-top:calc(80 * var(--u));}
+}
+@media (max-width:599px){
+  html:is([data-lang="en"],[data-lang="ko"],[data-lang="my"]) .about-hero-title,html:is([data-lang="en"],[data-lang="ko"],[data-lang="my"]) .gods-hero-title,
+  html:is([data-lang="en"],[data-lang="ko"],[data-lang="my"]) .access-hero-title,html:is([data-lang="en"],[data-lang="ko"],[data-lang="my"]) .grounds-hero-title,
+  html:is([data-lang="en"],[data-lang="ko"],[data-lang="my"]) .steps-hero-title,html:is([data-lang="en"],[data-lang="ko"],[data-lang="my"]) .komyo-hero-title,
+  html:is([data-lang="en"],[data-lang="ko"],[data-lang="my"]) .enmusubi-hero-title,html:is([data-lang="en"],[data-lang="ko"],[data-lang="my"]) .faq-hero-title,
+  html:is([data-lang="en"],[data-lang="ko"],[data-lang="my"]) .events-hero-title{width:92vw;text-align:center;}
+  html:is([data-lang="en"],[data-lang="ko"],[data-lang="my"]) .komyo-lead-b{margin-left:0;}
+  html:is([data-lang="en"],[data-lang="ko"],[data-lang="my"]) .gods-lead-2{margin-left:0;}
+}
+
+@media (max-width:599px){
+  html:is([data-lang="en"],[data-lang="ko"],[data-lang="my"]) .enmusubi{height:auto;padding-top:calc(900 * var(--u));}
+  html:is([data-lang="en"],[data-lang="ko"],[data-lang="my"]) .enmusubi-lead{position:static;margin-top:calc(76 * var(--u));text-align:center;}
+  html:is([data-lang="en"],[data-lang="ko"],[data-lang="my"]) .enmusubi-lead-a,html:is([data-lang="en"],[data-lang="ko"],[data-lang="my"]) .enmusubi-lead-b{position:static;}
+  html:is([data-lang="en"],[data-lang="ko"],[data-lang="my"]) .enmusubi-lead-b{margin-top:calc(4 * var(--u));}
+  html:is([data-lang="en"],[data-lang="ko"],[data-lang="my"]) .enmusubi-intro{position:static;width:auto;margin:calc(56 * var(--u)) calc(40 * var(--u)) 0;}
+  html:is([data-lang="en"],[data-lang="ko"],[data-lang="my"]) .enmusubi-flow{position:static;width:auto;margin:calc(64 * var(--u)) calc(40 * var(--u)) 0;}
+  html:is([data-lang="en"],[data-lang="ko"],[data-lang="my"]) .enmusubi-links{position:static;transform:none;margin-top:calc(72 * var(--u));}
+  html:is([data-lang="en"],[data-lang="ko"],[data-lang="my"]) .enmusubi .footer{position:static;margin-top:calc(80 * var(--u));}
+}
+
+@media (max-width:599px){
+  html:is([data-lang="en"],[data-lang="ko"],[data-lang="my"]) .grounds{height:auto;padding-top:calc(900 * var(--u));}
+  html:is([data-lang="en"],[data-lang="ko"],[data-lang="my"]) .grounds-lead{position:static;transform:none;width:auto;white-space:normal;margin:calc(76 * var(--u)) calc(40 * var(--u)) 0;text-align:center;}
+  html:is([data-lang="en"],[data-lang="ko"],[data-lang="my"]) .grounds-intro{position:static;width:auto;margin:calc(56 * var(--u)) calc(40 * var(--u)) 0;}
+  html:is([data-lang="en"],[data-lang="ko"],[data-lang="my"]) .grounds-photo{position:static;display:block;margin:calc(64 * var(--u)) auto 0;}
+  html:is([data-lang="en"],[data-lang="ko"],[data-lang="my"]) .grounds-cap{position:static;margin-top:calc(16 * var(--u));}
+  html:is([data-lang="en"],[data-lang="ko"],[data-lang="my"]) .grounds-mapbox{position:static;margin:calc(64 * var(--u)) auto 0;}
+  html:is([data-lang="en"],[data-lang="ko"],[data-lang="my"]) .grounds-links{position:static;transform:none;margin-top:calc(72 * var(--u));}
+  html:is([data-lang="en"],[data-lang="ko"],[data-lang="my"]) .grounds .footer{position:static;margin-top:calc(80 * var(--u));}
+}
+@media (min-width:900px) and (min-height:600px) and (hover:hover) and (pointer:fine){
+  html:is([data-lang="en"],[data-lang="ko"],[data-lang="my"]) .home .section-title{width:auto;font-size:26px;}
+  html:is([data-lang="en"],[data-lang="ko"],[data-lang="my"]) .home .section-title span{white-space:nowrap;}
+}
+
+html[data-lang="ko"] body{font-family:'Noto Serif KR','Zen Old Mincho','Noto Serif JP',serif;}
+html[data-lang="ko"] body *:not(.logo):not(.scroll-text){letter-spacing:-.01em!important;word-break:keep-all;}
+html[data-lang="ko"] .card-a-lead{letter-spacing:.02em!important;}
+
+html[data-lang="my"] body{font-family:'Noto Serif Myanmar','Zen Old Mincho','Noto Serif JP',serif;}
+html[data-lang="my"] body *:not(.logo):not(.scroll-text){letter-spacing:0!important;line-height:2;}
+html[data-lang="my"] .lang-switch .lang-my{color:var(--cream);font-weight:600;}
+html[data-lang="my"] .lang-switch-menu .lang-my{color:var(--terra);}
+@media (max-width:599px){
+  html[data-lang="my"] body *:not(.logo){white-space:normal!important;overflow-wrap:break-word;}
+  html[data-lang="my"] .card-a-lead,html[data-lang="my"] .card-a-body,html[data-lang="my"] .card-center-text{padding-left:calc(24 * var(--u));padding-right:calc(24 * var(--u));text-align:center;}
+  html[data-lang="my"] .section-title{font-size:calc(24 * var(--u));}
+  html[data-lang="my"] .section-body,html[data-lang="my"] .section-links{padding-left:calc(40 * var(--u));padding-right:calc(40 * var(--u));}
+}
+@media (max-width:599px){
+  html[data-lang="my"] .about{height:auto;padding-top:calc(900 * var(--u));}
+  html[data-lang="my"] .about-welcome{position:static;transform:none;width:auto;margin:calc(64 * var(--u)) calc(40 * var(--u)) 0;text-align:center;}
+  html[data-lang="my"] .about-intro{position:static;width:auto;margin:calc(48 * var(--u)) calc(40 * var(--u)) 0;}
+  html[data-lang="my"] .about-img-full,html[data-lang="my"] .about-img-square{position:static;display:block;width:calc(322 * var(--u));height:auto;margin:calc(56 * var(--u)) auto 0;}
+  html[data-lang="my"] .about-greeting,html[data-lang="my"] .about-chairman{position:static;width:auto;margin:calc(56 * var(--u)) calc(40 * var(--u)) 0;}
+  html[data-lang="my"] .about-links{position:static;transform:none;margin-top:calc(64 * var(--u));}
+  html[data-lang="my"] .about .footer{position:static;margin-top:calc(72 * var(--u));}
+  html[data-lang="my"] .steps{height:auto;padding-top:calc(900 * var(--u));}
+  html[data-lang="my"] .steps-lead{position:static;transform:none;width:auto;margin:calc(64 * var(--u)) calc(40 * var(--u)) 0;text-align:center;}
+  html[data-lang="my"] .step-theme{position:static;width:auto;margin:calc(56 * var(--u)) calc(40 * var(--u)) 0;}
+  html[data-lang="my"] .step-photo{position:static;display:block;width:calc(322 * var(--u));height:calc(322 * var(--u));margin:calc(32 * var(--u)) auto 0;}
+  html[data-lang="my"] .step-desc{position:static;width:auto;margin:calc(28 * var(--u)) calc(40 * var(--u)) 0;}
+  html[data-lang="my"] .steps-links{position:static;transform:none;margin-top:calc(64 * var(--u));}
+  html[data-lang="my"] .steps .footer{position:static;margin-top:calc(72 * var(--u));}
+}
+@media (max-width:599px){
+  html[data-lang="my"] .page main{height:auto!important;}
+  html[data-lang="my"] .footer{position:static!important;transform:none!important;margin-top:calc(72 * var(--u));}
+  html[data-lang="my"] .events-body,html[data-lang="my"] .faq{height:auto;}
+}
+@media (max-width:599px){
+  html[data-lang="my"] .home .card-b,html[data-lang="my"] .home .card-d{height:auto;min-height:calc(900 * var(--uy));padding-top:calc(80 * var(--u));padding-bottom:calc(80 * var(--u));}
+}
+@media (max-width:599px){
+  html[data-lang="my"] .section-title{margin-left:calc(40 * var(--u));margin-right:calc(40 * var(--u));}
+  html[data-lang="my"] .title-line1,html[data-lang="my"] .title-line2{padding-left:0!important;padding-right:0!important;text-align:left!important;}
+  html[data-lang="my"] .section-label{margin-left:calc(40 * var(--u));}
+  html[data-lang="my"] .section-body,html[data-lang="my"] .section-links{padding-left:0;padding-right:0;margin-left:calc(40 * var(--u));margin-right:calc(40 * var(--u));}
+  html[data-lang="my"] .footer *{line-height:1.7!important;}
+  html[data-lang="my"] .lang-switch{font-size:calc(11 * var(--u));text-align:center;}
+}
+@media (max-width:599px){
+  html[data-lang="my"] .section-body{padding-left:calc(40 * var(--u));padding-right:calc(40 * var(--u));margin-left:0;margin-right:0;}
+  html[data-lang="my"] .section-title,html[data-lang="my"] .section-label,html[data-lang="my"] .section-text,html[data-lang="my"] .section-links{margin-left:0;margin-right:0;padding-left:0;padding-right:0;}
+}
+@media (max-width:599px){
+  html[data-lang="my"] .footer{margin-top:0!important;}
+}
+html[data-lang="my"] .about-main-name{display:none;}
+@media (max-width:599px){
+  html[data-lang="my"] .dropcap{font-size:calc(30 * var(--u))!important;line-height:1.2;}
+}
+@media (max-width:599px){
+  html[data-lang="my"] .about,html[data-lang="my"] .steps{padding-top:0;}
+  html[data-lang="my"] .about-welcome{margin-top:calc(964 * var(--u));}
+  html[data-lang="my"] .steps-lead{margin-top:calc(964 * var(--u));}
+}
+@media (max-width:599px){
+  html[data-lang="my"] .about,html[data-lang="my"] .steps{padding-top:1px;}
+}
+@media (max-width:599px){
+  .page:not(.home) .footer{padding-top:calc(72 * var(--u));height:calc(885 * var(--u));}
+}
+@media (max-width:599px){
+  html:is([data-lang="en"],[data-lang="ko"],[data-lang="my"]) .page:not(.home) .footer{margin-top:calc(88 * var(--u))!important;}
+}
+html[data-lang="my"] .step-num,html[data-lang="my"] .enmusubi-step-num{line-height:1!important;}
+@media (max-width:599px){
+  html[data-lang="my"] .home .card-b,html[data-lang="my"] .home .card-d{height:calc(900 * var(--uy));min-height:0;padding-top:0;padding-bottom:0;}
+  html[data-lang="my"] .card-center-text{font-size:calc(12.5 * var(--u));line-height:1.9!important;}
 }
