@@ -10,7 +10,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon.png">
 <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
 <link rel="stylesheet" href="style.css">
-<script>try{var l=localStorage.getItem("maso-lang");if(l){document.documentElement.dataset.lang=l;document.documentElement.lang=l;}}catch(e){}</script>
+<script>try{var l=sessionStorage.getItem("maso-lang-once");sessionStorage.removeItem("maso-lang-once");if(!l){var n=(navigator.language||"en").toLowerCase();l=n.indexOf("zh")===0?"zh-TW":n.indexOf("ja")===0?"ja":n.indexOf("ko")===0?"ko":n.indexOf("my")===0?"my":"en";}document.documentElement.dataset.lang=l;document.documentElement.lang=l;}catch(e){}</script>
 </head>
 <body>
 <div class="page tab">
@@ -129,8 +129,8 @@
     <img class="grounds-photo p2" src="assets/IMG_8987.webp" alt="天公廟" loading="lazy" decoding="async">
     <p class="grounds-cap c2">天公廟</p>
     <img class="grounds-photo p3" src="assets/maso0179.webp" alt="済公道場" loading="lazy" decoding="async">
-    <p class="grounds-cap c3">済公道場</p>
-    <div class="grounds-mapbox"></div>
+    <p class="grounds-cap c3">別館・済公道場</p>
+    <div class="grounds-mapbox"><img src="assets/grounds-map.webp" alt="境内マップ" loading="lazy" decoding="async"></div>
     <p class="grounds-cap c4">境内マップ</p>
 
     <nav class="grounds-links" aria-label="関連ページ">

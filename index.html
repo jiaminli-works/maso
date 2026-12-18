@@ -179,7 +179,7 @@ html.entered .card-a-body{
 }
 </style>
 <noscript><style>.loader{display:none;}</style></noscript>
-<script>try{var l=localStorage.getItem("maso-lang");if(l){document.documentElement.dataset.lang=l;document.documentElement.lang=l;}}catch(e){}</script>
+<script>try{var l=sessionStorage.getItem("maso-lang-once");sessionStorage.removeItem("maso-lang-once");if(!l){var n=(navigator.language||"en").toLowerCase();l=n.indexOf("zh")===0?"zh-TW":n.indexOf("ja")===0?"ja":n.indexOf("ko")===0?"ko":n.indexOf("my")===0?"my":"en";}document.documentElement.dataset.lang=l;document.documentElement.lang=l;}catch(e){}</script>
 </head>
 <body>
 

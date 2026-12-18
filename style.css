@@ -3816,3 +3816,4 @@ html[data-lang="my"] .step-num,html[data-lang="my"] .enmusubi-step-num{line-heig
   html[data-lang="my"] .home .card-b,html[data-lang="my"] .home .card-d{height:calc(900 * var(--uy));min-height:0;padding-top:0;padding-bottom:0;}
   html[data-lang="my"] .card-center-text{font-size:calc(12.5 * var(--u));line-height:1.9!important;}
 }
+.grounds-mapbox img{width:100%;height:100%;object-fit:cover;display:block;}
