@@ -1626,6 +1626,7 @@
     "事務員からティーバッグを受け取り、お供え済みの喜糖をお茶請けにいただきます。健康と婚姻について、神仏の加護を祈ります。": "ဝန်ထမ်းထံမှ လက်ဖက်ရည်အိတ်ကို လက်ခံပြီး ပူဇော်ပြီးသော မင်္ဂလာသကြားလုံးများကို လက်ဖက်ရည်နှင့် အတူ သုံးဆောင်ကာ ကျန်းမာရေးနှင့် အိမ်ထောင်ရေးအတွက် နတ်များ၏ စောင့်ရှောက်မှုကို ဆုတောင်းပါ။",
     "婚姻が成就したら、花束と5種類の果物、喜糖か喜餅を一箱持参して、月下老人にお礼参りをしましょう。": "အိမ်ထောင်ရေး ပြည့်စုံသွားသောအခါ ပန်းစည်း၊ သစ်သီး ငါးမျိုး၊ မင်္ဂလာသကြားလုံး သို့မဟုတ် မင်္ဂလာမုန့် တစ်သေတ္တာကို ယူဆောင်လာပြီး ယွဲ့လောင်ထံ ကျေးဇူးတင် ပြန်လည်လာရောက် ပူဇော်ပါ။"
   };
+  document.querySelectorAll('.footer-year').forEach(function (el) { el.textContent = new Date().getFullYear(); });
   function apply(lang) {
     var cardBText = document.querySelector('.card-b .card-center-text');
     if (cardBText) {
@@ -2023,6 +2024,10 @@
     "事務員からティーバッグを受け取り、お供え済みの喜糖をお茶請けにいただきます。健康と婚姻について、神仏の加護を祈ります。": "Receive a tea bag from the staff and enjoy the offered wedding candies with your tea, praying for the gods' protection over your health and marriage.",
     "婚姻が成就したら、花束と5種類の果物、喜糖か喜餅を一箱持参して、月下老人にお礼参りをしましょう。": "When your marriage is fulfilled, return to thank Yue Lao, bringing a bouquet, five kinds of fruit, and a box of wedding candies or wedding cakes."
   };
+EN["翻訳は参考用です。内容に相違がある場合は、繁体字中国語版を正とします。"] = "Translations are provided for reference only. In case of any discrepancy, the Traditional Chinese version prevails.";
+  ZH["翻訳は参考用です。内容に相違がある場合は、繁体字中国語版を正とします。"] = "";
+  KO["翻訳は参考用です。内容に相違がある場合は、繁体字中国語版を正とします。"] = "번역은 참고용입니다. 내용이 다를 경우 번체 중국어 원문을 기준으로 합니다.";
+  MY["翻訳は参考用です。内容に相違がある場合は、繁体字中国語版を正とします。"] = "ဘာသာပြန်ချက်များသည် အကိုးအကားအတွက်သာ ဖြစ်ပါသည်။ ကွဲလွဲမှုရှိပါက ရိုးရာတရုတ် (繁體中文) မူရင်းကိုသာ အတည်ပြုပါသည်။";
   EN["光明燈をお供えする人だけが、ご加護を受けることができるのですか?お金がない場合、どうすれば良いのですか?"] = "Can only those who offer a Guangming Lamp receive divine protection? What if I have no money?";
   ZH["光明燈をお供えする人だけが、ご加護を受けることができるのですか?お金がない場合、どうすれば良いのですか?"] = "只有供奉光明燈的人才能得到庇佑嗎？如果沒有錢，該怎麼辦？";
   KO["光明燈をお供えする人だけが、ご加護を受けることができるのですか?お金がない場合、どうすれば良いのですか?"] = "광명등을 올린 사람만 가호를 받을 수 있나요? 돈이 없을 때는 어떻게 해야 하나요?";
