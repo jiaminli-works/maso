@@ -347,7 +347,6 @@
             <img class="f4-photo p43" src="assets/maso0064.webp" alt="孔雀明王菩薩" loading="lazy" decoding="async">
             <div class="f4-desc d43">
               <p>孔雀明王、梵名 Mahāmāyūrī は、忿怒相ではなく慈悲相を示す珍しい明王です。</p>
-              <p>伝説と由来</p>
               <p>孔雀明王は孔雀が毒を食べる姿にちなみ、毒や病、災いを鎮める願いを表します。</p>
             </div>
 
@@ -368,7 +367,6 @@
             <img class="f4-photo p45" src="assets/maso0072.webp" alt="韋駄菩薩" loading="lazy" decoding="async">
             <div class="f4-desc d45">
               <p>韋駄菩薩、または韋駄天は、漢伝仏教寺院で甲冑を着け金剛杵を持つ護法として表されます。</p>
-              <p>伝説と由来</p>
               <p>韋駄菩薩は甲冑をまとった仏教の護法で、寺院、僧団、仏法を守ります。</p>
             </div>
 
@@ -561,7 +559,7 @@
 <script src="lenis.min.js"></script>
 <script src="script.js"></script>
 <script>
-var GOD_AUDIO=["god01-guansheng", "god02-jigong", "god03-puhua", "god04-fude", "god05-yuelao", "god06-wucaishen", "god07-zhongtan", "god08-dihu", "god09-taisui"];
+var GOD_AUDIO=["god01-guansheng", "god02-jigong", "god03-puhua", "god04-fude", "god05-yuelao", "god06-wucaishen", "god07-zhongtan", "god08-dihu", "god09-taisui", "god10-jinmian", "god11-fenmian", "god12-heimian", "god13-wuying", "god14-qianli", "god15-guanyin", "god16-zhunti", "god17-kongque", "god18-dizang", "god19-weituo", "god20-qielan", "god21-yaoshi", "god22-molizhi", "god23-yuhuang", "god24-sidianxia", "god25-sangongzhu", "god26-nandou", "god27-beidou", "god28-jigonghuofo", "god29-yuhuang4", "god30-mazu"];
 document.addEventListener('click',function(e){var b=e.target.closest('.god-audio');if(!b)return;var bs=[].slice.call(document.querySelectorAll('.god-audio'));var i=bs.indexOf(b);if(i<0||i>=GOD_AUDIO.length)return;e.stopImmediatePropagation();bs.forEach(function(o){if(o!==b&&o._a&&!o._a.paused){o._a.pause();o.classList.remove('playing')}});if(!b._a){b._a=document.createElement('audio');b._a.src='assets/audio/'+GOD_AUDIO[i]+'.mp3';document.body.appendChild(b._a);b._a.addEventListener('timeupdate',function(){if(b._a.duration)b.style.setProperty('--p',(b._a.currentTime/b._a.duration*100)+'%')});b._a.addEventListener('ended',function(){b.classList.remove('playing');b.style.setProperty('--p','0%')})}if(b._a.paused){b._a.play();b.classList.add('playing')}else{b._a.pause();b.classList.remove('playing')}},true);
 </script>
 </body>
