@@ -5842,3 +5842,22 @@ html:is([data-lang="en"],[data-lang="ko"],[data-lang="my"]) .god-tag{margin-left
   body{font-size:16px;}
   .god-desc,.f3-desc,.f4-desc,.tg-desc,.jg-desc,.about-intro,.grounds-intro,.komyo-intro,.enmusubi-intro,.access-intro{font-size:15px;line-height:1.9;}
 }
+@media (max-width:599px){
+  html[data-lang="ja"] .gods.list-closed .gods-floors{transform:translateY(calc(-6588 * var(--u)));}
+  html[data-lang="ja"] .gods.list-closed{--s2:-6588;}
+  html[data-lang="zh-TW"] .gods.list-closed .gods-floors{transform:translateY(calc(-6549 * var(--u)));}
+  html[data-lang="zh-TW"] .gods.list-closed{--s2:-6549;}
+}
+html[data-lang="my"] .gods-floor-name,html[data-lang="my"] .gods-floor-sub,html[data-lang="my"] .gfloor-rname,html[data-lang="my"] .gfloor-rsub{line-height:1.65!important;}
+@media (max-width:599px){
+  html[data-lang="my"] .gods-floor-top,html[data-lang="my"] .gfloor-head{height:calc(72 * var(--u));}
+  html[data-lang="my"] .gods-floor-chev,html[data-lang="my"] .gfloor-chev{top:calc(24 * var(--u));}
+}
+@media (min-width:600px){
+  html[data-lang="my"] .gods-floor-top,html[data-lang="my"] .gfloor-head{height:72px;}
+  html[data-lang="my"] .gods-floor-chev,html[data-lang="my"] .gfloor-chev{top:24px;}
+}
+@media (min-width:900px) and (min-height:600px) and (hover:hover) and (pointer:fine){
+  html[data-lang="my"] .gods-floor-top,html[data-lang="my"] .gfloor-head{height:60px;}
+  html[data-lang="my"] .gods-floor-chev,html[data-lang="my"] .gfloor-chev{top:18px;}
+}
