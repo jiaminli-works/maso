@@ -4,10 +4,7 @@
   --terra:#c97464;
   --serif:'Zen Old Mincho','Noto Serif JP', serif;
 }
-/* No tap highlight anywhere: the user had the grey flash on
-   tapped buttons/links removed site-wide on 2026-12-04 (it
-   was previously set only on the menu and accordion heads,
-   which keep their own now-redundant declarations). */
+
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
 body{
@@ -15,73 +12,38 @@ body{
   background:var(--cream);
   color:var(--terra);
 }
-/* Detail pages: the hero and the content blocks sit in
-   .split / .split-body wrappers (2026-12-06) so the
-   desktop tier can lay them out as a fixed hero rail
-   beside a scrolling column. Below desktop the wrappers
-   generate no box at all - the phone canvas and the
-   tablet flow see exactly the elements they always did,
-   in the same order, with the same containing blocks. */
+
 .split,.split-body{display:contents;}
 
 .page{
-  /* Design unit: 1 design px at the 402px-wide Figma frame.
-     Absolute responsive: the whole layout scales proportionally
-     with the screen width at ANY size, so the original composition
-     is preserved edge-to-edge on small phones and large screens alike. */
+  
   --u:calc(100vw / 402);
   margin:0 auto;
   background:var(--cream);
-  /* overflow:clip, not hidden: hidden would make .page a scroll
-     container, while clip only clips - so elements that bleed
-     past the page edge by design (the About page's hero photo
-     and full-width photo) cannot cause sideways scrolling.
-     hidden stays as the fallback for browsers without clip. */
+  
   overflow:hidden;
   overflow:clip;
 }
 img{display:block;max-width:100%;}
 a{color:inherit;}
 
-/* Navigation: fixed, hides scrolling down, returns scrolling up */
 .nav{
   position:fixed;top:0;left:50%;transform:translateX(-50%);
-  /* Above the menu overlay (50): while the menu is open the
-     bar's button stays on top and morphs into the close x
-     (see the menu-open rules below the button's own rules). */
+  
   width:100%;z-index:60;
-  /* A grid of 1fr / auto / 1fr, not a space-between
-     flex row: the right cell now holds the SNS icons
-     (wider than the menu button), and the equal side
-     tracks keep the title exactly centred whatever
-     the two sides hold. */
+  
   display:grid;grid-template-columns:1fr auto 1fr;align-items:center;
-  /* The draft's bar is 60 units tall, title and menu button
-     centred in it, menu button 20 from the left edge. On notched
-     phones the bar extends behind the status bar by the safe-area
-     inset, so its background covers the notch ears too and the
-     status bar and the bar read as one surface. */
+  
   height:calc(60 * var(--u) + env(safe-area-inset-top));
   padding:env(safe-area-inset-top) calc(20 * var(--u)) 0;
   transition:transform .35s ease;
 }
 .nav.nav-hidden{transform:translate(-50%,-110%);}
-/* Scrolled state: a plain, fully opaque cream background,
-   applied instantly - the bar carries it, with no fade-in
-   animation (the user found the fade unnecessary). Only while
-   the bar is shown, though: when it slides away (.nav-hidden)
-   it goes without the background plate, at the user's
-   direction. A backdrop blur also used to sit here; the user
-   had it removed - re-blurring the content under the moving
-   bar made its show/hide animation stutter on a real phone. */
+
 .nav.scrolled:not(.nav-hidden){
   background:var(--cream);
 }
-/* At the top of the page (script.js adds .at-top there) the
-   background fades out instead of popping off - the one place
-   the user asked for a fade. It lives only in this state's
-   transition, so adding the background, and dropping it on
-   the way down, stay instant. */
+
 .nav.at-top{transition:transform .35s ease,background .35s ease;}
 .logo-h{margin:0;font-size:inherit;font-weight:inherit;line-height:1;display:flex;align-items:center;}
 .logo{
@@ -90,20 +52,10 @@ a{color:inherit;}
   text-decoration:none;line-height:1;white-space:nowrap;
 }
 .nav .menu-btn{justify-self:start;}
-/* The SNS pair at the bar's right edge (the user's
-   direction, 2026-12-06), in the menu's terra icon
-   variants so they read on the cream bar like the
-   title and the button do. */
-/* The nav's SNS pair is desktop-only (the user's
-   direction, 2026-12-07): hidden on phones and
-   tablets, shown by the desktop block below. The
-   grid's third track stays, so the title keeps its
-   exact centre without it. */
+
 .nav-sns{justify-self:end;display:none;align-items:center;gap:calc(14 * var(--u));}
 .nav-sns a{display:block;}
-/* The desktop link row (mainstream desktop nav trial,
-   2026-12-07) exists in every page's markup but only
-   the desktop block below shows it. */
+
 .nav-links{display:none;}
 .nav-sns img{height:calc(18 * var(--u));display:block;}
 .menu-btn{
@@ -113,39 +65,22 @@ a{color:inherit;}
   display:flex;flex-direction:column;
   gap:calc(5 * var(--u));gap:round(calc(5 * var(--u)),1px);
 }
-/* Line height, gap and padding are rounded to whole pixels: at most
-   screen widths 2u is a fractional pixel (e.g. 1.96px), so the three
-   lines land on different sub-pixel offsets and anti-alias to visibly
-   different thicknesses. Whole pixels keep all three identical. */
+
 .menu-btn span{
-  /* The hamburger icon always takes the site title's colour
-     (the user's rule, 2026-12-03), here and in the .on-dark
-     variant below. */
+  
   display:block;background:#be7568;
   height:calc(2 * var(--u));height:round(calc(2 * var(--u)),1px);
   transition:transform .5s cubic-bezier(.65,0,.35,1),opacity .3s ease,background-color .5s ease;
 }
-/* While the menu is open, the nav rides above the overlay
-   with everything but its button neutralised, and the
-   button's lines fold into the close x - one button morphing
-   in place, instead of a hamburger and a separate close
-   button trading places (the user's request). The travel
-   distance is the lines' own rounded height plus gap, so the
-   strokes meet exactly in the middle. */
+
 body.menu-open .nav{pointer-events:none;}
 body.menu-open .nav.scrolled:not(.nav-hidden){background:transparent;}
 body.menu-open .nav .nav-sns{opacity:0;}
-/* The title stays while the menu is open (the user's
-   direction, 2026-12-04): it is not faded out with the
-   spacer, and it takes the accent colour so it stays
-   readable on the menu's cream ground even on the
-   on-dark pages, where it starts out cream. */
+
 body.menu-open .nav .logo{color:#be7568;}
 .nav .logo,.nav .nav-sns{transition:opacity .3s ease;}
 body.menu-open .nav .menu-btn{pointer-events:auto;}
-/* The title is a working home link in every state (the
-   user's direction, 2026-12-04), including from the open
-   menu, so it takes pointer events there too. */
+
 body.menu-open .nav .logo{pointer-events:auto;}
 body.menu-open .menu-btn span:nth-child(1){
   transform:translateY(calc(round(calc(2 * var(--u)),1px) + round(calc(5 * var(--u)),1px))) rotate(45deg);
@@ -157,11 +92,6 @@ body.menu-open .menu-btn span:nth-child(3){
   background:var(--terra);
 }
 
-/* While the menu unfolds, the page behind it dims slightly
-   (the user's request): a warm dark layer under the overlay
-   that fades with the same timing as the unfold, so the
-   not-yet-covered part of the page darkens as the menu comes
-   down, and lightens again as it folds away. */
 .menu-dim{
   position:fixed;inset:0;z-index:49;
   background:rgba(43,30,25,1);
@@ -173,49 +103,18 @@ body.menu-open .menu-btn span:nth-child(3){
   transition:opacity .8s cubic-bezier(.65,0,.35,1);
 }
 
-/* Menu overlay: the user's opened-menu design (Figma 692:794)
-   replaces the old red overlay - a cream #fbf8f6 ground with
-   terra text, the hamburger morphing into the close x (see
-   the nav rules), three chevron
-   groups and a lone heading link at the draft's coordinates,
-   and the SNS icons at the bottom left (their own terra
-   variant, assets/sns-menu.svg; the footer's cream variant
-   stays in the footer). */
 .menu-overlay{
   position:fixed;inset:0;z-index:50;
-  /* Coverage vs content height (split since 2026-12-04): the
-     BOX is the LARGE viewport height (100lvh), so the cream
-     ground reaches the very bottom of the layout viewport -
-     with 100dvh the strip behind iPhone Safari's bottom URL
-     bar stayed uncovered and the dim layer showed through
-     there. The CONTENT stays inside the visible height via
-     padding-bottom of (100lvh - 100dvh): with border-box
-     sizing the flex column's working area is exactly the
-     dynamic viewport, so the SNS row still lands on the
-     visible bottom edge instead of below it. overflow-y:auto
-     is the safety net for screens too short for the list. */
+  
   height:100vh;height:100lvh;
-  /* The +20 units lift the whole content column (list and
-     SNS row alike) a touch higher, per the user's direction
-     on 2026-12-04; the nav's close button is not part of the
-     overlay and does not move. .menu-list's top margin drops
-     by the same 20 so the shift is uniform. */
+  
   padding-bottom:calc(100lvh - 100dvh + (20 * var(--u)));
   overflow-y:auto;
-  /* Column layout: the list flows from the top and the SNS
-     row is pushed to the bottom by its auto top margin, so
-     on short screens the SNS follows the list instead of
-     overlapping it (it used to be bottom-anchored absolute,
-     and the expanded list ran underneath it). */
+  
   display:flex;flex-direction:column;
   background:#fbf8f6;color:var(--terra);
-  /* No tap highlight flash anywhere in the menu (the user's
-     request): the global * rule suppresses it. */
-  /* The menu unfolds from the top (the user's request): the
-     clip starts fully folded to the top edge and opens
-     downward; closing folds it back up the same way, and the
-     visibility flip waits for the fold to finish. script.js
-     drives it through the .open class. */
+  
+  
   clip-path:inset(0 0 100% 0);
   visibility:hidden;
   transition:clip-path .8s cubic-bezier(.65,0,.35,1),visibility 0s linear .8s;
@@ -233,17 +132,11 @@ body.menu-open .menu-btn span:nth-child(3){
 .menu-group{margin-top:calc(33 * var(--u));transition:margin-top .35s ease;}
 .menu-group:first-child{margin-top:0;}
 .menu-group.g3,.menu-group.solo{margin-top:calc(35 * var(--u));}
-/* A closed group leaves less air under it, so with every
-   group folded the headings stack at a tighter rhythm (the
-   expanded-state gaps looked too wide then). */
+
 .menu-group.closed + .menu-group{margin-top:calc(20 * var(--u));}
 .menu-group h3{
   position:relative;cursor:pointer;
-  /* The opened menu was tried in the title's brush
-     face, Yuji Syuku, on 2026-12-08; the user took
-     the navigation back to the body face on
-     2026-12-09, so the headings are Zen Old Mincho
-     again at the stepped-down 500. */
+  
   font-size:calc(22 * var(--u));font-weight:500;line-height:1.26;
 }
 .menu-group h3 a{color:inherit;text-decoration:none;}
@@ -251,13 +144,7 @@ body.menu-open .menu-btn span:nth-child(3){
   display:block;width:100%;margin:0;padding:0;border:0;background:none;
   font:inherit;color:inherit;text-align:left;cursor:pointer;appearance:none;
 }
-/* The draft's chevron vector points left; rotated and flipped
-   it reads as the downward chevron shown in the design. Its
-   centre sits on the heading text's visual centre line, and
-   its right edge on the content's right margin (20 from the
-   screen edge) - the draft's own placement sat lower and
-   tighter to the edge than looked right (the user's fixes).
-   A closed group turns it to point right. */
+
 .menu-chev{
   position:absolute;left:calc(355 * var(--u));top:calc(14 * var(--u));
   width:calc(8.49 * var(--u));height:calc(14.99 * var(--u));
@@ -266,29 +153,14 @@ body.menu-open .menu-btn span:nth-child(3){
   cursor:pointer;-webkit-user-select:none;user-select:none;
 }
 .menu-group.closed .menu-chev{transform:translate(-50%,-50%) rotate(0deg) scaleX(-1);}
-/* The chevrons are drawn with CSS borders, not image
-   files (converted 2026-12-07 at the user's
-   direction, like the divider lines before them):
-   a square span with its top and right borders,
-   rotated, makes the same 90-degree chevron the
-   SVG paths drew - the geometry below is the
-   paths' own (arm length and stroke width, in the
-   box's units), and a border's width stays exact
-   at every size instead of resampling with an
-   image. Each class's own rotation states keep
-   working on the outer element as they did on
-   the img. */
+
 .menu-chev::before{
   content:"";position:absolute;left:50%;top:50%;
   width:calc(9.9 * var(--u));height:calc(9.9 * var(--u));
   border-top:calc(1.7 * var(--u)) solid #c97464;border-right:calc(1.7 * var(--u)) solid #c97464;
   transform:translate(-50%,-50%) rotate(-135deg);
 }
-/* Each group's links sit in a collapsible wrapper: the groups
-   are accordions (see script.js) that start OPEN (the design
-   shows them open; they started closed until the user asked
-   for the open default on 2026-12-04) and fold away when the
-   heading is tapped. */
+
 .menu-links{
   display:grid;grid-template-rows:1fr;
   transition:grid-template-rows .35s ease,margin-top .35s ease;
@@ -296,16 +168,12 @@ body.menu-open .menu-btn span:nth-child(3){
 }
 .menu-group:first-child .menu-links{margin-top:calc(33 * var(--u));}
 .menu-group.g3 .menu-links{margin-top:calc(22 * var(--u));}
-/* Closed: the fold takes the wrapper's top margin with it -
-   left in place, that margin lingered as dead space above the
-   next heading (the first group's 33 was the largest, which
-   is why the first gap looked bigger than the rest). */
+
 .menu-group.closed .menu-links{grid-template-rows:0fr;margin-top:0;}
 .menu-links-in{overflow:hidden;min-height:0;}
 .menu-links a{
   display:block;width:fit-content;
-  /* Back in the body face with the headings (the
-     2026-12-09 revert of the Yuji Syuku trial). */
+  
   font-size:calc(16 * var(--u));font-weight:400;line-height:1.44;
   color:var(--terra);text-decoration:none;
   margin-top:calc(10 * var(--u));
@@ -313,13 +181,7 @@ body.menu-open .menu-btn span:nth-child(3){
 .menu-links a:first-child{margin-top:0;}
 .menu-group.g3 .menu-links a{margin-top:calc(8 * var(--u));}
 .menu-group.g3 .menu-links a:first-child{margin-top:0;}
-/* The SNS icons are two separate files, each wrapped in its
-   own link (the combined single image the draft exported
-   could not take separate links - the user's point,
-   2026-12-04). The row is centred and the icons stand at
-   85% of the draft size; the auto top margin still pins the
-   row to the bottom of the menu. The links' hrefs are
-   placeholders until the user supplies the real URLs. */
+
 .menu-sns{
   display:flex;justify-content:center;gap:calc(21.6 * var(--u));
   margin:auto auto calc(66.5 * var(--u));flex:none;
@@ -328,68 +190,19 @@ body.menu-open .menu-btn span:nth-child(3){
 .menu-sns a{display:block;height:100%;}
 .menu-sns img{height:100%;display:block;}
 
-/* The concept cards scale on BOTH axes (the user's request,
-   2026-12-04: not width only - heights, and with them the
-   text's height, should be responsive too, so the layout
-   reads the same on devices of any height). Horizontal
-   geometry keeps the page's width unit (--u = 100vw / 402);
-   vertical geometry - tops, heights, and font sizes, whose
-   line boxes are vertical - uses --uy, the real screen
-   height over the design height (900). A card therefore maps
-   onto the whole screen on any device: full width, exactly
-   one screen tall, every element at its design proportion of
-   the screen. (Earlier attempts: a single unit from the
-   smaller of the two ratios stranded the cards in the middle
-   of wide, short screens; the width unit alone left cards
-   taller or shorter than the screen. The scrolling sections
-   below need no --uy: their heights are content, not frame.)
-   Card A is no longer a card at all (2026-12-04, the user's
-   direction): its content is an ordinary flow section on the
-   width unit alone, like the sections below - see .card-a. */
 .concept{--uy:calc(var(--app-h, 100dvh) / 900);}
-/* The cards used to page with native CSS scroll snapping
-   (the user's choice earlier on 2026-12-04), but iOS Safari's
-   snap implementation brakes flick momentum near snap points
-   and made scrolling feel dry and sticky (the user's
-   report), so snapping is GONE. The whole-card feel is now
-   the soft settle in script.js: fully native scrolling, and
-   only after a stop near a card edge (from card B down -
-   card A is out of the system) does the page glide the last
-   stretch into place. No snap CSS remains anywhere. */
-/* A card is the draft's full 402x900 frame, mapped onto the
-   screen by the two units; its design canvas (.card-stage,
-   the same frame) fills it exactly and carries all of the
-   card's content at design coordinates. */
+
 .card{position:relative;height:calc(900 * var(--uy));display:flex;}
 .card-stage{
   position:relative;flex:none;margin:auto;
   width:calc(402 * var(--u));height:calc(900 * var(--uy));
-  /* The stage is the card's canvas: content that extends past
-     its edges (e.g. card A's lowered bottom photo) is clipped
-     here, so nothing can bleed into the neighbouring card. */
+  
   overflow:hidden;
 }
-/* Card C sits in its pin wrapper (see .card-c-pin below); the
-   stage itself is unchanged. */
-/* Card A is an ordinary flow section (2026-12-04, the user's
-   direction: not made as a card, not bound by the 900-unit
-   frame): its blocks stack in document order with margins on
-   the width unit, exactly like the scrolling sections below,
-   and the section is as tall as its content. The spacings
-   reproduce the positions the user settled in the card
-   version (lead at 150, line at 252, body at 270, ornament
-   at 409, photo at 483 of 900), so at the design's own
-   aspect the layout is unchanged; on any other screen it
-   simply flows. No snap point, no --uy. (Font sizes are the
-   draft's scaled by 0.9 - lead 20 to 18, body 16 to 14.4,
-   letter-spacing with them - at the user's direction on
-   2026-12-04: the text felt a bit too big.) */
+
 .card-a{padding-top:calc(150 * var(--u));}
 .card-a-lead{
-  /* padding-left compensates the letter-spacing: spacing is
-     added after the last glyph too, so centred text would
-     otherwise sit half a spacing (1.6 units) left of centre -
-     the slight leftward drift the user spotted on 2026-12-04. */
+  
   padding-left:calc(2.88 * var(--u));
   white-space:nowrap;color:#be7568;
   font-size:calc(18 * var(--u));font-weight:600;line-height:1.4;letter-spacing:calc(2.88 * var(--u));text-align:center;
@@ -404,86 +217,34 @@ body.menu-open .menu-btn span:nth-child(3){
   font-size:calc(14.4 * var(--u));line-height:1.6;text-align:center;
 }
 .card-a-ornament{
-  /* The draft's small roof swash, replaced on 2026-12-04 by
-     the user's own dragon emblem (the PNG they added to the
-     assets folder, trimmed to its artwork and converted to
-     lossless WebP under the same file name). The emblem is a
-     finished, upright artwork, so the draft ornament's
-     rotation, flip and .36 fade do NOT carry over. It keeps
-     the old ornament's place and height (top 409, height
-     34.72 on the width unit); its width follows the emblem's
-     own aspect (1684 x 868), centred. */
+  
   display:block;margin:calc(36 * var(--u)) auto 0;
   width:calc(67.36 * var(--u));height:calc(34.72 * var(--u));
   opacity:.5;
 }
 .card-a-ornament img{width:100%;height:100%;}
-/* Card A's bottom photo (maso0090): the draft's fill mode is Fill
-   (verified by pixel comparison against the Figma screenshot) -
-   the portrait original is stretched into the 402x417 slot.
-   In flow now (card A stopped being a card on 2026-12-04):
-   full width, height on the width unit, so the slot keeps the
-   design's aspect ratio on every device and Fill never
-   distorts the photo. (As a card it hung from the frame's
-   height unit and wider-than-design phones clipped ~35px off
-   its bottom - the squat-rectangle report that ended the
-   card treatment.) */
+
 .card-a-img{
   display:block;margin-top:calc(45 * var(--u));
   width:calc(402 * var(--u));height:calc(417 * var(--u));object-fit:fill;
 }
-/* The picture wrapper around card A's photo (the
-   desktop source swap) generates no box of its own
-   below desktop size. */
+
 .card-a-media picture{display:block;}
-/* The card's page number, centred at the bottom like a
-   book's folio (the user's direction, 2026-12-14, replacing
-   the progress dots): cards B/C/D are pages 1/2/3. It sits
-   at the dots' old height. No animation. Its size is on
-   the height unit, like the card text above it, so the
-   number shrinks and grows with the content on shorter
-   or taller phones (the user's direction, 2026-12-14). */
+
 .card-page{
   position:absolute;top:calc(848 * var(--uy));left:50%;transform:translateX(-50%);
   color:#be7568;font-size:calc(13 * var(--uy));font-weight:500;line-height:1;
 }
-/* Card C's two photos: the slot itself (.card-c-media) gives
-   them their position and size; this only takes them out of
-   the flow. */
+
 .card-img{position:absolute;}
-/* Card C (maso0119): in the Figma draft this photo's fill mode is Fill —
-   the landscape original (1024x718) is stretched into the box,
-   not cropped. Match the draft exactly. (This is the photo-switch
-   card; it was card B in the previous design and moved here in
-   the 2026-12-03 redesign - the switch itself is unchanged.) */
+
 .card-c .card-img{object-fit:fill;}
-/* Card C's pin: the wrapper is the card plus one extra screen
-   of scroll per photo transition, and the card sticks at the
-   top while those screens scroll through, playing the photo
-   switch as a scrub (script.js drives it from the scroll
-   position). Six photos (2026-12-04, the user appended four
-   of their own to the original two) means five transitions,
-   so five extra screens. With the two-axis units the card is
-   always exactly one screen tall, so the plain top:0 stick
-   is right on every device. */
+
 .card-c-pin{height:calc((900 * var(--uy)) + (5 * var(--app-h, 100dvh)));}
 .card-c{position:sticky;top:0;}
-/* Card C holds its photos in the same slot, stacked in show
-   order (the first on top). The scrub runs each photo's
-   bottom-up erase in turn (its top stays fixed, the bottom
-   edge rises) and reveals the next photo underneath; the
-   captions cross-fade alongside. script.js sets the clips
-   and the opacities directly, so there are no transitions on
-   the scrubbed properties. */
+
 .card-c-media{
-  /* The slot is CENTRE-anchored: its centre stays at the
-     design's centre height (450.475 of 900, in --uy) and its
-     height sits on the width unit (434.95 in --u, like card
-     A's photo), so the slot keeps the design's aspect ratio
-     and the Fill photos are never distorted (see .card-a-img).
-     Anchoring by the top instead left the photo feeling low
-     on wide, short screens: the top followed --uy while the
-     taller --u height grew the photo downward from it. */
+  
   position:absolute;top:calc((450.475 * var(--uy)) - (434.95 * var(--u) / 2));left:calc(38 * var(--u));
   width:calc(326.67 * var(--u));height:calc(434.95 * var(--u));overflow:hidden;
 }
@@ -495,17 +256,9 @@ body.menu-open .menu-btn span:nth-child(3){
 .card-c-media .card-c-photo:nth-child(4){z-index:3;}
 .card-c-media .card-c-photo:nth-child(5){z-index:2;}
 .card-c-media .card-c-photo:nth-child(6){z-index:1;}
-/* Captions under card C's photos, centered on the image: 天公廟
-   belongs to the first photo (maso0119), 本館 to the second
-   (IMG_8982); the four photos the user appended on 2026-12-04
-   carry no caption (their caption elements stay empty). They
-   cross-fade with the photo switch; only the first caption
-   starts visible. */
+
 .card-c-caption{
-  /* The top follows the photo slot's bottom edge (the slot's
-     centre in --uy plus half its --u height, plus the design's
-     18.05 gap in --uy), so the caption keeps its distance
-     from the photo on any device. */
+  
   position:absolute;top:calc((468.525 * var(--uy)) + (434.95 * var(--u) / 2));left:calc(38 * var(--u));
   width:calc(326.67 * var(--u));text-align:center;
   color:#BE7568;font-family:"Zen Old Mincho","Noto Serif JP",serif;
@@ -522,7 +275,6 @@ body.menu-open .menu-btn span:nth-child(3){
 .card-d .card-center-text{font-size:calc(15 * var(--uy));}
 .card-d-link{margin-top:calc(80 * var(--uy));}
 
-/* Content sections */
 .section-img{width:100%;height:calc(402 * var(--u));object-fit:cover;}
 .section-img-stack{position:relative;height:calc(402 * var(--u));overflow:hidden;}
 .section-img-stack img{
@@ -536,14 +288,7 @@ body.menu-open .menu-btn span:nth-child(3){
 }
 .section-title span{display:block;}
 .title-line1{padding-left:calc(20 * var(--u));}
-/* Line 2 takes the same inset from the right that
-   line 1 takes from the left (the user's report,
-   2026-12-09: flush right, its gap to the edge was
-   the bare container padding while line 1 sat the
-   padding plus its indent in, so the stagger read
-   lopsided on phone and tablet). The desktop block
-   resets this - its composition is the fixed 10em
-   block the user already approved. */
+
 .title-line2{text-align:right;padding-right:calc(20 * var(--u));}
 .section-text{margin-top:calc(32 * var(--u));font-size:calc(14 * var(--u));line-height:1.5;}
 .section-text p + p{margin-top:calc(21 * var(--u));}
@@ -551,104 +296,42 @@ body.menu-open .menu-btn span:nth-child(3){
 .section-red{background:var(--red);color:var(--cream);}
 .section-cream{background:var(--cream);color:var(--terra);}
 
-/* Links - the underline line is set to 1 unit thick
-   everywhere (the browser's auto thickness reads too
-   heavy at these sizes; user direction 2026-12-03). */
 .text-link{
   display:inline-block;font-size:calc(16 * var(--u));font-weight:400;
   color:var(--terra);text-decoration:underline;text-decoration-thickness:calc(1 * var(--u));text-underline-offset:calc(3 * var(--u));
 }
 .text-link.light{color:var(--cream);font-size:calc(15 * var(--u));}
 
-/* Footer: design height 813 */
 .footer{
   background:var(--red);color:var(--cream);
-  /* Overlap the section above by 1px: their shared edge lands on a
-     fractional pixel, and rasterisation can leave a hairline of the
-     page background showing between the two red blocks. */
+  
   margin-top:-1px;
   height:calc(813 * var(--u));
-  /* Side padding matches .section-body (20), so the footer's left
-     edge lines up with the content above it. */
-  /* Bottom padding 14 (was 30): the copyright line sits
-     closer to the page's bottom edge (the user's
-     direction, 2026-12-05). The SNS row and copy are
-     bottom-pinned by their auto margin, so the freed
-     space lands in the gap above the SNS row. */
+  
+  
   padding:calc(79 * var(--u)) calc(20 * var(--u)) calc(14 * var(--u));
   display:flex;flex-direction:column;
 }
 .footer-list{display:flex;flex-direction:column;gap:calc(33 * var(--u));}
-/* Homepage only: the dragon emblem at the footer's top,
-   at card A's ornament size, in a cream version (the
-   emblem's own red is the footer's red and would vanish
-   on it - the footer's SNS icons are cream for the same
-   reason). It separates the footer from the red section
-   above (the user's direction, 2026-12-05). It is
-   centred in the band between the grounds section's
-   境内案内 link and the footer's first heading (the
-   user's measure, 2026-12-05): above the emblem the
-   band holds the section's 70 bottom padding, the
-   footer's -1 top margin and its 79 top padding = 148,
-   so the space below it is 148 too. The homepage
-   footer is lengthened to hold it (see
-   .footer-with-ornament) so the SNS row and copy,
-   pinned to its bottom by their auto margin, keep their
-   places and nothing else shifts. */
+
 .footer-ornament{
   display:block;width:calc(67.36 * var(--u));height:calc(34.72 * var(--u));
   margin:0 auto calc(148 * var(--u));
 }
-/* Homepage only: the footer is 183 taller than the
-   shared 813 - the ornament (34.72) and the 148 of space
-   below it, plus enough length to give the SNS row the
-   same free space above it as the other pages' footers
-   have (the ornament had eaten it down to almost
-   nothing; the user's report, 2026-12-05). The SNS row
-   and copy are bottom-pinned, so the added length lands
-   entirely in the gap above them. */
+
 .footer-with-ornament{height:calc(996 * var(--u));}
-/* The detail pages carry the same ornament in their
-   footers (added 2026-12-06, when the user missed it
-   there - it had only ever been the homepage's), but
-   their phone and tablet footers are the shared
-   fixed-height design with no room for it, so below
-   desktop it stays hidden; the desktop rail block
-   below shows it at the homepage's desktop size. */
+
 .about .footer-ornament,.access .footer-ornament,.grounds .footer-ornament,
 .steps .footer-ornament,.komyo .footer-ornament,.enmusubi .footer-ornament,
 .events .footer-ornament,.faq .footer-ornament,.gods .footer-ornament{
   display:none;
 }
-/* The footer's link groups used to share the menu's
-   .menu-group styles; when the menu became an accordion the
-   two had to be separated (the menu's new rules broke the
-   footer's layout), so the footer has its own class carrying
-   the original styling. */
-/* Heading size follows the opened menu's group headings (22),
-   at the user's direction on 2026-12-04 - the draft's 30 felt
-   too big. The footer links were already the menu's link size
-   (16), and the copy line has no menu counterpart. */
-/* The footer's typesetting follows the opened menu's, at the
-   user's direction on 2026-12-04: same heading and link
-   sizes, the links indented 20 like the menu's, the same
-   heading-to-links gap (23), link gap (10) and line height
-   (1.44), and the menu's group gap (33). The links carried
-   the footer's own underlines until 2026-12-08, when the
-   user had them removed at every size - the desktop links
-   answer hover with the nav's growing hairline instead. */
+
 .fgroup h3{font-size:calc(22 * var(--u));font-weight:500;line-height:1.26;margin-bottom:calc(23 * var(--u));}
 .fgroup a{
   display:block;font-size:calc(16 * var(--u));font-weight:400;line-height:1.44;width:fit-content;
   margin-left:calc(20 * var(--u));
-  /* One step softer than the headings' cream, so the
-     footer's two levels read by colour - the hierarchy
-     the desktop footer already had (the user's
-     direction, 2026-12-08, extended to all sizes).
-     The step was #eaccc4 at first; the user found it
-     too pale to read on the red and had it deepened
-     to #f3d5c8 on 2026-12-09 - still one step below
-     the headings, but warmer and clearer. */
+  
   color:#f3d5c8;
   text-decoration:none;margin-top:calc(10 * var(--u));
 }
@@ -661,22 +344,11 @@ body.menu-open .menu-btn span:nth-child(3){
   font-size:calc(12 * var(--u));
 }
 
-/* Nav variant for a page whose top is a dark photo (the About
-   page's hero): cream title and menu lines over the photo; once
-   the bar picks up its opaque cream background (.scrolled)
-   they take the usual colours, so they stay readable. */
 .nav.on-dark .logo{color:var(--cream);}
 .nav.on-dark .menu-btn span{background:var(--cream);}
 .nav.on-dark.scrolled:not(.nav-hidden) .logo{color:#be7568;}
 .nav.on-dark.scrolled:not(.nav-hidden) .menu-btn span{background:#be7568;}
 
-/* About page (about.html): one tall canvas at the draft's
-   coordinates (402 x 4731), like the concept cards' stages -
-   every block sits at its Figma position. The footer block is
-   the homepage's footer, placed at the draft's position. (The
-   draft also carries a stray second copyright line floating
-   inside the footer's upper area; the footer's own copyright
-   line is the real one, so the stray is not reproduced.) */
 .about{position:relative;height:calc(4782 * var(--u));}
 .about-hero{
   position:absolute;top:0;left:0;
@@ -696,14 +368,7 @@ body.menu-open .menu-btn span:nth-child(3){
 .about-hero-sub{font-size:calc(24 * var(--u));line-height:1;}
 .about-hero-main{margin-top:calc(8 * var(--u));font-size:calc(64 * var(--u));line-height:1;font-weight:600;white-space:nowrap;}
 .about-scroll{
-  /* The top is the design's 751 on screens at least as tall
-     as the hero, but never lower than 149 units above the
-     screen's bottom edge: at the plain 751 the indicator fell
-     below the fold on short, wide phones (the hero is taller
-     than those screens) and could not be seen at all (the
-     user's report, 2026-12-04). 149 = 900 - 751, so the
-     indicator keeps the design's distance from whichever
-     bottom edge comes first. */
+  
   position:absolute;top:min(calc(751 * var(--u)), calc(var(--app-h, 100dvh) - (149 * var(--u))));left:calc(362 * var(--u));
   width:calc(19 * var(--u));height:calc(70 * var(--u));
 }
@@ -729,17 +394,7 @@ body.menu-open .menu-btn span:nth-child(3){
   font-size:calc(14 * var(--u));font-weight:400;line-height:1.7;letter-spacing:calc(1.12 * var(--u));
 }
 .about-intro .dropcap{font-size:calc(48 * var(--u));}
-/* The enlarged first letter must not stretch its
-   line (the user's direction, 2026-12-08): with no
-   line-height of its own the letter adds no height
-   to the line box, and a slight downward shift
-   brings the big glyph's metric top back inside
-   the line, so the first line keeps the paragraph's
-   own height exactly - verified: each intro's
-   height with the drop cap equals its height
-   without one, at phone, tablet and desktop sizes.
-   The glyph still paints at its full size, rising
-   into the intro's top margin. */
+
 .about-intro .dropcap,.grounds-intro .dropcap,.komyo-intro .dropcap,.enmusubi-intro .dropcap,.gods-intro .dropcap{line-height:0;vertical-align:-0.07em;}
 .about-intro .strong{font-weight:600;}
 .about-img-full{
@@ -772,22 +427,9 @@ body.menu-open .menu-btn span:nth-child(3){
 }
 .about .footer{position:absolute;top:calc(3969 * var(--u));left:0;width:100%;margin-top:0;}
 
-/* Gods page (gods.html): one tall canvas at the draft's
-   coordinates (402 x 9526), same construction as the About
-   page. Each god's parts (head / photo / text)
-   sit at their Figma positions; the gh/gp/gd/gl numbered
-   classes carry the per-god tops. (The draft also carries a
-   stray IMG_8952 layer at y122, fully hidden behind the hero
-   photo; it is not reproduced.) */
 .gods{
   position:relative;
-  /* Accordion shifts, in design units: each open accordion
-     sets its variable (--s2 the 2F list collapse, --s3 the
-     媽祖殿 expansion, --s4 the 仏教諸尊 expansion, --s5 the
-     道教諸神・天公廟 expansion, --s6 the 済公道場 expansion) and the
-     canvas height and the links/footer transforms are
-     computed from the sum, so the accordions compose in
-     any combination. */
+  
   --s2:0;--s3:0;--s4:0;--s5:0;--s6:0;
   height:calc((9566 + var(--s2) + var(--s3) + var(--s4) + var(--s5) + var(--s6)) * var(--u));
 }
@@ -814,14 +456,7 @@ body.menu-open .menu-btn span:nth-child(3){
 .gods-hero-sub{font-size:calc(24 * var(--u));line-height:1;}
 .gods-hero-main{margin-top:calc(8 * var(--u));font-size:calc(64 * var(--u));line-height:1;font-weight:600;white-space:nowrap;}
 .gods-scroll{
-  /* The top is the design's 751 on screens at least as tall
-     as the hero, but never lower than 149 units above the
-     screen's bottom edge: at the plain 751 the indicator fell
-     below the fold on short, wide phones (the hero is taller
-     than those screens) and could not be seen at all (the
-     user's report, 2026-12-04). 149 = 900 - 751, so the
-     indicator keeps the design's distance from whichever
-     bottom edge comes first. */
+  
   position:absolute;top:min(calc(751 * var(--u)), calc(var(--app-h, 100dvh) - (149 * var(--u))));left:calc(362 * var(--u));
   width:calc(19 * var(--u));height:calc(70 * var(--u));
 }
@@ -849,7 +484,7 @@ body.menu-open .menu-btn span:nth-child(3){
   font-size:calc(14 * var(--u));font-weight:400;line-height:1.7;letter-spacing:calc(1.12 * var(--u));
 }
 .gods-intro .dropcap{font-size:calc(48 * var(--u));}
-/* Floor header above the gods list */
+
 .gods-floor-top{
   position:absolute;top:calc(1417 * var(--u));left:calc(20 * var(--u));
   width:calc(362 * var(--u));height:calc(60 * var(--u));
@@ -873,7 +508,7 @@ body.menu-open .menu-btn span:nth-child(3){
   border-top:calc(1.4 * var(--u)) solid #be7568;border-right:calc(1.4 * var(--u)) solid #be7568;
   transform:translate(-50%,-50%) rotate(135deg);
 }
-/* The nine gods */
+
 .god-head{
   position:absolute;left:calc(40 * var(--u));width:calc(322 * var(--u));
   color:#be7568;font-weight:600;
@@ -907,13 +542,7 @@ body.menu-open .menu-btn span:nth-child(3){
 .gl1{top:calc(2148 * var(--u));}.gl2{top:calc(2855 * var(--u));}.gl3{top:calc(3592 * var(--u));}
 .gl4{top:calc(4396 * var(--u));}.gl5{top:calc(5089 * var(--u));}.gl6{top:calc(5831 * var(--u));}
 .gl7{top:calc(6581 * var(--u));}.gl8{top:calc(7327 * var(--u));}
-/* Floor menu: each floor is a 60-unit header row (divider
-   line, centred name + floor, chevron). The 媽祖殿 header is
-   a button: it opens the 3rd floor's god list (Figma
-   692:1123) in a grid body under the row while the links and
-   footer below slide down by the list's height (the .f3-open
-   rules at the end of this section) - the other floors get
-   the same treatment as their designs arrive. */
+
 .gods-floors{
   position:absolute;top:calc(8160 * var(--u));left:calc(20 * var(--u));
   width:calc(362 * var(--u));
@@ -931,8 +560,7 @@ body.menu-open .menu-btn span:nth-child(3){
 }
 .gfloor-rname{display:block;font-size:calc(15 * var(--u));font-weight:600;line-height:1.2;}
 .gfloor-rsub{display:block;font-size:calc(14 * var(--u));font-weight:400;line-height:1.4;}
-/* In the draft, the 天公廟 / 別棟 subs carry a slightly
-   tighter tracking than the other rows: 1.12, not 1.2. */
+
 .gfloor-rsub.sm{letter-spacing:calc(1.12 * var(--u));}
 .gfloor-chev{
   position:absolute;top:calc(18 * var(--u));left:calc(323 * var(--u));
@@ -952,21 +580,7 @@ body.menu-open .menu-btn span:nth-child(3){
 }
 .gfloor-body-in{overflow:hidden;min-height:0;}
 .gfloor.open .gfloor-body{grid-template-rows:1fr;}
-/* The 3rd floor's god list (Figma 692:1123): the draft frame
-   is the expanded area itself - the list starts 54 under the
-   媽祖殿 row and the area is 3817 tall. Entries reuse the 2F
-   type styles (.god-catch / .god-name); their text is two
-   plain paragraphs (no bold lead) and there are no divider
-   lines. The draft's first entry （天上聖母（媽祖）) was
-   removed on 2026-12-08 at the user's direction and its
-   photo (maso0044) reassigned to 粉面の媽祖, whose slot was
-   an empty white box in the draft; the remaining entries
-   shifted up by the removed entry's 687 pitch. The draft
-   also sat 粉面's slot 29 too high, so its title overlapped
-   the photo (invisible while the slot was a white box);
-   fp3/fd3 now use the standard offsets (head +86 / +423)
-   and the entry's DOM order is head, photo, desc like the
-   others, so the flow tiers stack it correctly too. */
+
 .f3-area{
   position:relative;left:calc(20 * var(--u));
   width:calc(322 * var(--u));height:calc(3817 * var(--u));
@@ -989,9 +603,7 @@ body.menu-open .menu-btn span:nth-child(3){
 .fh4{top:calc(1395 * var(--u));}.fp4{top:calc(1481 * var(--u));}.fd4{top:calc(1818 * var(--u));}
 .fh5{top:calc(2058 * var(--u));}.fp5{top:calc(2143 * var(--u));}.fd5{top:calc(2479 * var(--u));}
 .fh6{top:calc(2719 * var(--u));}.fp6a{top:calc(2804 * var(--u));}.fp6b{top:calc(3140 * var(--u));}.fd6{top:calc(3476 * var(--u));}
-/* The 4th floor's god list (Figma 692:1161), same
-   construction: the draft frame is the expanded area, the
-   list starts 49 under the 仏教諸尊 row, area 5182 tall. */
+
 .f4-area{
   position:relative;left:calc(20 * var(--u));
   width:calc(322 * var(--u));height:calc(5182 * var(--u));
@@ -1004,9 +616,7 @@ body.menu-open .menu-btn span:nth-child(3){
 .h46{top:calc(3338 * var(--u));}.p46{top:calc(3416 * var(--u));}.d46{top:calc(3746 * var(--u));}
 .h47{top:calc(3986 * var(--u));}.p47{top:calc(4072 * var(--u));}.d47{top:calc(4408 * var(--u));}
 .h48{top:calc(4624 * var(--u));}.p48{top:calc(4710 * var(--u));}.d48{top:calc(5047 * var(--u));}
-/* The 天公廟 god list (Figma 692:1211), same construction:
-   the draft frame is the expanded area, the list starts 47
-   under the 道教諸神 row, area 4179 tall. */
+
 .tg-area{
   position:relative;left:calc(20 * var(--u));
   width:calc(322 * var(--u));height:calc(4179 * var(--u));
@@ -1016,12 +626,7 @@ body.menu-open .menu-btn span:nth-child(3){
 .ht3{top:calc(1671 * var(--u));}.pt3{top:calc(1757 * var(--u));}.dt3{top:calc(2094 * var(--u));}
 .ht4{top:calc(2454 * var(--u));}.pt4{top:calc(2540 * var(--u));}.dt4{top:calc(2876 * var(--u));}
 .ht5{top:calc(3212 * var(--u));}.pt5{top:calc(3298 * var(--u));}.dt5{top:calc(3635 * var(--u));}
-/* The 済公道場 god list (Figma 692:1243), same construction:
-   the draft frame is the expanded area, the list starts 51
-   under the 済公道場 row, area 2698 tall. Its heads differ
-   from the other floors: the names are terra (the catches
-   stay #be7568), the first two names are 40px not 42, and
-   each description has a blank line between its paragraphs. */
+
 .jg-area{
   position:relative;left:calc(20 * var(--u));
   width:calc(322 * var(--u));height:calc(2698 * var(--u));
@@ -1044,20 +649,7 @@ body.menu-open .menu-btn span:nth-child(3){
   text-decoration:underline;text-decoration-thickness:calc(1 * var(--u));text-underline-offset:calc(3 * var(--u));white-space:nowrap;
 }
 .gods .footer{position:absolute;top:calc(8753 * var(--u));left:0;width:100%;margin-top:0;}
-/* The floor header is an accordion button for the gods list.
-   The list sits in a full-page wrapper (.gods-list) whose
-   height is the collapse: it shrinks from the list's bottom
-   (8035) to its top (1498), clipping the gods away from the
-   bottom up - the same squeeze as the menu's link lists -
-   while the floor menu, links and footer below slide up in
-   step and the canvas height shrinks to match. Everything
-   below shifts by 6683, which lands the floor menu's top
-   line exactly 60 under the header's line: closed, the
-   header reads as the first of five equal 60-unit rows (its
-   own text and chevron are centred in that band, like the
-   floor rows below). The wrapper shrinks by the same 6683
-   (8035 to 1352), keeping its clip edge a constant 85 above
-   the menu's top. */
+
 .gods{transition:height .9s cubic-bezier(.65,0,.35,1);}
 .gods-floor-chev{transition:transform .5s ease;}
 .gods-floors,.gods-links,.gods .footer{transition:transform .9s cubic-bezier(.65,0,.35,1);}
@@ -1074,22 +666,10 @@ body.menu-open .menu-btn span:nth-child(3){
 .gods.list-closed .god-tag{visibility:hidden;transition:visibility 0s .9s;}
 .gods.list-closed .gods-floor-chev{transform:rotate(-90deg);}
 .gods.list-closed .gods-floors{transform:translateY(calc(-6683 * var(--u)));}
-/* The links and footer ride the summed accordion shifts
-   (the variables on .gods); the links keep their -50% X
-   centring alongside. */
+
 .gods-links{transform:translateX(-50%) translateY(calc((var(--s2) + var(--s3) + var(--s4) + var(--s5) + var(--s6)) * var(--u)));}
 .gods .footer{transform:translateY(calc((var(--s2) + var(--s3) + var(--s4) + var(--s5) + var(--s6)) * var(--u)));}
-/* The floor expansions (.f3-open / .f4-open / .tg-open / .jg-open) only set their
-   shift variables on .gods (see the .gods rule); the canvas
-   height and the links/footer transforms above are computed
-   from the sum. */
 
-/* Access page (Figma 692:1000): one tall canvas at the draft's
-   coordinates (402 x 3716 of content), like the About and Gods
-   pages. The hero photo is the draft's own manual crop of
-   maso0088: the design places the image at 234.67% x 157.42%
-   of the frame, offset -61.68% / -27.36% - kept as percentages
-   so the crop is exact at any size. */
 .access{position:relative;height:calc(3711 * var(--u));}
 .access-hero{
   position:absolute;top:0;left:0;
@@ -1112,13 +692,7 @@ body.menu-open .menu-btn span:nth-child(3){
   width:calc(229 * var(--u));text-align:center;color:#be7568;
   font-size:calc(16 * var(--u));font-weight:600;line-height:1.7;letter-spacing:calc(1.28 * var(--u));white-space:nowrap;
 }
-/* The embedded Google map (the user's direction,
-   2026-12-13): Google's own embed, standard colours,
-   draggable, in the screenshot's exact box at every
-   size; display:block keeps the inline baseline gap
-   out of the phone canvas. No tint layer or filter:
-   every overlay/filter trial made the map vanish in
-   the user's browser, so it stays plain. */
+
 .access-map{
   position:absolute;top:calc(1173 * var(--u));left:calc(41 * var(--u));
   width:calc(322 * var(--u));height:calc(322 * var(--u));
@@ -1145,12 +719,7 @@ body.menu-open .menu-btn span:nth-child(3){
   position:absolute;color:#be7568;
   font-size:calc(22 * var(--u));font-weight:500;letter-spacing:calc(1.76 * var(--u));white-space:nowrap;
 }
-/* Each section sits centred between its divider lines
-   (the user's direction, 2026-12-13, as on the komyo
-   page): the draft's tops left the content a little
-   high in every span, so each section moves down as
-   one block - hours +6, train +9, car +7 - keeping
-   its internal spacing. */
+
 .access-h-hours{top:calc(1760 * var(--u));left:calc(40 * var(--u));}
 .access-h-train{top:calc(1980 * var(--u));left:calc(41 * var(--u));}
 .access-h-car{top:calc(2279 * var(--u));left:calc(42 * var(--u));}
@@ -1192,15 +761,6 @@ body.menu-open .menu-btn span:nth-child(3){
 }
 .access .footer{position:absolute;top:calc(2898 * var(--u));left:0;width:100%;margin-top:0;}
 
-/* Grounds guide page (Figma 692:841): one tall canvas at the
-   draft's coordinates (402 x 4302), like the other detail
-   pages. The hero is maso0090 in the draft's own manual crop
-   (the image at 230.07% x 154.18% of the frame, offset
-   -20.38% / -46.68%, kept as percentages). It uses its own
-   asset (maso0090-hero.webp, this draft's export): the hero
-   instance carries a WIDER crop of the photo than card A's
-   maso0090.webp, and reusing that asset showed a wrongly
-   zoomed KV (the user's check, 2026-12-04). */
 .grounds{position:relative;height:calc(4277 * var(--u));}
 .grounds-hero{
   position:absolute;top:0;left:0;
@@ -1248,10 +808,7 @@ body.menu-open .menu-btn span:nth-child(3){
   position:absolute;top:calc(2680 * var(--u));left:calc(40 * var(--u));
   width:calc(322 * var(--u));height:calc(420.18 * var(--u));background:#fff;
 }
-/* The single link is centred in the band between the
-   last caption (bottom 3167) and the footer (top 3489) -
-   it sat high as drawn in the draft (the user's report,
-   2026-12-05). */
+
 .grounds-links{
   position:absolute;top:calc(3292 * var(--u));left:50%;transform:translateX(-50%);
   display:flex;flex-direction:column;align-items:center;
@@ -1262,11 +819,6 @@ body.menu-open .menu-btn span:nth-child(3){
 }
 .grounds .footer{position:absolute;top:calc(3464 * var(--u));left:0;width:100%;margin-top:0;}
 
-/* Worship steps page (Figma 692:865): one tall canvas at the
-   draft's coordinates (402 x 4385), like the other detail
-   pages. The hero is IMG_9216 in the draft's own manual crop
-   (the image at 179.03% x 119.96% of the frame, offset
-   -48.01% / -3.77%, kept as percentages). */
 .steps{position:relative;height:calc(4373 * var(--u));}
 .steps-hero{
   position:absolute;top:0;left:0;
@@ -1289,21 +841,7 @@ body.menu-open .menu-btn span:nth-child(3){
   text-align:center;color:#be7568;
   font-size:calc(16 * var(--u));font-weight:600;line-height:1.7;letter-spacing:calc(1.28 * var(--u));white-space:nowrap;
 }
-/* The four steps: a numbered theme row (a solid circle with
-   the step number, then the title), a photo box and the
-   description. The boxes start as empty white placeholders
-   (the draft's photos were not placed); all four steps
-   now hold the user's photos (maso0047, an incense
-   close-up; IMG_9186, the outdoor incense burner;
-   Frame 33, the three halls' altar statues in strips;
-   maso0009 1, the lotus lamps - all added 2026-12-05)
-   at the boxes' exact geometry, cover-fitted like the
-   grounds page's photos - the photos are square, so
-   nothing is cropped. The white .step-box placeholder
-   rule was removed once the last box was filled.
-   All four steps are terra. (The draft drew step 4's circle
-   and title in the site red; the user called that their own
-   mistake and had it unified with steps 1-3 on 2026-12-04.) */
+
 .step-theme{
   position:absolute;left:calc(40 * var(--u));
   display:flex;align-items:center;gap:calc(14 * var(--u));
@@ -1337,10 +875,7 @@ body.menu-open .menu-btn span:nth-child(3){
 .step-desc.d2{top:calc(2177 * var(--u));}
 .step-desc.d3{top:calc(2681 * var(--u));}
 .step-desc.d4{top:calc(3185 * var(--u));}
-/* The single link is centred in the band between the
-   last description (bottom 3245) and the footer (top
-   3572) - it sat slightly high as drawn in the draft
-   (the user's report, 2026-12-05). */
+
 .steps-links{
   position:absolute;top:calc(3385 * var(--u));left:50%;transform:translateX(-50%);
   display:flex;flex-direction:column;align-items:center;
@@ -1351,11 +886,6 @@ body.menu-open .menu-btn span:nth-child(3){
 }
 .steps .footer{position:absolute;top:calc(3560 * var(--u));left:0;width:100%;margin-top:0;}
 
-/* Light offering page (Figma 692:927): one tall canvas at
-   the draft's coordinates (402 x 3887), like the other detail
-   pages. The hero is maso0058 in the draft's own manual crop
-   (the image at 204.71% x 137.17% of the frame, offset
-   -36.4% / -30.48%, kept as percentages). */
 .komyo{position:relative;height:calc(3888 * var(--u));}
 .komyo-hero{
   position:absolute;top:0;left:0;
@@ -1373,8 +903,7 @@ body.menu-open .menu-btn span:nth-child(3){
 }
 .komyo-hero-sub{font-size:calc(24 * var(--u));line-height:1;}
 .komyo-hero-main{margin-top:calc(8 * var(--u));font-size:calc(64 * var(--u));line-height:1;font-weight:600;white-space:nowrap;}
-/* The staggered two-line lead, the gods page's pattern:
-   line 2 sits lower and further right. */
+
 .komyo-lead{
   position:absolute;top:calc(989 * var(--u));left:0;width:100%;
   color:#be7568;font-size:calc(16 * var(--u));font-weight:600;line-height:1.7;letter-spacing:calc(1.28 * var(--u));
@@ -1404,11 +933,7 @@ body.menu-open .menu-btn span:nth-child(3){
   position:absolute;left:calc(40 * var(--u));width:calc(322 * var(--u));
   color:#be7568;font-size:calc(14 * var(--u));font-weight:400;line-height:1.7;letter-spacing:calc(1.12 * var(--u));
 }
-/* The sections sit centred between their divider lines
-   (the user's direction, 2026-12-13), not at the draft's
-   tops, which left them hard against the lower line:
-   each top is the midpoint of the line-to-line span
-   less half the section's height. */
+
 .komyo-sec.s1{top:calc(2370 * var(--u));}
 .komyo-sec.s2{top:calc(2558 * var(--u));}
 .komyo-sec-h{font-size:calc(16 * var(--u));font-weight:500;letter-spacing:calc(1.28 * var(--u));}
@@ -1422,21 +947,6 @@ body.menu-open .menu-btn span:nth-child(3){
 }
 .komyo .footer{position:absolute;top:calc(3075 * var(--u));left:0;width:100%;margin-top:0;}
 
-/* Enmusubi page (enmusubi.html): the Figma 縁結び祈願 draft
-   (692:910, canvas 402 x 2751 of content - the draft frame is
-   5010 with trailing blank and a stray copyright text at
-   4121, neither reproduced). Same family as the Komyo page:
-   hero with the draft's own manual crop (the maso0160 image
-   at 178.17% x 119.4% of the frame, offset -29.43% / -14.4%,
-   kept as percentages), black-10% shade, hero title at 284
-   (the settled detail-page height; the draft's own is 350),
-   the staggered lead, and an intro whose drop cap is the
-   48-unit 「運」 (the opening 「 stays at body size, as
-   drawn). The long blank between the intro and the bottom
-   link is the draft's own - nothing is drawn there. The
-   bottom link's rendered text is 「光明灯」 (its layer name
-   says よくある質問; the rendered text is followed, as
-   before) and points to komyo.html. */
 .enmusubi{position:relative;height:calc(3355 * var(--u));}
 .enmusubi-hero{
   position:absolute;top:0;left:0;
@@ -1476,28 +986,6 @@ body.menu-open .menu-btn span:nth-child(3){
 }
 .enmusubi .footer{position:absolute;top:calc(2542 * var(--u));left:0;width:100%;margin-top:0;}
 
-/* Annual events page (events.html): the Figma お知らせ
-   draft (692:943) - the frame is named お知らせ but its hero
-   title is 年間行事, and that is the page's subject (the
-   menu's solo 年間行事 link leads here). The draft frame
-   is 3343 with a stray copyright text at 4121, neither
-   reproduced. Hero = IMG_9219 in the draft's own manual
-   crop (223.53% x 149.8% of the frame, offset -28.29% /
-   -11.38%), black-10% shade, the single 64-unit title at
-   284 (the settled detail-page height; the draft's own is
-   386). The draft's body was a placeholder
-   (「コンテンツ / 準備中」); the content was designed on
-   2026-12-05 from the user's materials on the lunar
-   festival year, in the site's idiom and in flow (the FAQ
-   page's pattern): a centred lead, the general lunar dates
-   as a divider-ruled list (the Mazu date marked in the
-   site red - it is the temple's key annual festival),
-   three note blocks and the footer. The first two note
-   blocks' content is centred between its divider lines:
-   the heading's top padding and the gap below the
-   paragraph (the next block's top margin) are both 33.
-   Below the last block the footer keeps the FAQ page's
-   125 gap, at the user's direction. */
 .events{position:relative;}
 .events-hero{
   position:absolute;top:0;left:0;
@@ -1513,9 +1001,7 @@ body.menu-open .menu-btn span:nth-child(3){
   position:absolute;top:calc(360 * var(--u));left:50%;transform:translate(-50%,-50%);
   text-align:center;color:#fff;font-size:calc(64 * var(--u));font-weight:600;line-height:1;white-space:nowrap;
 }
-/* The 982 offset clears the 900-tall hero; it is padding,
-   not margin, so it cannot collapse through the main
-   (the FAQ page's lesson). */
+
 .events-body{padding-top:calc(982 * var(--u));}
 .events-lead{
   text-align:center;color:#be7568;
@@ -1556,34 +1042,6 @@ body.menu-open .menu-btn span:nth-child(3){
 }
 .events .footer{margin-top:calc(125 * var(--u));}
 
-/* FAQ page (faq.html): the Figma よくある質問 draft
-   (692:959). The hero is the maso0158 photo (217.39% x
-   145.69% of the frame, offset -44.2% / -22.79%) plus the
-   black-10% shade - the draft also stacked a maso0090
-   layer under it, which the user said was a leftover they
-   forgot to delete, so it is not used; title at 284 (the settled
-   detail-page height; the draft's own is 343), its main
-   title on two lines as drawn （よくある / 質問）. Below the
-   intro the page is a FLOW list, not an absolute canvas:
-   each question is an accordion in the gods page's manner
-   (the answer's wrapper unfolds on a grid row, 0fr/1fr, .9s easeInOutCubic
-   and everything below slides in step; the chevron points
-   down while open and rotates to point right while closed;
-   items start CLOSED and open on tap, the user's direction
-   on 2026-12-04). Items 1-2 are the user's own
-   text; items 3-8 are the questions from the draft's memo
-   list (692:955) with answers drafted by Muse at the
-   user's request, awaiting the user's revision. The
-   draft's links trio sits after the list and the shared
-   footer after that (draft gaps: list-to-links as drawn on
-   the other pages, links-to-footer 125). The stray
-   copyright text (692:960) is not reproduced. The 1146
-   offset to the list is main's padding-top, NOT the list's
-   margin-top: a first-child margin collapses through main
-   (everything above the list is absolutely positioned) and
-   shoves the whole page down by the full offset, hero
-   included — that bug shipped on 2026-12-04 and was caught
-   on the user's screen; padding does not collapse. */
 .faq{position:relative;padding-top:calc(1146 * var(--u));}
 .faq-hero{
   position:absolute;top:0;left:0;
@@ -1615,16 +1073,7 @@ body.menu-open .menu-btn span:nth-child(3){
   font:inherit;color:inherit;text-align:left;
   cursor:pointer;
 }
-/* The question row never moves when an item toggles - the
-   gods page's accordion model: the header is fixed and only
-   what sits below it glides. So the closed state's balancing
-   air lives UNDER the answer wrapper, as the item's own
-   bottom padding: closed, the question (14 above it) is
-   centred between the divider lines by the matching 14
-   below; open, that padding is gone and the answer's own
-   spacing rules the layout. The padding transition runs on
-   the same curve as the answer's height animation, so the
-   blocks below slide in step instead of jumping. */
+
 .faq-item{transition:padding-bottom .9s cubic-bezier(.65,0,.35,1);}
 .faq-item.closed{padding-bottom:calc(14 * var(--u));}
 .faq-q{
@@ -1643,16 +1092,7 @@ body.menu-open .menu-btn span:nth-child(3){
   border-top:calc(1 * var(--u)) solid #c97464;border-right:calc(1 * var(--u)) solid #c97464;
   transform:translate(-50%,-50%) rotate(135deg);
 }
-/* The answer unfolds on a grid row, 0fr to 1fr - the gods
-   page's floor-body mechanism, pure CSS. (It used to be a JS
-   px-height animation: the measured inline height fought the
-   class rule, so opening snapped and then crept - the jitter
-   the user flagged on 2026-12-04.) The grid item is the
-   padding-free .faq-a-in, exactly like gods' .gfloor-body-in:
-   a grid row cannot shrink below its item's own padding, so
-   with the answer's 14+23 padding on the item itself the
-   closed row stuck at 37 units and every answer stayed
-   half-visible (the user's report, 2026-12-04). */
+
 .faq-a-wrap{display:grid;grid-template-rows:1fr;transition:grid-template-rows .9s cubic-bezier(.65,0,.35,1);}
 .faq-item.closed .faq-a-wrap{grid-template-rows:0fr;}
 .faq-a-in{overflow:hidden;min-height:0;}
@@ -1671,33 +1111,6 @@ body.menu-open .menu-btn span:nth-child(3){
 }
 .faq .footer{margin-top:calc(125 * var(--u));}
 
-/* The detail hero titles were tried in the brush
-   face, Yuji Syuku, on 2026-12-09 and reverted the
-   same morning at the user's direction - they stay
-   in the body face, Zen Old Mincho; only the site
-   title uses the brush face. */
-
-/* Detail pages: on load, the hero title rises in
-   with the homepage entrance's motion - 24 up while
-   fading in, 1.8s on the same curve, the sub line
-   leading and the main line following (the events
-   title is a single element and rises alone). This
-   is the original 2026-12-04 arrangement for phone
-   and tablet. On 2026-12-07 the user had the
-   animation moved to the lead AT DESKTOP SIZE ONLY
-   and the titles stand still there; the move was
-   wrongly applied at every size, and the user had
-   it put back here on 2026-12-08 - the desktop
-   layer below carries the lead version instead.
-   The rise animates the separate `translate`
-   property, never `transform`: several animated
-   elements centre themselves with transform:
-   translateX(-50%) on phones (and the tablet layer
-   resets that to none), and a transform animation
-   would override it and leave the element shifted -
-   the bug the user caught on 2026-12-07. The
-   individual translate property composes with any
-   transform of the element's own instead. */
 @keyframes hero-rise{
   from{opacity:0;translate:0 calc(24 * var(--u));}
   to{opacity:1;translate:0 0;}
@@ -1723,82 +1136,21 @@ body.menu-open .menu-btn span:nth-child(3){
   .gods-lead-2,.komyo-lead-b,.enmusubi-lead-b{animation:none;}
 }
 
-/* ============================================================
-   Tablet layout (begun 2026-12-05 at the user's
-   direction with the homepage; the About page followed
-   the same day, and the remaining eight detail pages
-   after it, each with the same treatment).
-
-   The phone design scales everything with the viewport
-   (--u = 100vw / 402, uncapped), which on a tablet blows
-   the type up to poster size and leaves the extra width
-   unused. Following ordinary tablet practice, this layer
-   instead: caps the chrome (nav, menu, footer) at fixed,
-   readable sizes; gives the three homepage sections a
-   two-column layout (photo beside text, the middle one
-   reversed) so the width is used by the layout, not by
-   inflating the text; and centres card A's texts at
-   readable sizes over its full-bleed photo. The concept
-   cards B-D keep their proportional geometry, but their
-   type is capped per tier (see the cards block below).
-   The loader is self-contained in index.html and carries
-   its own tablet rules there.
-
-   The breakpoints are pure size ranges, never device
-   models: the tablet layout runs from 600px wide up
-   (with min-height 600, which keeps landscape phones -
-   short screens - on the phone layout), and a second
-   tier below 900px narrows the type and padding for
-   smaller tablets (see its own block). The range was
-   tuned on the iPad Pro and iPad mini sizes, but 600px
-   is the entry so the smaller Android tablets and
-   foldables in the 600-743 band are covered too, not
-   just the two iPads (the user's confirmation, 2026-12-
-   05). Portrait phones top out around 480px wide, so
-   nothing in the 600+ range can be a phone. Scoping:
-   the shared chrome (nav, menu, footer, underlines) is
-   scoped to .tab, a class a page's wrapper carries when
-   the page opts into the tablet layout; page content is
-   scoped to the page's own class (.home for the
-   homepage, .about for the About page) or, on the detail
-   pages, to their page-prefixed classes. All ten pages
-   now opt in.
-   ============================================================ */
 @media (min-width:600px) and (min-height:600px){
 
-  /* Nav: a fixed-height bar with a readable title,
-     instead of the unit-scaled 115px bar. The arrangement
-     itself is NOT changed - button at the left, title
-     centred, as on the phone (the user's rule, 2026-12-05;
-     an arrangement change was tried and reverted). */
-  /* Bar height 68px on the large tier (was 76 - a
-     touch tall, the user's report, 2026-12-05); the
-     small tier below takes 60px instead. */
+  
+  
   .tab .nav{height:68px;padding-left:32px;padding-right:32px;}
   .tab .logo{font-size:29px;}
   .tab .menu-btn{width:26px;gap:6px;padding:4px 0;}
   .tab .menu-btn span{height:2px;}
-  /* The open state's x is formed by sliding the outer
-     bars by exactly one pitch (bar height + gap) - the
-     base rules compute that pitch in fluid units, which
-     no longer matches this fixed-size button, so the bars
-     overshot and the x splayed apart (the user's bug
-     report, 2026-12-05). Here the pitch is 2 + 6 = 8px. */
+  
   body.menu-open .tab .menu-btn span:nth-child(1){transform:translateY(8px) rotate(45deg);}
   body.menu-open .tab .menu-btn span:nth-child(3){transform:translateY(-8px) rotate(-45deg);}
   .tab .nav-sns{gap:16px;}
   .tab .nav-sns img{height:18px;}
 
-  /* Menu overlay: the list runs the full width between
-     the side margins, as on the phone, and the group
-     chevrons ride its right edge (left: calc(100% - 21px)
-     below), spreading naturally with the screen instead
-     of sitting at a fixed offset (the user's direction,
-     2026-12-05). The list's whole rhythm (group gaps,
-     link gaps, indents) is fixed pixels here - the first
-     pass had only sized the type, leaving the phone's
-     fluid-unit gaps in place (the user's "half-adjusted"
-     report, 2026-12-05). */
+  
   .tab .menu-list{margin:128px 48px 48px;width:auto;}
   .tab .menu-group{margin-top:28px;}
   .tab .menu-group.g3,.tab .menu-group.solo{margin-top:28px;}
@@ -1813,54 +1165,22 @@ body.menu-open .menu-btn span:nth-child(3){
   .tab .menu-chev::before{width:11.9px;height:11.9px;border-width:2px;}
   .tab .menu-sns{height:26px;gap:24px;margin-bottom:48px;}
 
-  /* Card A: the same centred composition, at tablet
-     reading sizes; the photo stays full-bleed below. */
+  
   .home .card-a{padding-top:210px;}
   .home .card-a-lead{font-size:30px;letter-spacing:4px;padding-left:4px;}
   .home .card-line{width:26px;margin-top:18px;}
   .home .card-a-body{font-size:19px;margin-top:14px;}
-  /* The loader's emblem and this ornament are the same
-     artwork at the same size (120px here, 104px in the
-     small tier, in the loader's inline styles too), so
-     the loader hands over to the page seamlessly - the
-     phone's arrangement. The fluid width unit had left
-     the loader's emblem at ~129-172px while this fixed
-     88px read small (the user's report, 2026-12-05). */
+  
   .home .card-a-ornament{width:120px;height:61.85px;margin-top:44px;}
 
-  /* Cards B-D: the dots and card D's link are capped at
-     fixed sizes, and so are the card texts: they ride
-     --uy, which at a tall tablet's height (1366 on the
-     large iPad) inflates them well past reading size and
-     crowds the card (the user's report, 2026-12-05). The
-     caps keep the phone's B:D ratio (16:15), and the
-     line-height opens up a touch for air. */
+  
   .home .card-page{font-size:14px;}
   .home .card .text-link{font-size:18px;}
   .home .card-center-text{font-size:20px;line-height:1.8;}
   .home .card-d .card-center-text{font-size:19px;}
 
-  /* The three sections become two-column rows: photo
-     and text in equal halves, so the dividing line sits
-     at the centre in all three (the user's direction,
-     2026-12-05; at 46% the reversed middle section's line
-     landed mirrored, at 54%). The middle (cream) section
-     reverses, for rhythm. min-width: 0 on
-     the items is load-bearing: an <img> flex item will not
-     shrink below its intrinsic width without it (its
-     automatic minimum size), which broke the two sections
-     whose photo is a bare <img> - the Mazu section's photo
-     is a <div>, so it alone laid out (the user's report,
-     2026-12-05). */
-  /* A fixed height, not a minimum: with min-height each
-     section took its own content height (the Mazu
-     section carries four paragraphs and two links, the
-     other two three paragraphs and one link), so the
-     three bands rendered at three different heights
-     (the user's report, 2026-12-05). The height is
-     sized for the tallest (Mazu) with headroom; the
-     text column is centred, so the shorter sections
-     just gain air. */
+  
+  
   .home .section{display:flex;align-items:stretch;height:620px;}
   .home .section-cream{flex-direction:row-reverse;}
   .home .section > .section-img,
@@ -1876,15 +1196,7 @@ body.menu-open .menu-btn span:nth-child(3){
   .home .section-links{margin-top:40px;gap:14px;}
   .home .section .text-link{font-size:18px;}
 
-  /* Footer: the fixed unit height (813-996 units, over
-     1500px here) becomes a natural height; the four link
-     groups stand in a single row, left to right, each
-     sized to its content so nothing wraps, with the links
-     hanging under their heading as on the phone (the
-     user's direction, 2026-12-05); the SNS row keeps a
-     clear gap above it. The ornament keeps its place
-     at the top, at card A's tablet size, with the
-     footer's top padding matched below it. */
+  
   .tab .footer{height:auto;padding:72px 48px 20px;}
   .home .footer-ornament{width:88px;height:45.36px;margin-bottom:72px;}
   .tab .footer-list{
@@ -1894,38 +1206,19 @@ body.menu-open .menu-btn span:nth-child(3){
   .tab .fgroup{flex:none;}
   .tab .fgroup h3{font-size:24px;margin-bottom:20px;}
   .tab .fgroup a{font-size:17px;margin-left:20px;}
-  /* The SNS row's gap above it is 96px: at 64 the SNS
-     and copyright sat too close under the link groups
-     (the user's report, 2026-12-05). */
+  
   .tab .footer-sns{margin-top:96px;gap:24px;}
   .tab .footer-sns img{height:26px;}
   .tab .footer-copy{font-size:13px;margin-top:14px;}
 
-  /* Underlines keep the phone's 1px line: their thickness
-     is set in units (1 * var(--u)), which the fluid unit
-     inflates to ~2px at tablet widths (the user's report,
-     2026-12-05). The same inflation hits their offset
-     (3 * var(--u)): at desktop widths the line floats
-     ~11px below the text - far too far, and on card D,
-     whose stage ends at the link, the line fell outside
-     the card and was clipped away entirely (the user's
-     report, 2026-12-06). Both metrics are fixed px here,
-     like the thickness. */
+  
   .tab .text-link,.tab .fgroup a{text-decoration-thickness:1px;text-underline-offset:3px;}
   .about-links a,.access-links a,.grounds-links a,.steps-links a,
   .komyo-links a,.enmusubi-links a,.faq-links a,.gods-links a,.god-tag{
     text-underline-offset:3px;
   }
 
-  /* About page: the phone page is an absolute canvas
-     (every block at a Figma position in units), which has
-     no tablet reading - the positions themselves would
-     inflate. Here the page reflows: the hero stays
-     full-bleed at 68vh with its title at the design's
-     proportion of the hero (284 of 900), and the blocks
-     below become a centred reading column (680px) in
-     flow, at fixed sizes. The footer leaves the canvas
-     and takes the shared tablet footer above. */
+  
   .about{height:auto;}
   .about-hero{position:relative;width:100%;height:auto;aspect-ratio:1/1;}
   .about-hero img{left:0;width:100%;height:100%;object-fit:cover;}
@@ -1944,12 +1237,7 @@ body.menu-open .menu-btn span:nth-child(3){
     font-size:17px;line-height:1.8;letter-spacing:1.36px;
   }
   .about-intro .dropcap{font-size:54px;}
-  /* The wide photo takes the text column's width
-     (680px, the same cap as the text blocks) on every
-     tablet, so image and text always align; the height
-     follows the design slot's own proportion
-     (402:358) instead of a fixed pixel height
-     (the user's direction, 2026-12-05). */
+  
   .about-img-full{
     position:static;display:block;width:100%;max-width:680px;height:auto;
     aspect-ratio:402/358;margin:72px auto 0;object-fit:cover;
@@ -1970,22 +1258,9 @@ body.menu-open .menu-btn span:nth-child(3){
   .about-links a{font-size:18px;text-decoration-thickness:1px;text-underline-offset:3px;}
   .about .footer{position:static;margin-top:96px;}
 
-  /* The eight remaining detail pages (2026-12-05, at the
-     user's direction, with the About page's settled
-     spec): each absolute phone canvas reflows the same
-     way - the hero stays full-bleed at 68vh with its
-     title at the design's proportion (284 of 900) and
-     its photo cover-fitted (no stretching; the phone
-     heroes carry per-page manual crops, which cannot
-     transfer to the wide frame), the blocks below become
-     a centred reading column (680px) in flow at fixed
-     sizes, square photos take the About page's 400px,
-     and the footer leaves the canvas for the shared
-     tablet footer. The two flow pages (events, faq) only
-     need their unit sizes capped and their columns
-     centred. Per-page notes sit with each block. */
+  
 
-  /* Access */
+  
   .access{height:auto;}
   .access-hero{position:relative;width:100%;height:auto;aspect-ratio:1/1;}
   .access-hero img{left:0;top:0;width:100%;height:100%;object-fit:cover;}
@@ -1996,13 +1271,7 @@ body.menu-open .menu-btn span:nth-child(3){
   .access-map{position:static;display:block;width:400px;height:400px;margin:56px auto 0;}
   .access-address{position:static;width:auto;max-width:680px;margin:28px auto 0;font-size:15px;line-height:1.7;text-align:center;}
   .access-map-btn{position:static;width:322px;height:50px;margin:22px auto 0;font-size:15px;border-width:1px;}
-  /* The divider lines keep the design's 200px length and
-     align to the reading column's left edge. Each section
-     is centred between its lines (the user's direction,
-     2026-12-13, as on the komyo page): the 64 + 22 margins
-     around a section become 43 + 43, the same total, and
-     the first line keeps its 64 below the map button.
-     Desktop inherits these margins. */
+  
   .access-line{position:static;display:block;width:200px;margin:43px 0 0 max(0px, calc(50% - 340px));}
   .access-line.l1{margin-top:64px;}
   .access-h{position:static;width:auto;max-width:680px;margin:43px auto 0;font-size:22px;}
@@ -2017,7 +1286,7 @@ body.menu-open .menu-btn span:nth-child(3){
   .access-links a{font-size:18px;text-decoration-thickness:1px;}
   .access .footer{position:static;margin-top:96px;}
 
-  /* Grounds */
+  
   .grounds{height:auto;}
   .grounds-hero{position:relative;width:100%;height:auto;aspect-ratio:1/1;}
   .grounds-hero img{left:0;top:0;width:100%;height:100%;object-fit:cover;}
@@ -2034,7 +1303,7 @@ body.menu-open .menu-btn span:nth-child(3){
   .grounds-links a{font-size:18px;text-decoration-thickness:1px;}
   .grounds .footer{position:static;margin-top:96px;}
 
-  /* Steps */
+  
   .steps{height:auto;}
   .steps-hero{position:relative;width:100%;height:auto;aspect-ratio:1/1;}
   .steps-hero img{left:0;top:0;width:100%;height:100%;object-fit:cover;}
@@ -2052,15 +1321,14 @@ body.menu-open .menu-btn span:nth-child(3){
   .steps-links a{font-size:18px;text-decoration-thickness:1px;}
   .steps .footer{position:static;margin-top:96px;}
 
-  /* Komyo */
+  
   .komyo{height:auto;}
   .komyo-hero{position:relative;width:100%;height:auto;aspect-ratio:1/1;}
   .komyo-hero img{left:0;top:0;width:100%;height:100%;object-fit:cover;}
   .komyo-hero-title{top:50%;transform:translate(-50%,-50%);width:auto;}
   .komyo-hero-sub{font-size:26px;}
   .komyo-hero-main{font-size:84px;margin-top:10px;}
-  /* The staggered lead becomes two flow lines, the
-     second keeping a step to the right. */
+  
   .komyo-lead{position:static;width:auto;max-width:680px;margin:76px auto 0;font-size:19px;}
   .komyo-lead-a{position:static;}
   .komyo-lead-b{position:static;margin-top:6px;margin-left:64px;}
@@ -2068,11 +1336,7 @@ body.menu-open .menu-btn span:nth-child(3){
   .komyo-intro .dropcap{font-size:54px;}
   .komyo-photo{position:static;display:block;width:400px;height:400px;margin:72px auto 0;}
   .komyo-story{position:static;width:auto;max-width:680px;margin:72px auto 0;font-size:17px;line-height:1.8;}
-  /* Each section is centred between its divider lines
-     (the user's direction, 2026-12-13): the 64 + 20
-     margins around a section become 42 + 42, the same
-     total, and the first line keeps its 64 below the
-     story. Desktop inherits these margins. */
+  
   .komyo-line{position:static;display:block;width:200px;margin:42px 0 0 max(0px, calc(50% - 340px));}
   .komyo-line.l1{margin-top:64px;}
   .komyo-sec{position:static;width:auto;max-width:680px;margin:42px auto 0;font-size:15px;line-height:1.8;}
@@ -2081,10 +1345,7 @@ body.menu-open .menu-btn span:nth-child(3){
   .komyo-links a{font-size:18px;text-decoration-thickness:1px;}
   .komyo .footer{position:static;margin-top:96px;}
 
-  /* Enmusubi. The draft's long blank between the intro
-     and the bottom link becomes a plain generous gap in
-     flow - a void of the phone's size would read as a
-     defect at this scale. */
+  
   .enmusubi{height:auto;}
   .enmusubi-hero{position:relative;width:100%;height:auto;aspect-ratio:1/1;}
   .enmusubi-hero img{left:0;top:0;width:100%;height:100%;object-fit:cover;}
@@ -2100,10 +1361,7 @@ body.menu-open .menu-btn span:nth-child(3){
   .enmusubi-links a{font-size:18px;text-decoration-thickness:1px;}
   .enmusubi .footer{position:static;margin-top:96px;}
 
-  /* Events (already a flow page: the hero leaves its
-     absolute frame, the body keeps its flow under a
-     fixed top padding, and the list and note blocks take
-     the reading column). */
+  
   .events-hero{position:relative;width:100%;height:auto;aspect-ratio:1/1;}
   .events-hero img{left:0;top:0;width:100%;height:100%;object-fit:cover;}
   .events-hero-title{top:50%;transform:translate(-50%,-50%);font-size:84px;}
@@ -2121,10 +1379,7 @@ body.menu-open .menu-btn span:nth-child(3){
   .ev-block p{padding:12px 0 0;font-size:15px;line-height:1.8;}
   .events .footer{margin-top:96px;}
 
-  /* FAQ (already a flow page: the hero and intro leave
-     their absolute positions, the accordion list takes
-     the reading column; the grid unfold mechanism is
-     untouched, only its sizes are capped). */
+  
   .faq{padding-top:0;}
   .faq-hero{position:relative;width:100%;height:auto;aspect-ratio:1/1;}
   .faq-hero img{left:0;top:0;width:100%;height:100%;object-fit:cover;}
@@ -2144,17 +1399,7 @@ body.menu-open .menu-btn span:nth-child(3){
   .faq-links a{font-size:18px;text-decoration-thickness:1px;}
   .faq .footer{margin-top:96px;}
 
-  /* Gods: the deepest reflow of the eight. The canvas
-     height and the accordion shift variables retire -
-     everything flows. The 2F list's collapse changes
-     mechanism: the phone clips a fixed-height wrapper,
-     here the list is a grid (1fr/0fr, the floor bodies'
-     own mechanism) around a new .gods-list-in wrapper
-     (added to gods.html; on the phone it is a plain
-     static box the absolute gods ignore). The floor
-     areas drop their fixed heights and their entries
-     stack with margins; the floor bodies' grid unfold
-     already flows, so the openings compose as before. */
+  
   .gods{height:auto;}
   .gods-hero{position:relative;width:100%;height:auto;aspect-ratio:1/1;}
   .gods-hero img{left:0;top:0;width:100%;height:100%;object-fit:cover;}
@@ -2182,14 +1427,8 @@ body.menu-open .menu-btn span:nth-child(3){
   }
   .gods-list-in{overflow:hidden;min-height:0;}
   .gods.list-closed .gods-list{grid-template-rows:0fr;height:auto;}
-  /* Each god's catch and name are centred over the
-     photo below them, not set in the wide text column's
-     left edge (the user's direction, 2026-12-05). */
-  /* The gods' name heads and descriptions take the
-     photo's measure and centre as a block, so their
-     left edge is the photo's left edge and the text
-     itself aligns left to it (the user's direction,
-     2026-12-08; the heads were centred before). */
+  
+  
   .god-head{position:static;width:340px;max-width:100%;margin:80px auto 0;text-align:left;}
   .gh1{margin-top:56px;}
   .god-catch{font-size:14px;}
@@ -2210,11 +1449,7 @@ body.menu-open .menu-btn span:nth-child(3){
   .gfloor-rsub{font-size:14px;}
   .gfloor-chev{top:18px;left:auto;right:15px;width:26px;height:26px;}
   .gfloor-chev::before{width:9.2px;height:9.2px;border-width:1.5px;}
-  /* The areas keep air under their last god's text:
-     the fixed phone heights carried trailing space
-     before the next floor's divider line, which flow
-     layout lost, so the text sat flush on the line
-     (the user's report, 2026-12-05). */
+  
   .f3-area,.f4-area,.tg-area,.jg-area{position:static;width:auto;height:auto;padding-bottom:64px;}
   .f3-head,.f4-head,.tg-head,.jg-head{position:static;width:340px;max-width:100%;margin:64px auto 0;text-align:left;}
   .f3-photo,.f4-photo,.tg-photo,.jg-photo{position:static;display:block;width:340px;height:340px;margin:20px auto 0;}
@@ -2225,24 +1460,11 @@ body.menu-open .menu-btn span:nth-child(3){
   .gods .footer{position:static;transform:none;margin-top:96px;}
 }
 
-/* Small tablets (the iPad mini and its peers, up to
-   899px wide): the two-column rows are only ~370px per
-   side here, so the big-tablet type and padding left the
-   text crowded and oversized (the user's report,
-   2026-12-05). This tier steps the type down and trades
-   padding for text width; the layout itself is
-   unchanged. The step-down was applied twice more at the
-   user's direction - the last pass took every font on
-   the page down together (logo, menu, cards, sections,
-   footer, and card C's captions, which ride --uy and are
-   capped here too). */
 @media (min-width:600px) and (max-width:899px) and (min-height:600px){
   .home .section{height:520px;}
   .home .section-body{padding:44px 40px;}
   .home .section-label{font-size:14px;}
-  /* The three sections' type steps down again in this
-     tier (title 30 to 26, body 15 to 14 - still too big
-     on the mini, the user's report, 2026-12-05). */
+  
   .home .section-title{font-size:26px;margin-top:18px;}
   .home .section-text{font-size:14px;margin-top:22px;}
   .home .section-text p + p{margin-top:16px;}
@@ -2266,12 +1488,7 @@ body.menu-open .menu-btn span:nth-child(3){
   .home .card .text-link{font-size:16px;}
   .home .card-c-caption{font-size:15px;}
   .tab .nav{height:60px;}
-  /* The menu button steps down with this tier (the
-     large tier's 26px button read oversized on the
-     mini, the user's report, 2026-12-05): 22px wide,
-     5px gap, and the x morph's slide follows the new
-     pitch (2 + 5 = 7px). The spacer matches the button
-     so the title stays centred. */
+  
   .tab .menu-btn{width:22px;gap:5px;}
   body.menu-open .tab .menu-btn span:nth-child(1){transform:translateY(7px) rotate(45deg);}
   body.menu-open .tab .menu-btn span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
@@ -2292,10 +1509,7 @@ body.menu-open .menu-btn span:nth-child(3){
   .about-links a{font-size:16px;}
   .about .footer{margin-top:80px;}
 
-  /* The eight detail pages, stepped down with the rest
-     of this tier: hero titles to 64/22, leads to 17,
-     body text to 15 (14 for the smallest blocks), the
-     reading column to 600, square photos to 320. */
+  
   .access-hero-sub,.grounds-hero-sub,.steps-hero-sub,.komyo-hero-sub,.enmusubi-hero-sub,.gods-hero-sub,.faq-hero-sub{font-size:22px;}
   .access-hero-main,.grounds-hero-main,.steps-hero-main,.komyo-hero-main,.enmusubi-hero-main,.gods-hero-main,.faq-hero-main{font-size:64px;}
   .events-hero-title{font-size:64px;}
@@ -2317,15 +1531,11 @@ body.menu-open .menu-btn span:nth-child(3){
   .grounds-intro,.komyo-intro,.enmusubi-intro,.gods-intro{font-size:15px;margin-top:48px;}
   .grounds-intro .dropcap,.komyo-intro .dropcap,.enmusubi-intro .dropcap,.gods-intro .dropcap{font-size:46px;}
   .access-line,.komyo-line{margin-top:56px;margin-left:max(0px, calc(50% - 300px));}
-  /* Komyo sections centred between their lines at this
-     tier too: 56 + 20 around a section becomes 38 + 38,
-     first line keeping its 56 below the story. */
+  
   .komyo-line{margin-top:38px;}
   .komyo-line.l1{margin-top:56px;}
   .komyo-sec{margin-top:38px;}
-  /* Access sections centred between their lines at this
-     tier too: 56 + 18 around a section becomes 37 + 37,
-     first line keeping its 56 below the map button. */
+  
   .access-line{margin-top:37px;}
   .access-line.l1{margin-top:56px;}
   .access-h{font-size:20px;margin-top:37px;}
@@ -2363,100 +1573,22 @@ body.menu-open .menu-btn span:nth-child(3){
   .access .footer,.grounds .footer,.steps .footer,.komyo .footer,.enmusubi .footer,.events .footer,.faq .footer,.gods .footer{margin-top:80px;}
 }
 
-/* ============================================================
-   Desktop layout (2026-12-06, at the user's direction:
-   the responsive range extends past the tablets, the
-   homepage first, in a modern desktop idiom). A third
-   tier at 900px wide and up, with the same 600px
-   height floor (short landscape windows stay on the
-   tablet tier). It builds on the large tablet tier and
-   re-works what a wide, mouse-driven screen asks for.
-   The first pass (earlier the same day) only stepped
-   the tablet layout up, and the user found it read as
-   a stretched tablet page; this pass designs for the
-   desktop itself, on a left/right split: card A is a
-   split hero (photo full-height at the left, its text
-   stack centred in the right panel), and the concept
-   zone below runs as one grid where card C's photo
-   stage sticks in the left column for the whole zone
-   while the right column scrolls card B, a quiet
-   stretch the photo switch plays across, and card D -
-   the left image holding while the right texts change,
-   as the user described it. The three sections are
-   full-screen split panels. The chrome steps up a size
-   and the menu list becomes a centred column; the
-   paging dots and the soft settle are off here (see
-   script.js); the footer's link row caps at a reading
-   width. The detail pages kept the tablet layout at
-   this size until their own desktop pass, which
-   follows as its own block below.
-   Every desktop gate also requires (hover:hover) and
-   (pointer:fine) (2026-12-07, the user's direction):
-   width alone cannot tell an iPad Pro (1024 wide in
-   portrait) from a small computer window, and the
-   iPads are meant to stay on the tablet layout above -
-   touch-first devices report a coarse primary pointer,
-   mouse-driven ones a fine pointer. script.js and
-   index.html's inline gates use the same full query.
-   The width gate's history (all 2026-12-07, the
-   user's direction each time): 1200 at first, 1024
-   later that morning, then 900 in the evening - a
-   half-screen window on their 1920 monitor is about
-   960 wide, and in the tablet tier at that width the
-   homepage sections' fixed 620px height cannot hold
-   the narrowed, taller text groups (they spill
-   about 21px at both ends, measured), so the user
-   settled on counting such windows as desktop.
-   ============================================================ */
 @media (min-width:900px) and (min-height:600px) and (hover:hover) and (pointer:fine){
-  /* The bar at a standard desktop size (the first
-     pass's 72px bar and 32px logo read too large, the
-     same correction the hero text took). */
+  
   .tab .nav{height:64px;padding-left:40px;padding-right:40px;}
-  /* The nav's SNS pair shows at this size only. */
+  
   .tab .nav-sns{display:flex;}
-  /* Desktop navigation in the mainstream pattern
-     (2026-12-07 trial, the user's direction): the
-     hamburger steps aside, the title moves to the left
-     and the menu's four groups stand in a row at the
-     right, their children in hover dropdowns. Phones
-     and tablets keep the hamburger and centred title,
-     as the user fixed them. */
+  
   .tab .nav{display:flex;align-items:stretch;}
   .tab .menu-btn{display:none;}
-  /* The bar keeps no ground of its own (the user's
-     direction): the title sits at the left on the hero
-     photo, so it takes the cream, and turns terra once
-     the bar's scrolled cream ground arrives - the same
-     scheme the on-dark pages always had. */
+  
   .tab .nav .logo{color:var(--cream);}
   .tab .nav.scrolled:not(.nav-hidden) .logo{color:#be7568;}
-  /* Detail pages keep the cream title in every state
-     (the user's direction, 2026-12-13): at this size
-     the title's left end always rides over the sticky
-     hero photo rail, and over the red footer once the
-     rail releases, so the scrolled terra above - which
-     now governs the homepage alone - only made it
-     harder to read there. The menu-open state is not
-     overridden: its ground is cream, and the menu
-     cannot be opened at this size anyway. */
+  
   .tab:not(.home) .nav.scrolled:not(.nav-hidden) .logo{color:var(--cream);}
-  /* And no cream ground ever at this size (the user's
-     direction): even when the bar returns mid-page it
-     floats on the content; on the homepage the logo's
-     terra scrolled colour above is what keeps it
-     readable there. */
+  
   .tab .nav.scrolled:not(.nav-hidden){background:transparent;}
-  /* Automatic colour scheme by background (the user's
-     direction, 2026-12-08): script.js samples what is
-     sliding under the bar's two ends and flags the bar
-     .logo-on-dark / .links-on-dark while a dark surface
-     (a photo, a red section, the footer) is underneath,
-     so the cream scheme follows the background rather
-     than the scroll position alone. The ends are flagged
-     separately: the title travels over the detail pages'
-     photo rail while the links travel over the reading
-     column, and the two change at different moments. */
+  
   .tab .nav .logo{transition:color .3s ease;}
   .tab .nav.scrolled.logo-on-dark .logo,.tab .nav.logo-on-dark .logo{color:var(--cream);}
   .tab .nav-top{transition:color .3s ease;}
@@ -2464,13 +1596,7 @@ body.menu-open .menu-btn span:nth-child(3){
   .tab .nav.links-on-dark a.nav-top:hover,.tab .nav.links-on-dark .nav-item:hover .nav-top{color:#f3d5c8;}
   .tab .nav.links-on-dark .nav-drop a{color:#eaccc4;}
   .tab .nav.links-on-dark .nav-drop a:hover{color:var(--cream);}
-  /* The SNS icons swap their file instead of taking a
-     filter: each nav link carries the cream variant
-     beside the terra one, and the dark scheme shows
-     that. A filter cannot do this job - applied to the
-     image it fills the glyphs' knocked-out centres (the
-     Facebook f, the Instagram camera ring) with the
-     filter's colour and the marks come out solid. */
+  
   .tab .nav-sns .sns-alt{display:none;}
   .tab .nav.links-on-dark .nav-sns img:not(.sns-alt){display:none;}
   .tab .nav.links-on-dark .nav-sns .sns-alt{display:block;}
@@ -2479,9 +1605,7 @@ body.menu-open .menu-btn span:nth-child(3){
   .tab .nav-item{position:relative;display:flex;align-items:center;}
   .tab .nav-top{display:block;padding:8px 2px;font-size:14px;font-weight:600;color:#be7568;text-decoration:none;white-space:nowrap;}
   .tab a.nav-top:hover,.tab .nav-item:hover .nav-top{color:var(--red);}
-  /* The dropdowns carry no panel (the user's
-     direction): the links alone appear over the page,
-     cascading in gently from the top one down. */
+  
   .tab .nav-drop{
     position:absolute;top:100%;left:0;
     min-width:180px;padding:4px 0 10px;
@@ -2494,13 +1618,7 @@ body.menu-open .menu-btn span:nth-child(3){
     opacity:0;transform:translateY(-6px);
     transition:opacity .5s cubic-bezier(.22,.61,.36,1),transform .5s cubic-bezier(.22,.61,.36,1),color .3s ease;
   }
-  /* On hover a hairline grows in under the link's
-     text (the user's direction): the line spans the
-     text exactly - the box's width less its side
-     padding - and takes the text's colour, so it
-     deepens to red with the text on hover. Its own
-     transition keeps it out of the cascade's
-     staggered delays above. */
+  
   .tab .nav-drop a::after{
     content:"";position:absolute;left:2px;bottom:2px;
     width:0;height:1px;background:currentColor;
@@ -2513,42 +1631,18 @@ body.menu-open .menu-btn span:nth-child(3){
   .tab .nav-item:hover .nav-drop a,.tab .nav-item:focus-within .nav-drop a{opacity:1;transform:translateY(0);}
   .tab .nav-drop a:hover{color:var(--red);}
   .tab .nav-sns{margin-left:44px;}
-  /* The desktop link row was tried in the title's
-     brush face, Yuji Syuku, on 2026-12-08; the user
-     took the navigation back to the body face on
-     2026-12-09, so no font rule sits here any more -
-     the row inherits Zen Old Mincho like the text. */
-  /* Title and hamburger a step smaller (the user's
-     direction, 2026-12-06): 26 -> 24 and 24 -> 21.
-     The title stays centred by the bar's grid tracks.
-     The hamburger then shrank again as a whole (the
-     user's direction: it read too tall and too thick):
-     18 wide, lines 1.5px, gaps 5px - and the x morph's
-     slide follows the new line + gap, 6.5px. */
+  
+  
   .tab .logo{font-size:20px;}
   .tab .menu-btn{width:18px;gap:5px;}
   .tab .menu-btn span{height:1.5px;}
   body.menu-open .tab .menu-btn span:nth-child(1){transform:translateY(6.5px) rotate(45deg);}
   body.menu-open .tab .menu-btn span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg);}
 
-  /* The opened menu spreads its groups left to right
-     in one row, like the tablet footer (the user's
-     direction), capped at the footer's width: no
-     accordion at this size - the chevrons go, and
-     every group's links stand open whether or not the
-     group carries .closed. The links keep the footer's
-     indent under their headings. */
+  
   .tab .menu-list{
     display:flex;justify-content:space-between;align-items:flex-start;
-    /* width:100% is load-bearing: the overlay is a flex
-       column, and a flex item with auto side margins
-       sizes to its content instead of stretching - the
-       first pass omitted it, so the list shrank to the
-       groups' own width, space-between had no free
-       space to hand out, and raising the max-width cap
-       changed nothing on screen (the user's report).
-       With the width set, the cap and the centring
-       margins work as intended. */
+    
     width:100%;max-width:1280px;margin:156px auto 0;padding-left:48px;padding-right:48px;
   }
   .tab .menu-group{margin-top:0;flex:none;}
@@ -2556,148 +1650,66 @@ body.menu-open .menu-btn span:nth-child(3){
   .tab .menu-group.closed + .menu-group{margin-top:0;}
   .tab .menu-group h3{font-size:20px;}
   .tab .menu-chev{display:none;}
-  /* Links align flush with their headings at this
-     size (the user's direction) - no indent. */
+  
   .tab .menu-links{margin-top:20px;margin-left:0;}
   .tab .menu-group:first-child .menu-links{margin-top:20px;}
   .tab .menu-group.g3 .menu-links{margin-top:20px;}
   .tab .menu-group.closed .menu-links{grid-template-rows:1fr;margin-top:20px;}
-  /* The links sit a step lighter than the headings
-     (the user's trial: a clearer primary/secondary
-     split) - the terra softened toward the cream
-     ground, the headings keeping the full terra. */
+  
   .tab .menu-links a{font-size:14px;margin-top:10px;color:#d89c90;}
   .tab .menu-group.g3 .menu-links a{margin-top:10px;}
-  /* The SNS pair sits at the right, under the
-     年間行事 group (the user's direction): its row
-     takes the list's own box - full width capped at
-     the same 1280, the same side padding - with the
-     icons at its right end, so they stand under the
-     last group at the list's right edge. And it pins
-     to the very bottom of the page (the user's
-     follow-up): the auto top margin pushes the row
-     down the overlay, 56px off the bottom edge. */
+  
   .tab .menu-sns{
     height:18px;width:100%;max-width:1280px;
     margin:auto auto 56px;padding-left:48px;padding-right:48px;
     justify-content:flex-end;
   }
 
-  /* The concept zone is one grid, and its left column
-     is a relay of two sticky photo panels (the user's
-     choreography, 2026-12-06): card A's photo sticks
-     from the very top while the right column scrolls
-     the hero text out and card B's text up into place;
-     then the photo exits upward together with card B's
-     text (see .card-b .card-stage below for how the
-     joint exit is made exact), and card C's pin rises
-     in below them for the photo switch. */
+  
   .home .concept{
     display:grid;grid-template-columns:50% 50%;
     grid-template-rows:100vh 100vh 400vh 100vh;
   }
-  /* Card A is the hero's right panel only: its text
-     stack centres in the column. The stack's sizes are
-     the ones the loader's desktop sums are built from -
-     if they change, re-sum in index.html. */
+  
   .home .card-a{
     grid-column:2;grid-row:1;padding-top:0;
     display:flex;flex-direction:column;justify-content:center;align-items:center;
   }
-  /* Card A's photo: the left panel of the hero and of
-     card B's row. The wrapper is the grid item spanning
-     both rows; the photo sticks inside it, so when
-     scrolling starts the photo does not move - only the
-     right column's text does (the user's direction; an
-     earlier pass had it absolute inside the hero,
-     scrolling away with it). The stick runs out exactly
-     as card B's row fills the screen, where B's centred
-     text sits at the screen's centre; from there photo
-     and text scroll up together and card C's stage
-     rises below. The sticky must NOT
-     sit on the spanning grid item itself: Chrome
-     constrains a sticky grid item by the whole grid
-     container, not by its grid area, so it would stick
-     for the entire page and never leave (verified in a
-     local render test, 2026-12-06; the wrapper pattern
-     is the same one card C's pin uses). */
+  
   .home .card-a-media{grid-column:1;grid-row:1 / 3;}
-  /* The picture fills the wrapper so the sticky photo
-     inside keeps the wrapper's full two-row height as
-     its travel range. */
+  
   .home .card-a-media picture{display:block;height:100%;}
   .home .card-a-img{
     position:sticky;top:0;
     width:100%;height:100vh;margin:0;object-fit:cover;
   }
-  /* Type at desktop reading sizes (2026-12-06, the
-     user's direction: the first pass carried the
-     tablet's stepped-up sizes, which read too large
-     on a desktop screen): the lead is a quiet hero
-     statement at 28, the body the standard 16 with a
-     Japanese-text line height, and the divider and
-     ornament scale down with them. */
+  
   .home .card-a-lead{margin-left:48px;margin-right:48px;font-size:22px;letter-spacing:3px;padding-left:3px;}
   .home .card-line{width:24px;margin-top:16px;}
   .home .card-a-body{margin-left:48px;margin-right:48px;font-size:15px;line-height:1.75;margin-top:12px;}
   .home .card-a-ornament{width:80px;height:41.25px;margin-top:40px;}
 
-  /* Card B sits in the right column for one screen;
-     its stage centres there (the .card flex centres
-     the stage), at its natural height. Card D is a
-     full-width screen of its own AFTER the photo
-     switch (the user's direction): once the switch
-     segment ends, D's text rises from below, takes
-     the whole screen and centres on the page. */
+  
   .home .card-b{grid-column:2;grid-row:2;height:auto;}
   .home .card-d{grid-column:1 / -1;grid-row:4;height:auto;}
   .home .card-b .card-stage,.home .card-d .card-stage{width:100%;height:auto;padding-top:0;}
-  /* Card B's stage stays centred in its row (the base
-     .card-stage margin:auto does it - no override here):
-     the user's choreography is that the text rises into
-     the column while the photo sticks, comes to rest at
-     the screen's centre as its row fills the screen -
-     which is the same moment the photo's stick runs
-     out - and from there photo and text scroll up
-     together. (A bottom-aligned stage, tried first,
-     started the joint scroll with the text still at
-     the bottom of the screen; the user asked for the
-     centre.) */
+  
   .home .card-d-link{margin-top:56px;}
 
   .home .card-page{display:none;}
-  /* Card B's text takes the hero body's size (the
-     user's direction: match the text above it). */
+  
   .home .card-b .card-center-text{font-size:15px;line-height:1.75;}
   .home .card-center-text{font-size:23px;line-height:1.9;}
-  /* Card D's text and link take the same size as card
-     B's text and the hero body (the user's direction:
-     unify them - at 22/19 they read too large beside
-     the rest). */
+  
   .home .card-d .card-center-text{font-size:15px;line-height:1.75;}
   .home .card .text-link{font-size:19px;}
   .home .card-d .text-link{font-size:14px;}
 
-  /* Card C's pin is a full-width segment of its own
-     (the user's direction: a complete photo-switch
-     showcase, welcomed after the first photo and card
-     B's text have exited together above it). It takes
-     over below card B's row and the card sticks at the
-     top of the screen for the pin's whole span, so the
-     photos scrub across the pin's row (script.js
-     measures the pin, so the switch still plays out
-     over exactly that stretch - the row keeps the
-     span the pin had when it also covered card D's
-     row, so the pacing is unchanged). Card D follows
-     as its own screen below. */
+  
   .home .card-c-pin{grid-column:1 / -1;grid-row:3;height:auto;}
   .home .card-c{height:100vh;}
   .home .card-c .card-stage{width:100%;height:100%;overflow:visible;}
-  /* The switch sits at the PAGE's centre (the user's
-     direction): the slot centres on the screen, sized
-     generously from the height at its design aspect,
-     and the captions centre under it, as in the
-     original design. */
+  
   .home .card-c-media{
     left:50%;top:50%;transform:translate(-50%,-50%);
     width:auto;height:min(78vh,820px);aspect-ratio:326.67/434.95;
@@ -2709,26 +1721,9 @@ body.menu-open .menu-btn span:nth-child(3){
     font-size:14px;
   }
 
-  /* The three sections: full-screen split panels,
-     alternating as before. Their type follows the
-     scale settled above (the user's direction: the
-     first pass's stepped-up sizes read far too large
-     on a desktop screen) - the body text and links
-     take the same 14/1.75 as the hero body and cards
-     B and D, the label matches them, and the title
-     sits just above the hero lead's 24 as the
-     sections' heading. Spacing tightens to match. */
+  
   .home .section{height:100vh;}
-  /* The sections' text group sits in the middle of
-     its panel AS ONE BLOCK (the user's direction):
-     the text itself stays left-aligned, exactly as
-     in the phone design - only the block moves. A
-     single grid column sized to the widest child
-     (the body text) and centred does it: every child
-     stretches to the column, so the group keeps one
-     shared left edge, and the title keeps its own
-     10em box at that edge (justify-self:start), so
-     its staggered lines keep their composition. */
+  
   .home .section-body{
     padding:64px 80px;display:grid;
     grid-template-columns:minmax(0,max-content);
@@ -2736,67 +1731,29 @@ body.menu-open .menu-btn span:nth-child(3){
   }
   .home .section-label{font-size:14px;}
   .home .section-title{font-size:28px;line-height:1.3;margin-top:20px;width:10em;justify-self:start;}
-  /* The title's staggered two lines are the user's
-     own design from the phone draft: line 1 indented
-     a little, line 2 right-aligned, the two lines
-     overlapping horizontally. It fell apart at this
-     size only because line 2 right-aligns to the text
-     column's edge, and the desktop column is far
-     wider (in title-font units) than the phone's.
-     Holding the title's box to the phone's proportion
-     - the phone column is ~10em of its title font -
-     and the indent to the draft's ratio (20 of 36)
-     puts line 2 back where the draft has it. */
+  
   .home .title-line1{padding-left:16px;}
   .home .title-line2{padding-right:0;}
-  /* The text's measure is capped at 480px (the
-     user's direction): it is the widest child, so
-     the cap sets the whole group's width - uncapped,
-     the longest lines stretch the full width of the
-     panel and read badly; they now wrap inside the
-     measure instead. */
+  
   .home .section-text{font-size:14px;line-height:1.75;margin-top:24px;max-width:480px;}
-  /* The third section's measure is narrower still,
-     400px (the user's direction). */
+  
   .home .section-red:not(.mazu) .section-text{max-width:400px;}
   .home .section-links{margin-top:36px;gap:14px;}
   .home .section .text-link{font-size:14px;}
 
   .tab .footer{padding:88px 48px 12px;}
-  /* The dragon ornament sits above the SNS icons at
-     desktop size (the user's direction, 2026-12-14),
-     not at the footer's top: flex order moves it
-     between the link list and the SNS row, and the
-     SNS row's old 112 top margin becomes the
-     ornament's, so the group keeps its distance
-     from the links. Below desktop nothing changes. */
+  
   .tab .footer-list{order:1;}
   .tab .footer-ornament{order:2;}
   .tab .footer-sns{order:3;}
   .tab .footer-copy{order:4;}
   .home .footer-ornament{width:64px;height:32.98px;margin:44px auto 28px;}
-  /* The footer takes the opened menu's desktop
-     typesetting (the user's direction): the same
-     1280 measure, headings at the menu's 20px, links
-     at its 14px set flush left (no indent) a step
-     softer than the headings - the menu's terra /
-     softened-terra hierarchy, in the footer's cream
-     family - and the links' gap at the menu's 10px
-     (it was still the unit margin, ~36px here). The
-     links keep their underlines: those are the
-     footer's own, kept by the user's earlier ruling. */
+  
   .tab .footer-list{width:100%;max-width:1280px;margin-left:auto;margin-right:auto;}
   .tab .fgroup h3{font-size:16px;}
   .tab .fgroup a{font-size:13px;margin-left:0;margin-top:10px;color:#f3d5c8;}
   .tab .fgroup a:first-of-type{margin-top:0;}
-  /* The footer links take the nav dropdowns' underline
-     animation at this size (the user's direction,
-     2026-12-08): the printed underline steps aside and
-     a hairline in the link's own colour grows under
-     the text on hover - the same move the menu bar's
-     children make (the link is already fit-content, so
-     the line hugs the text exactly). Below desktop the
-     printed underline stays. */
+  
   .tab .fgroup a{position:relative;text-decoration:none;}
   .tab .fgroup a::after{
     content:"";position:absolute;left:0;bottom:-1px;
@@ -2806,22 +1763,11 @@ body.menu-open .menu-btn span:nth-child(3){
   .tab .fgroup a:hover::after{width:100%;}
   .tab .footer-sns{margin-top:0;}
   .tab .footer-sns img{height:18px;}
-  /* The copyright line is small print at the very
-     bottom of the page: 12px (the common desktop
-     footer size, 2026-12-07), and the footer's bottom
-     padding is the 12px above, so only a breath of
-     red sits under it. */
+  
   .tab .footer-copy{font-size:12px;}
 }
 @media (min-width:900px) and (min-height:600px) and (hover:hover) and (pointer:fine){
-  /* The phone/tablet text weights dropped one step
-     in the base layer (the user's direction,
-     2026-12-08: 700->600, 600->500, 500->400, 400
-     already the floor). The desktop design keeps
-     the weights it was tuned at, so the affected
-     selectors take their original values back here,
-     grouped by weight; no selector appears in more
-     than one group. */
+  
   .card-a-lead,
   .section-label,
   .about-hero-title,
@@ -2910,26 +1856,8 @@ body.menu-open .menu-btn span:nth-child(3){
   .faq-a{font-weight:500;}
 }
 
-
-/* ============================================================
-   Detail pages, desktop (2026-12-06, the user's
-   direction: the nine detail pages take the homepage's
-   desktop rules). The tablet reflow above already made
-   every page a flow layout; this tier re-sets it at the
-   desktop scale the homepage settled on - body text
-   14px at 1.75, leads 17px, headings 20px, generous air
-   - and gives the heroes more presence: 76vh, the title
-   at the design's proportion of the hero, its sizes
-   stepped DOWN from the tablet's (sub 26 -> 20, main
-   84 -> 64), the same direction every desktop size on
-   the homepage took. Reading columns widen a step
-   (680 -> 720; the gods floors and the events/faq lists
-   -> 760) and the square photos grow to 480. The shared
-   chrome (nav, menu, footer) is already desktop in the
-   block above; this block is content only.
-   ============================================================ */
 @media (min-width:900px) and (min-height:600px) and (hover:hover) and (pointer:fine){
-  /* Heroes, all nine pages. */
+  
   .about-hero,.access-hero,.grounds-hero,.steps-hero,.komyo-hero,
   .enmusubi-hero,.events-hero,.faq-hero,.gods-hero{height:76vh;}
   .about-hero-title,.access-hero-title,.grounds-hero-title,.steps-hero-title,
@@ -2943,7 +1871,7 @@ body.menu-open .menu-btn span:nth-child(3){
   .komyo-hero-main,.enmusubi-hero-main,.faq-hero-main,.gods-hero-main{font-size:64px;}
   .about-scroll,.gods-scroll{top:calc(76vh - 118px);}
 
-  /* The bottom link trios and the footer's air, all pages. */
+  
   .about-links,.access-links,.grounds-links,.steps-links,
   .komyo-links,.faq-links,.gods-links{margin-top:96px;}
   .about-links a,.access-links a,.grounds-links a,.steps-links a,
@@ -2952,24 +1880,18 @@ body.menu-open .menu-btn span:nth-child(3){
   .komyo .footer,.enmusubi .footer,.events .footer,.faq .footer,
   .gods .footer{margin-top:120px;}
 
-  /* About */
+  
   .about-welcome{max-width:480px;margin-top:88px;font-size:17px;letter-spacing:1.36px;}
   .about-intro{max-width:620px;margin-top:64px;font-size:14px;line-height:1.75;letter-spacing:1.12px;}
   .about-intro .dropcap{font-size:48px;}
   .about-img-full{max-width:720px;margin-top:80px;}
   .about-greeting{max-width:720px;margin-top:80px;font-size:14px;line-height:1.75;letter-spacing:1.12px;}
   .about-greeting-title{font-size:20px;letter-spacing:1.6px;}
-  /* The square photos keep their shape at every
-     desktop width (2026-12-07, the user's report):
-     with a fixed height, the global max-width cap
-     narrowed the box in a slim right column while
-     the height stayed 480, and object-fit cropped
-     the photo's sides. Height now follows the
-     (possibly capped) width through the ratio. */
+  
   .about-img-square{width:480px;height:auto;aspect-ratio:1/1;margin-top:80px;}
   .about-chairman{max-width:720px;margin-top:80px;font-size:14px;line-height:1.75;letter-spacing:1.12px;}
 
-  /* Access */
+  
   .access-lead{max-width:720px;margin-top:88px;font-size:17px;}
   .access-map{width:480px;height:auto;aspect-ratio:1/1;margin-top:64px;}
   .access-address{max-width:720px;font-size:14px;line-height:1.75;}
@@ -2984,19 +1906,17 @@ body.menu-open .menu-btn span:nth-child(3){
   .access-car-lead{max-width:720px;font-size:15px;}
   .access-car-body{max-width:720px;font-size:14px;line-height:1.75;}
 
-  /* Grounds */
+  
   .grounds-lead{max-width:720px;margin-top:88px;font-size:17px;}
   .grounds-intro{max-width:620px;margin-top:64px;font-size:14px;line-height:1.75;}
   .grounds-intro .dropcap{font-size:48px;}
   .grounds-photo{width:480px;height:auto;aspect-ratio:1/1;margin-top:80px;}
-  /* The first photo sits closer to the intro text
-     (the user, 2026-12-14); phone shifts the whole
-     block below the intro up by 72 units instead. */
+  
   .grounds-photo.p1{margin-top:48px;}
   .grounds-cap{font-size:14px;}
   .grounds-mapbox{width:480px;margin-top:80px;}
 
-  /* Steps */
+  
   .steps-lead{margin-top:88px;font-size:17px;}
   .step-theme{max-width:720px;margin-top:80px;}
   .step-theme.t1{margin-top:72px;}
@@ -3004,7 +1924,7 @@ body.menu-open .menu-btn span:nth-child(3){
   .step-photo{width:480px;height:auto;aspect-ratio:1/1;}
   .step-desc{max-width:720px;font-size:14px;line-height:1.75;}
 
-  /* Komyo */
+  
   .komyo-lead{max-width:720px;margin-top:88px;font-size:17px;}
   .komyo-intro{max-width:620px;margin-top:64px;font-size:14px;line-height:1.75;}
   .komyo-intro .dropcap{font-size:48px;}
@@ -3014,12 +1934,12 @@ body.menu-open .menu-btn span:nth-child(3){
   .komyo-sec{max-width:720px;font-size:14px;line-height:1.75;}
   .komyo-sec-h{font-size:16px;}
 
-  /* Enmusubi */
+  
   .enmusubi-lead{max-width:720px;margin-top:88px;font-size:17px;}
   .enmusubi-intro{max-width:620px;margin-top:64px;font-size:14px;line-height:1.75;}
   .enmusubi-intro .dropcap{font-size:48px;}
 
-  /* Events */
+  
   .events-body{padding-top:88px;}
   .events-lead{font-size:17px;}
   .events-list{max-width:760px;margin-top:80px;}
@@ -3031,13 +1951,13 @@ body.menu-open .menu-btn span:nth-child(3){
   .ev-block h2{font-size:18px;}
   .ev-block p{font-size:14px;line-height:1.75;}
 
-  /* FAQ */
+  
   .faq-intro{max-width:720px;margin-top:88px;font-size:17px;}
   .faq-list{max-width:760px;margin-top:72px;}
   .faq-q{font-size:15px;}
   .faq-a{font-size:14px;line-height:1.75;}
 
-  /* Gods */
+  
   .gods-lead{margin-top:88px;}
   .gods-lead span{font-size:17px;}
   .gods-intro{max-width:620px;margin-top:64px;font-size:14px;line-height:1.75;}
@@ -3061,25 +1981,13 @@ body.menu-open .menu-btn span:nth-child(3){
   .f3-head,.f4-head,.tg-head,.jg-head{margin-top:72px;}
   .f3-photo,.f4-photo,.tg-photo,.jg-photo{width:400px;height:auto;aspect-ratio:1/1;}
   .f3-desc,.f4-desc,.tg-desc,.jg-desc{font-size:14px;line-height:1.75;}
-  /* The gods' heads and descriptions take the photo's
-     measure at this size too, centred as blocks, so
-     their text starts at the photo's left edge (the
-     tablet layer's alignment, carried up). The measure
-     stepped down with the photo (480 -> 400) when the
-     whole gods list shrank a step, 2026-12-08. */
+  
   .god-head,.god-desc,.god-tag,.f3-head,.f4-head,.tg-head,.jg-head,.f3-desc,.f4-desc,.tg-desc,.jg-desc{
     width:400px;max-width:100%;margin-left:auto;margin-right:auto;
   }
   .jg-name{font-size:38px;}
 }
 
-/* Type step-down (the user's direction, 2026-12-06):
-   the detail pages' text still read a size too big,
-   so the whole content scale steps down together -
-   body 14 -> 13, leads 17 -> 15, headings 20 -> 18,
-   the display names a step too - the quiet register
-   the homepage settled on. The hero titles keep
-   their size; only the text inside the pages moves. */
 @media (min-width:900px) and (min-height:600px) and (hover:hover) and (pointer:fine){
   .about-welcome,.access-lead,.grounds-lead,.steps-lead,.komyo-lead,
   .enmusubi-lead,.events-lead,.faq-intro{font-size:15px;}
@@ -3102,57 +2010,18 @@ body.menu-open .menu-btn span:nth-child(3){
   .ev-block h2{font-size:17px;}
   .god-name{font-size:30px;}
   .jg-name{font-size:28px;}
-  /* The gods list and floors step down once more
-     (the user's direction, 2026-12-08: the whole
-     block, expanded content and photos included,
-     read a size too big). The shared groups above
-     keep their sizes for the other pages; only the
-     gods' own text steps down here. */
+  
   .god-lead,.god-tag,.gfloor-rname{font-size:13px;}
   .god-body,.god-catch,.f3-desc,.f4-desc,.tg-desc,.jg-desc,.gods-floor-sub,.gfloor-rsub{font-size:12px;}
-  /* The floor rows keep their 60px height while their
-     text stepped down, so the tablet layer's fixed tops
-     (9px / 11px) left the text sitting high between the
-     divider lines (the user's report, 2026-12-13).
-     Centre the text block in the row instead, so it
-     stays centred whatever the type size. */
+  
   .gods-floor-name,.gfloor-texts{top:50%;transform:translateY(calc(-50% + 4px));}
   .about-intro .dropcap,.grounds-intro .dropcap,.komyo-intro .dropcap,
   .enmusubi-intro .dropcap,.gods-intro .dropcap{font-size:44px;}
 }
 
-/* ============================================================
-   Detail pages, desktop: the hero rail (2026-12-06, the
-   user's direction - every detail page browses like the
-   homepage's hero: the photo and the page title stay
-   fixed at the left, the content scrolls at the right).
-   The hero becomes a sticky rail in a flex split: it is
-   the split's first item, half the width and a full
-   screen tall, and it sticks for the whole length of
-   the content column, releasing where the split ends -
-   the full-width footer then arrives below, exactly
-   the homepage card A wrapper behaviour. The page title
-   moved inside the hero in the markup, so it anchors to
-   the rail and stays with the photo, centred in it; it
-   is render-neutral below desktop, where the hero sits
-   at the same place with the same size as the canvas it
-   used to anchor to. The content
-   column keeps the previous block's measures - its
-   blocks' own caps (720/760) now bind only on screens
-   wider than ~1700px; between the rail and the column's
-   64px side padding the measure lands near the
-   homepage's right panel.
-   ============================================================ */
 @media (min-width:900px) and (min-height:600px) and (hover:hover) and (pointer:fine){
   .split{display:flex;align-items:flex-start;}
-  /* At this size the entrance animation belongs to
-     the lead, not the title (the user's direction,
-     2026-12-07, desktop only): the titles stand
-     still and each page's lead - the short 提要
-     that stands alone on the first screen beside
-     the rail - rises in instead, two-part leads
-     taking the same stagger. Below this size the
-     base layer's title version runs. */
+  
   .about-hero-sub,.access-hero-sub,.grounds-hero-sub,.steps-hero-sub,
   .komyo-hero-sub,.enmusubi-hero-sub,.gods-hero-sub,.faq-hero-sub,
   .events-hero-title,
@@ -3169,20 +2038,10 @@ body.menu-open .menu-btn span:nth-child(3){
     animation:hero-rise 1.8s cubic-bezier(.22,.61,.36,1) .3s both;
   }
 
-  /* The right column's own bottom is lengthened
-     (the user's direction): the article gets extra
-     empty length below its last block, inside the
-     column, so the text does not hug the footer -
-     the space belongs to the article, not to a gap
-     above the footer (which stays at 0). */
+  
   .split-body{display:block;flex:1 1 auto;min-width:0;padding:0 88px 96px;}
 
-  /* The right column's content runs a little
-     narrower (the user's direction): the reading
-     caps step down - 720 -> 620, the wider list and
-     floor caps 760 -> 660 - on top of the wider side
-     padding above. The rail keeps its half of the
-     screen; only the text's measure shrinks. */
+  
   .about-intro,.about-img-full,.about-greeting,.about-chairman,
   .access-lead,.access-address,.access-h,.access-hours-body,.access-trains,
   .access-car-lead,.access-car-body,
@@ -3192,42 +2051,22 @@ body.menu-open .menu-btn span:nth-child(3){
   .gods-intro,.god-head,.god-desc,.god-tag{max-width:620px;}
   .events-list,.ev-block,.faq-list,.gods-floor-top,.gods-floors{max-width:660px;}
 
-  /* The komyo and enmusubi leads are staggered pairs
-     from the draft (the second line indented 64);
-     left-aligned inside the wide column they sat off
-     centre (the user's report). The pair keeps its
-     stagger but is centred as one composition: the
-     lead shrinks to the pair's width and the auto
-     margins centre that. */
+  
   .komyo-lead,.enmusubi-lead{width:fit-content;margin-left:auto;margin-right:auto;}
   .about-hero,.access-hero,.grounds-hero,.steps-hero,.komyo-hero,
   .enmusubi-hero,.events-hero,.faq-hero,.gods-hero{
     position:sticky;top:0;flex:none;width:50%;height:100vh;
   }
-  /* The title sits in the middle of the photo (the
-     user's direction): centred on the rail both ways,
-     not at the 284 proportion, which read as too high
-     on a full-screen rail. */
+  
   .about-hero-title,.access-hero-title,.grounds-hero-title,.steps-hero-title,
   .komyo-hero-title,.enmusubi-hero-title,.faq-hero-title,.gods-hero-title,
   .events-hero-title{
     top:50%;transform:translate(-50%,-50%);
   }
-  /* No scroll hint at this size (the user's direction):
-     with the content scrolling beside a fixed rail,
-     the page does not need to say so. Phones and
-     tablets keep theirs. */
+  
   .about-scroll,.gods-scroll{display:none;}
 
-  /* The right column opens on the lead alone (the
-     user's direction): each detail page's first screen
-     holds only its summary line, clean beside the
-     rail, and the body waits below the fold until the
-     user scrolls it up. The lead becomes a full-screen
-     stage - a flex column centring its lines
-     vertically; its own alignment, line breaks and
-     inner staggers are untouched. The events body
-     gives up its top padding to the stage. */
+  
   .about-welcome,.access-lead,.grounds-lead,.steps-lead,.komyo-lead,
   .enmusubi-lead,.events-lead,.faq-intro,.gods-lead{
     min-height:100vh;margin-top:0;
@@ -3235,50 +2074,21 @@ body.menu-open .menu-btn span:nth-child(3){
   }
   .events-body{padding-top:0;}
 
-  /* No gap above the footer (the user's direction):
-     the 120px of air the desktop pass left read as a
-     blank band across the whole width once the rail
-     had ended. The breathing room the last links
-     need lives at the bottom of the right column
-     instead (see .split-body's bottom padding). */
+  
   .about .footer,.access .footer,.grounds .footer,.steps .footer,
   .komyo .footer,.enmusubi .footer,.events .footer,.faq .footer,
   .gods .footer{margin-top:0;}
 
-  /* The footer's dragon ornament, at the homepage's
-     desktop size (see the base rules for why it is
-     hidden below this size on the detail pages). */
+  
   .about .footer-ornament,.access .footer-ornament,.grounds .footer-ornament,
   .steps .footer-ornament,.komyo .footer-ornament,.enmusubi .footer-ornament,
   .events .footer-ornament,.faq .footer-ornament,.gods .footer-ornament{
     display:block;width:64px;height:32.98px;margin:44px auto 28px;
   }
 
-  /* The bar used to keep its scrolled treatment from
-     the start at this size (an opaque cream ground and
-     terra logo), because the rail puts it across two
-     grounds. The user had that ground removed on
-     2026-12-07 with the desktop nav trial: the bar is
-     transparent again and the base on-dark scheme
-     governs - a cream logo over the photo at the left
-     (the links and SNS sit on the cream column at the
-     right), turning terra with the scrolled ground. */
+  
 }
 
-/* Hover cues, desktop only (the user's direction,
-   2026-12-06): every link/button answers the mouse
-   with the same small animation - the colour shifts
-   warmer/deeper while the underline settles a little
-   lower. One treatment for all of them (the cream
-   links on the red grounds first answered with a
-   fade instead of a colour shift, which read as a
-   different animation - the user's report; they now
-   shift to a warm tint of the cream, the same move
-   in their palette). The opened menu's links deepen
-   a step, the map button fills, and the SNS icons
-   fade. (hover:hover) and (pointer:fine) keep the
-   whole block off touch devices, where there is no
-   hover to answer. */
 @media (min-width:900px) and (min-height:600px) and (hover:hover) and (pointer:fine){
   .text-link,
   .about-links a,.access-links a,.grounds-links a,.steps-links a,
@@ -3301,10 +2111,6 @@ body.menu-open .menu-btn span:nth-child(3){
   .access-map-btn:hover{background-color:#be7568;color:var(--cream);}
 }
 
-
-/* Language switch in the footer (the user's direction,
-   2026-12-14): Japanese / Traditional Chinese. The active
-   language reads full cream, the other softened. */
 .lang-switch{
   display:block;margin:calc(28 * var(--u)) auto 0;padding:0;
   background:none;border:none;cursor:pointer;
@@ -3318,12 +2124,6 @@ html:not([data-lang]) .lang-switch .lang-ja{color:var(--cream);font-weight:600;}
 html[data-lang="en"] .lang-switch .lang-en{color:var(--cream);font-weight:600;}
 html[data-lang="ko"] .lang-switch .lang-ko{color:var(--cream);font-weight:600;}
 
-/* Traditional Chinese homepage panels (phone trial,
-   2026-12-14): hidden unless zh-TW is active on a phone,
-   where they replace the three Japanese sections. Each
-   panel is a landscape full-bleed photo, like the user's
-   reference, with the page title set horizontally in
-   the centre and its number above it. */
 .zh-sections{display:none;}
 @media (max-width:599px){
   html[data-lang="zh-TW"] .home .section{display:none;}
@@ -3363,28 +2163,16 @@ html[data-lang="ko"] .lang-switch .lang-ko{color:var(--cream);font-weight:600;}
   text-shadow:0 1px 10px rgba(40,18,14,.45);
 }
 
-/* The access panel's photo sits closer (the user's
-   direction, 2026-12-14). */
 .zh-panel-access img{transform:scale(1.45);}
 
-/* In Traditional Chinese the whole page sets in Noto
-   Serif TC, so Taiwan glyph forms are used throughout. */
 html[data-lang="zh-TW"] body{
   font-family:'Noto Serif TC','Zen Old Mincho','Noto Serif JP',serif;
 }
 
-/* zh-TW homepage cards (phone, 2026-12-14): below the KV
-   only the text introduction card (B) and the
-   photo-switch card (C) remain; card D is
-   Japanese-edition only. */
 @media (max-width:599px){
   html[data-lang="zh-TW"] .home .card-d{display:none;}
 }
 
-/* zh-TW desktop homepage (2026-12-14): the cards match
-   the phone edition - KV, text introduction card, photo
-   card, no card D - and the four panels below sit in a
-   2x2 grid instead of the Japanese sections. */
 @media (min-width:900px) and (min-height:600px) and (hover:hover) and (pointer:fine){
   html[data-lang="zh-TW"] .home .concept{
     grid-template-rows:100vh 100vh 400vh;
@@ -3402,19 +2190,12 @@ html[data-lang="zh-TW"] body{
   }
 }
 
-/* The language switch is chrome, not page content: fixed
-   size from tablet up, like the rest of the footer. */
 @media (min-width:600px) and (min-height:600px){
   .lang-switch{font-size:13px;margin-top:28px;}
 }
 
-/* Desktop language switch (2026-12-14): bottom-right of
-   the footer, its right edge aligned with the footer
-   list's 1280 measure - the 年度祭典 group's right edge. */
 @media (min-width:900px) and (min-height:600px) and (hover:hover) and (pointer:fine){
-  /* top/left/width reset: the phone layer positions
-     detail footers absolutely on the design canvas, and
-     those offsets must not follow the footer here. */
+  
   .tab .footer{position:relative;top:auto;left:auto;width:auto;}
   .tab .footer .lang-switch{
     position:absolute;margin:0;font-size:12px;
@@ -3423,12 +2204,6 @@ html[data-lang="zh-TW"] body{
   }
 }
 
-/* zh-TW phone leads (2026-12-14): the staggered two-line
-   leads were positioned for the Japanese line lengths;
-   the shorter Chinese lines left the group off-centre.
-   Recentred as a group, stagger kept. The FAQ intro
-   wraps to fewer lines in Chinese, so it drops half a
-   line to stay centred in its band. */
 @media (max-width:599px){
   html[data-lang="zh-TW"] .komyo-lead-a,
   html[data-lang="zh-TW"] .enmusubi-lead-a{left:calc(119 * var(--u));}
@@ -3439,13 +2214,8 @@ html[data-lang="zh-TW"] body{
   html[data-lang="zh-TW"] .faq-intro{top:calc(995 * var(--u));}
 }
 
-/* zh 03 grounds panel photo zoomed a little
-   (the user, 2026-12-16), like the access panel. */
 .zh-panel-grounds img{transform:scale(1.2) translateX(-0.75%);}
 
-/* Second language switch under the opened menu
-   (the user, 2026-12-16): terra on the menu's cream
-   ground instead of the footer's cream on red. */
 .lang-switch-menu{color:#d89c90;margin-top:calc(22 * var(--u));margin-bottom:0;}
 html[data-lang="zh-TW"] .lang-switch-menu .lang-zh{color:var(--terra);}
 html[data-lang="ja"] .lang-switch-menu .lang-ja,
@@ -3458,18 +2228,10 @@ html[data-lang="ko"] .lang-switch-menu .lang-ko{color:var(--terra);}
 
 @media (max-width:599px){.menu-overlay .menu-sns{margin-bottom:0;}}
 
-/* Tablet menu: a closed group's link block must not keep
-   its top margin (the first group's 28px outranked the
-   closed rule and left a big gap under the first heading
-   - the user's report, 2026-12-16). */
 @media (min-width:600px) and (min-height:600px){
   .tab .menu-group.closed .menu-links{margin-top:0;}
 }
 
-/* Enmusubi flow (2026-12-16): the eight steps from the
-   temple's own site (maso.jp), set as a numbered list
-   under the intro. Phone: absolute block on the canvas;
-   tablet/desktop: reading column. */
 .enmusubi-flow{
   position:absolute;top:calc(1300 * var(--u));left:calc(40 * var(--u));
   width:calc(322 * var(--u));color:#be7568;
@@ -3510,10 +2272,6 @@ html[data-lang="ko"] .lang-switch-menu .lang-ko{color:var(--terra);}
   .enmusubi-steps p{font-size:14px;line-height:1.75;}
 }
 
-/* English edition layout adjustments (the user,
-   2026-12-16): English runs longer, so a few nowrap
-   titles wrap or step down, and the tablet footer
-   groups may wrap instead of overflowing. */
 html:is([data-lang="en"],[data-lang="ko"],[data-lang="my"]) .step-title{white-space:normal;}
 html:is([data-lang="en"],[data-lang="ko"],[data-lang="my"]) .access-train-name,
 html:is([data-lang="en"],[data-lang="ko"],[data-lang="my"]) .access-train-station{white-space:normal;}
@@ -3529,10 +2287,6 @@ html:is([data-lang="en"],[data-lang="ko"],[data-lang="my"]) .access-train-statio
   html:is([data-lang="en"],[data-lang="ko"],[data-lang="my"]) .jg-name{font-size:calc(28 * var(--u));line-height:1.15;}
 }
 
-/* English detail-page heroes (the user, 2026-12-16):
-   English titles are far longer than the kanji ones,
-   so they wrap and step down instead of overflowing
-   the hero. */
 html:is([data-lang="en"],[data-lang="ko"],[data-lang="my"]) .about-hero-main,
 html:is([data-lang="en"],[data-lang="ko"],[data-lang="my"]) .gods-hero-main,
 html:is([data-lang="en"],[data-lang="ko"],[data-lang="my"]) .access-hero-main,
@@ -3576,21 +2330,13 @@ html:is([data-lang="en"],[data-lang="ko"],[data-lang="my"]) .events-hero-title{
   html:is([data-lang="en"],[data-lang="ko"],[data-lang="my"]) .faq-hero-main{font-size:44px;max-width:44vw;}
 }
 @media (max-width:599px){
-  /* English section titles: one line each, stepped
-     down so the two-line stagger matches the Japanese
-     composition instead of wrapping mid-phrase. */
+  
   html:is([data-lang="en"],[data-lang="ko"],[data-lang="my"]) .section-title{font-size:calc(29 * var(--u));}
   html:is([data-lang="en"],[data-lang="ko"],[data-lang="my"]) .section-title span{white-space:nowrap;}
 }
-/* English KV lead: the wide tracking suits kanji,
-   not Latin - tighten it in English at every size. */
+
 html:is([data-lang="en"],[data-lang="ko"],[data-lang="my"]) .card-a-lead{letter-spacing:.06em;padding-left:.06em;}
 
-/* English tracking audit (the user, 2026-12-16): the
-   site's ~0.08em letter-spacing is tuned for kanji;
-   Latin text wants near-normal spacing. One scoped
-   override for the English edition, logo excluded so
-   the kanji title keeps its design spacing. */
 html:is([data-lang="en"],[data-lang="ko"],[data-lang="my"]) body *:not(.logo):not(.scroll-text){
   letter-spacing:.01em !important;
 }
@@ -3601,9 +2347,7 @@ html:is([data-lang="en"],[data-lang="ko"],[data-lang="my"]) .about-main-name{dis
   html:is([data-lang="en"],[data-lang="ko"],[data-lang="my"]) .god-name{font-size:calc(28 * var(--u));}
 }
 @media (max-width:599px){
-  /* English long lines wrap instead of running off
-     the screen; sizes step down so wrapped heads
-     still clear the photo below. */
+  
   html:is([data-lang="en"],[data-lang="ko"],[data-lang="my"]) .f3-head,
   html:is([data-lang="en"],[data-lang="ko"],[data-lang="my"]) .f4-head,
   html:is([data-lang="en"],[data-lang="ko"],[data-lang="my"]) .tg-head,
@@ -3618,11 +2362,7 @@ html:is([data-lang="en"],[data-lang="ko"],[data-lang="my"]) .about-main-name{dis
 }
 
 @media (max-width:599px){
-  /* English gods page flows like the tablet tier
-     (the user, 2026-12-16): English text is too long
-     for the phone canvas's fixed slots, so entries
-     stack with margins and every accordion composes
-     by flow instead of shift variables. */
+  
   html:is([data-lang="en"],[data-lang="ko"],[data-lang="my"]) .gods{height:auto;padding-top:calc(900 * var(--u));}
   html:is([data-lang="en"],[data-lang="ko"],[data-lang="my"]) .gods-lead{margin-top:calc(76 * var(--u));text-align:center;}
   html:is([data-lang="en"],[data-lang="ko"],[data-lang="my"]) .gods-lead span{position:static;transform:none;display:block;white-space:normal;}
@@ -3665,14 +2405,12 @@ html:is([data-lang="en"],[data-lang="ko"],[data-lang="my"]) .about-main-name{dis
   html:is([data-lang="en"],[data-lang="ko"],[data-lang="my"]) .gods.list-closed .gods-floors{margin-top:0;}
 }
 @media (max-width:599px){
-  /* Match the 2F row to the other floor rows. */
+  
   html:is([data-lang="en"],[data-lang="ko"],[data-lang="my"]) .gods-floor-name{top:calc(15 * var(--u));font-size:calc(15 * var(--u));line-height:1.2;}
 }
 
 @media (max-width:599px){
-  /* English access page flows (the user, 2026-12-16):
-     long lines wrap and sections stack with margins
-     instead of the canvas's fixed slots. */
+  
   html:is([data-lang="en"],[data-lang="ko"],[data-lang="my"]) .access{height:auto;padding-top:calc(900 * var(--u));}
   html:is([data-lang="en"],[data-lang="ko"],[data-lang="my"]) .access-lead{position:static;transform:none;width:auto;white-space:normal;margin:calc(72 * var(--u)) calc(40 * var(--u)) 0;text-align:center;}
   html:is([data-lang="en"],[data-lang="ko"],[data-lang="my"]) .access-map{position:static;width:calc(322 * var(--u));height:calc(322 * var(--u));margin:calc(56 * var(--u)) auto 0;}
@@ -3690,8 +2428,7 @@ html:is([data-lang="en"],[data-lang="ko"],[data-lang="my"]) .about-main-name{dis
 }
 
 @media (max-width:599px){
-  /* English komyo page flows like the Japanese
-     composition (the user, 2026-12-16). */
+  
   html:is([data-lang="en"],[data-lang="ko"],[data-lang="my"]) .komyo{height:auto;padding-top:calc(900 * var(--u));}
   html:is([data-lang="en"],[data-lang="ko"],[data-lang="my"]) .komyo-lead{position:static;margin-top:calc(76 * var(--u));text-align:center;}
   html:is([data-lang="en"],[data-lang="ko"],[data-lang="my"]) .komyo-lead-a,html:is([data-lang="en"],[data-lang="ko"],[data-lang="my"]) .komyo-lead-b{position:static;}
@@ -5861,3 +4598,5 @@ html[data-lang="my"] .gods-floor-name,html[data-lang="my"] .gods-floor-sub,html[
   html[data-lang="my"] .gods-floor-top,html[data-lang="my"] .gfloor-head{height:60px;}
   html[data-lang="my"] .gods-floor-chev,html[data-lang="my"] .gfloor-chev{top:18px;}
 }
+
+.visually-hidden{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}

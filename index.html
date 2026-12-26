@@ -10,21 +10,13 @@
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;500;600;700&family=Noto+Serif+TC:wght@400;600&family=Noto+Serif+KR:wght@400;600&family=Noto+Serif+Myanmar:wght@400;600&family=Yuji+Syuku&family=Zen+Old+Mincho:wght@400;500;600;700;900&display=swap" rel="stylesheet">
 <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon.png">
 <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="css/style.css">
 <style>
-/* Entry loader (homepage only, 2026-12-04): these
-   rules are deliberately INLINE and self-contained - literal
-   colours and sizes spelled out as (100vw / 402), the page
-   unit - so the loader renders correctly even if style.css
-   has not arrived or is stale on the viewing device. The
-   driver script is inline too, right after the loader div. */
+
 .loader{
   position:fixed;inset:0;z-index:200;background:#f8f2ed;
   transition:opacity .7s ease;
-  /* No-script failsafe: whatever happens to the driver, the
-     overlay fades itself away after 4s so it can never trap
-     the page. In the normal run the script finishes at ~1.5s
-     and removes the node long before this triggers. */
+  
   animation:loader-failsafe .7s ease 4s forwards;
 }
 @keyframes loader-failsafe{to{opacity:0;visibility:hidden;}}
@@ -34,7 +26,7 @@
   transform:translateX(-50%);
   width:calc(67.36 * (100vw / 402));height:calc(34.72 * (100vw / 402));
   opacity:.5;
-  /* The emblem fades in gently (to its resting .5) over 1s. */
+  
   animation:loader-emblem-in 1s ease .15s both;
 }
 @keyframes loader-emblem-in{from{opacity:0;}to{opacity:.5;}}
@@ -43,41 +35,16 @@
   transform:translateX(-50%);
   width:calc(120 * (100vw / 402));height:calc(2 * (100vw / 402));
   border-radius:calc(1 * (100vw / 402));
-  /* The track's own alpha is .5, so under the bar's .5
-     opacity it lands at the .25 it had before - visible
-     but faint (the user's direction, 2026-12-05). */
+  
   background:rgba(190,117,104,.5);overflow:hidden;
-  /* The whole bar (track and fill) sits at the emblem's
-     opacity, .5 (the user's direction, 2026-12-05). */
+  
   opacity:.5;
 }
 .loader-fill{
   display:block;height:100%;background:#be7568;
   transform:scaleX(0);transform-origin:left center;
 }
-/* Tablets (same breakpoint as the tablet layer in
-   style.css): the emblem and bar keep the phone's logic -
-   on the 402x900 design canvas the emblem's top sits at
-   378.76 of 900, about 42% down the screen, with the bar
-   just under the emblem. The phone rules reach that spot
-   through the width unit, which only works at phone
-   aspect ratios: on a tablet the same calc lands at ~71%
-   of the height in portrait and off-screen in landscape.
-   So the emblem's top here is the exact sum of card A's
-   fixed tablet geometry above its ornament - padding-top
-   (210, or 168 on small tablets) + the lead's three lines
-   + the divider and its margin + the body's four lines
-   and margin + the ornament's own margin-top = 536.2
-   (430.8 small) - so the loader's emblem sits precisely
-   where the page's ornament will land, as on the phone.
-   (An earlier version anchored the top to the screen
-   height instead; once card A's tablet padding-top grew,
-   the two spots drifted apart - the user's report,
-   2026-12-05. If card A's tablet spacing changes, these
-   tops must be re-summed.) The emblem is a fixed size per
-   tier (120px wide, 104px on small tablets), matching
-   card A's ornament in style.css exactly, and the bar
-   sits the emblem's height plus 12 below its top. */
+
 @media (min-width:600px) and (min-height:600px){
   .loader-emblem{top:536.2px;width:120px;height:61.85px;}
   .loader-bar{top:610.1px;height:2.5px;border-radius:1.25px;}
@@ -86,31 +53,11 @@
   .loader-emblem{top:430.8px;width:104px;height:53.6px;}
   .loader-bar{top:496.4px;}
 }
-/* Desktop (2026-12-06): no entry loader at this size
-   (the user's direction) - the overlay never paints
-   here, and the driver below removes its node. But
-   card A's entrance stays (the user's follow-up):
-   the driver still hides the lead and body under
-   html.pre-enter before their first paint and swaps
-   in html.entered a beat later, so the texts rise
-   and fade in exactly as they did behind the loader -
-   just with no loader, and no scroll lock. The
-   loader itself still runs on phones and tablets. */
+
 @media (min-width:900px) and (min-height:600px) and (hover:hover) and (pointer:fine){
   .loader{display:none;}
 }
-/* Desktop entrance, the whole of card A (the user's
-   direction, 2026-12-06): the lead/body rise above is
-   joined by the divider, the dragon ornament and the
-   photo, so the hero assembles as one ensemble - the
-   stack cascades in its own order (lead, line, body,
-   ornament) with the same rise and easing, and the
-   photo simply fades in underneath. The ornament's
-   fade rides its inner img: the span itself rests at
-   opacity .5, which the entrance must not touch.
-   Desktop only - on phones and tablets the loader's
-   emblem hands off to the page ornament, which this
-   would double-animate. */
+
 @media (min-width:900px) and (min-height:600px) and (hover:hover) and (pointer:fine){
   html.pre-enter .card-line{
     opacity:0;transform:translateY(calc(24 * (100vw / 402)));
@@ -143,13 +90,7 @@
 }
 @keyframes card-a-failsafe-t{to{transform:none;}}
 html.is-loading,html.is-loading body{overflow:hidden;}
-/* Card A's entrance (2026-12-04): while the loader is up
-   (html.pre-enter) card A's lead and body wait hidden and
-   lowered; when the loader finishes, the driver swaps in
-   html.entered and the texts rise and fade in slowly - the
-   lead first, the body following - as the veil lifts. A CSS
-   failsafe (5s) forces the texts visible if the driver
-   somehow never finishes; without JS nothing is hidden. */
+
 html.pre-enter .card-a-lead,
 html.pre-enter .card-a-body{
   opacity:0;transform:translateY(calc(24 * (100vw / 402)));
@@ -184,18 +125,6 @@ html.entered .card-a-body{
 </head>
 <body>
 
-  <!-- Entry loader (2026-12-04, built step by step): a cream
-       screen with the dragon emblem above a slim progress
-       bar. The emblem reproduces card A's ornament geometry
-       exactly (top 378.76 units, 67.36 x 34.72, opacity .5),
-       so when the loader fades, the page's own ornament is
-       already in that spot. The emblem fades in; the bar
-       sits 10 units under it (top 423.48; raised closer
-       to the emblem at the user's direction, 2026-12-05).
-       Self-contained:
-       the styles are in
-       the <style> block in <head>, the driver is the inline
-       script right below. -->
   <div class="loader" id="loader" aria-hidden="true">
     <img class="loader-emblem" src="assets/roof-ornament.webp" alt="">
     <div class="loader-bar"><span class="loader-fill"></span></div>
@@ -275,38 +204,37 @@ html.entered .card-a-body{
 
 <div class="page home tab">
 
-  <!-- Navigation -->
   <header class="nav" id="nav">
     <button type="button" class="menu-btn" id="menuBtn" aria-label="メニューを開く">
       <span></span><span></span><span></span>
     </button>
-    <h1 class="logo-h"><a class="logo" href="index.html">東京媽祖廟</a></h1>
+    <h1 class="logo-h"><a class="logo" href="./">東京媽祖廟</a></h1>
     <nav class="nav-links" aria-label="メインメニュー">
       <div class="nav-item">
         <span class="nav-top nav-temple-name">東京媽祖廟</span>
         <div class="nav-drop">
-          <a href="about.html">東京媽祖廟について</a>
-          <a href="gods.html">神様たち</a>
-          <a href="faq.html">よくある質問</a>
-          <a href="access.html">アクセス</a>
+          <a href="about/">東京媽祖廟について</a>
+          <a href="gods/">神様たち</a>
+          <a href="faq/">よくある質問</a>
+          <a href="access/">アクセス</a>
         </div>
       </div>
       <div class="nav-item">
         <span class="nav-top">お参り</span>
         <div class="nav-drop">
-          <a href="grounds.html">境内案内</a>
-          <a href="steps.html">参拝手順</a>
+          <a href="grounds/">境内案内</a>
+          <a href="steps/">参拝手順</a>
         </div>
       </div>
       <div class="nav-item">
         <span class="nav-top">ご祈願</span>
         <div class="nav-drop">
-          <a href="enmusubi.html">縁結び</a>
-          <a href="komyo.html">光明灯</a>
+          <a href="enmusubi/">縁結び</a>
+          <a href="komyo/">光明灯</a>
         </div>
       </div>
       <div class="nav-item">
-        <a class="nav-top" href="events.html">年間行事</a>
+        <a class="nav-top" href="events/">年間行事</a>
       </div>
     </nav>
     <span class="nav-sns"><a href="https://www.instagram.com/tokyomaso/" target="_blank" rel="noopener" aria-label="Instagram"><img src="assets/sns-menu-instagram.svg" alt=""><img class="sns-alt" src="assets/sns-instagram.svg" alt=""></a><a href="https://www.facebook.com/TokyoMASO/?ref=embed_page" target="_blank" rel="noopener" aria-label="Facebook"><img src="assets/sns-menu-facebook.svg" alt=""><img class="sns-alt" src="assets/sns-facebook.svg" alt=""></a></span>
@@ -314,78 +242,51 @@ html.entered .card-a-body{
 
   <div class="menu-dim" id="menuDim"></div>
 
-  <!-- Menu overlay: the user's opened-menu design (Figma
-       692:794) - cream ground, terra text, chevron groups -->
   <div class="menu-overlay" id="menuOverlay" hidden data-lenis-prevent>
     <nav class="menu-list" aria-label="メニュー">
       <div class="menu-group closed">
         <h3><button type="button" aria-expanded="false"><span class="menu-group-name">東京媽祖廟</span><span class="menu-chev" aria-hidden="true"></span></button></h3>
         <div class="menu-links"><div class="menu-links-in">
-          <a href="about.html">東京媽祖廟について</a>
-          <a href="gods.html">神様たち</a>
-          <a href="faq.html">よくある質問</a>
-          <a href="access.html">アクセス</a>
+          <a href="about/">東京媽祖廟について</a>
+          <a href="gods/">神様たち</a>
+          <a href="faq/">よくある質問</a>
+          <a href="access/">アクセス</a>
         </div></div>
       </div>
       <div class="menu-group closed">
         <h3><button type="button" aria-expanded="false">お参り<span class="menu-chev" aria-hidden="true"></span></button></h3>
         <div class="menu-links"><div class="menu-links-in">
-          <a href="grounds.html">境内案内</a>
-          <a href="steps.html">参拝手順</a>
+          <a href="grounds/">境内案内</a>
+          <a href="steps/">参拝手順</a>
         </div></div>
       </div>
       <div class="menu-group g3 closed">
         <h3><button type="button" aria-expanded="false">ご祈願<span class="menu-chev" aria-hidden="true"></span></button></h3>
         <div class="menu-links"><div class="menu-links-in">
-          <a href="enmusubi.html">縁結び</a>
-          <a href="komyo.html">光明灯</a>
+          <a href="enmusubi/">縁結び</a>
+          <a href="komyo/">光明灯</a>
         </div></div>
       </div>
       <div class="menu-group solo">
-        <h3><a href="events.html">年間行事</a></h3>
+        <h3><a href="events/">年間行事</a></h3>
       </div>
     </nav>
     <div class="menu-sns"><a href="https://www.instagram.com/tokyomaso/" target="_blank" rel="noopener" aria-label="Instagram"><img src="assets/sns-menu-instagram.svg" alt="Instagram"></a><a href="https://www.facebook.com/TokyoMASO/?ref=embed_page" target="_blank" rel="noopener" aria-label="Facebook"><img src="assets/sns-menu-facebook.svg" alt="Facebook"></a></div>
     <button type="button" class="lang-switch lang-switch-menu" aria-label="語言切換 / 言語切替"><span class="lang-zh" data-set-lang="zh-TW">繁體中文</span><span class="lang-sep">|</span><span class="lang-ja" data-set-lang="ja">日本語</span><span class="lang-sep">|</span><span class="lang-en" data-set-lang="en">English</span><span class="lang-sep">|</span><span class="lang-ko" data-set-lang="ko">한국어</span><span class="lang-sep">|</span><span class="lang-my" data-set-lang="my">မြန်မာ</span></button>
   </div>
 
-  <!-- Concept cards (2026-12-03 redesign: no hero, four cards;
-       the photo-switch card is now card C). Scrolling is fully
-       native; the whole-card feel comes from the soft settle
-       in script.js (a gentle glide after a stop near a card
-       edge, from card B down). Card A left the card system on
-       2026-12-04 and is a plain flow section. -->
   <section class="concept">
+    <h2 class="visually-hidden">東京媽祖廟のご紹介</h2>
 
-    <!-- Card A: not a card since 2026-12-04 (the user's
-         direction) - an ordinary flow section, no 900-unit
-         frame, no stage, no snap point. See .card-a in
-         style.css. -->
     <div class="card-a">
       <p class="card-a-lead">線香の香りが<br>神様と人の距離を<br>そっと近づけてくれる</p>
       <img class="card-line" src="assets/line15.svg" alt="">
       <p class="card-a-body">仏様も、道教の神様も<br>海の守り神の媽祖様も<br>さまざまな神様が集う<br>台湾式の祈りの場所</p>
       <span class="card-a-ornament"><img src="assets/roof-ornament.webp" alt=""></span>
     </div>
-    <!-- Card A's photo: a sibling of the card, not a
-         child (2026-12-06), wrapped in .card-a-media -
-         at desktop size the wrapper is the concept
-         grid's item spanning the hero row and card B's
-         row, and the photo sticks inside it (a sticky
-         placed directly on a grid item that spans rows
-         is constrained by the whole grid in Chrome and
-         never releases; the wrapper is its containing
-         block - the same pattern as card C's pin). On
-         phone and tablet the wrapper is a plain flow
-         box and the photo follows the card exactly as
-         before. -->
-    <!-- At desktop size the picture swaps in the user's
-         own 4:5 crop (maso0090 2, 2026-12-07) for the
-         half-screen rail; phone and tablet keep the
-         original photo. -->
+
     <div class="card-a-media"><picture><source media="(min-width:900px) and (min-height:600px) and (hover:hover) and (pointer:fine)" srcset="assets/maso0090%203.webp"><img class="card-a-img" src="assets/maso0090.webp" alt="金の彫刻"></picture></div>
 
-    <!-- Card B -->
     <div class="card card-b">
       <div class="card-stage">
       <p class="card-center-text">代表としての媽祖様は、<br>遠い昔、福建から来ました。<br>海を渡る人々が、<br>故郷の神様をそっと胸に抱いて。<br><br>台湾の人にとって、<br>神様は遠い存在ではありません。<br>家族の健康、仕事、恋、受験。<br>願いごとの数だけ、<br>寄り添ってくれる神様がいます。</p>
@@ -393,11 +294,6 @@ html.entered .card-a-body{
       </div>
     </div>
 
-    <!-- Card C: the photo-switch card. It sits in a pin wrapper
-         twice the screen tall and sticks at the top while the
-         wrapper scrolls through; the scroll scrubs the switch
-         (see script.js) - the front photo erases bottom-up and
-         the captions cross-fade, as before. -->
     <div class="card-c-pin">
     <div class="card card-c">
       <div class="card-stage">
@@ -420,17 +316,15 @@ html.entered .card-a-body{
     </div>
     </div>
 
-    <!-- Card D -->
     <div class="card card-d">
       <div class="card-stage">
       <p class="card-center-text">線香の煙のなかで、<br>人々は静かに手を合わせます。<br>そこにあるのは、<br>むずかしい教えより、<br>海の向こうから受けついだ、<br>あたたかい祈りの心です。</p>
-      <a class="text-link card-d-link" href="about.html">東京媽祖廟について</a>
+      <a class="text-link card-d-link" href="about/">東京媽祖廟について</a>
       <div class="card-page" aria-hidden="true">3</div>
       </div>
     </div>
   </section>
 
-  <!-- Mazu -->
   <section class="section section-red mazu">
     <div class="section-img-stack">
       <img src="assets/img8952.webp" alt="">
@@ -446,13 +340,12 @@ html.entered .card-a-body{
         <p>船に乗る人や旅行する人たちを見守ってくれる、やさしい神様です。</p>
       </div>
       <div class="section-links">
-        <a class="text-link light" href="gods.html#floor3f">媽祖について</a>
-        <a class="text-link light" href="gods.html">神様たちのこと</a>
+        <a class="text-link light" href="gods/#floor3f">媽祖について</a>
+        <a class="text-link light" href="gods/">神様たちのこと</a>
       </div>
     </div>
   </section>
 
-  <!-- Worship -->
   <section class="section section-cream">
     <img class="section-img" src="assets/img9207.webp" alt="香炉" loading="lazy" decoding="async">
     <div class="section-body">
@@ -464,12 +357,11 @@ html.entered .card-a-body{
         <p>縁結び、仕事、受験、健康。あなたの願いを、立ちのぼる煙にのせてみませんか？</p>
       </div>
       <div class="section-links">
-        <a class="text-link" href="steps.html">参拝手順</a>
+        <a class="text-link" href="steps/">参拝手順</a>
       </div>
     </div>
   </section>
 
-  <!-- Grounds -->
   <section class="section section-red">
     <img class="section-img" src="assets/img8969.webp" alt="境内の装飾" loading="lazy" decoding="async">
     <div class="section-body">
@@ -481,68 +373,53 @@ html.entered .card-a-body{
         <p>朱色の柱、龍の彫刻、ゆらめく灯り。細部まで作り込まれた空間で、台湾の廟の空気にふれてみてください。</p>
       </div>
       <div class="section-links">
-        <a class="text-link light" href="grounds.html">境内案内</a>
+        <a class="text-link light" href="grounds/">境内案内</a>
       </div>
     </div>
   </section>
 
-  <!-- Traditional Chinese homepage panels (the user's
-       direction, 2026-12-14): in zh-TW on phone, the three
-       Japanese sections above are replaced by these four
-       full-bleed photo panels - access, komyo, grounds,
-       events - each a background photo with the detail
-       page's title set vertically in the centre, after
-       the reference the user supplied. Photos are the
-       detail pages' own hero images. -->
   <div class="zh-sections">
-    <a class="zh-panel zh-panel-access" href="access.html">
+    <a class="zh-panel zh-panel-access" href="access/">
       <img src="assets/maso0088.webp" alt="" loading="lazy" decoding="async">
       <span class="zh-panel-num">01</span>
       <span class="zh-panel-title">交通指南</span>
     </a>
-    <a class="zh-panel" href="komyo.html">
+    <a class="zh-panel" href="komyo/">
       <img src="assets/maso0058.webp" alt="" loading="lazy" decoding="async">
       <span class="zh-panel-num">02</span>
       <span class="zh-panel-title">光明燈</span>
     </a>
-    <a class="zh-panel zh-panel-grounds" href="grounds.html">
+    <a class="zh-panel zh-panel-grounds" href="grounds/">
       <img src="assets/maso0090-hero.webp" alt="" loading="lazy" decoding="async">
       <span class="zh-panel-num">03</span>
       <span class="zh-panel-title">境內導覽</span>
     </a>
-    <a class="zh-panel" href="events.html">
+    <a class="zh-panel" href="events/">
       <img src="assets/img9219.webp" alt="" loading="lazy" decoding="async">
       <span class="zh-panel-num">04</span>
       <span class="zh-panel-title">年度祭典</span>
     </a>
   </div>
 
-  <!-- Footer (homepage only: the dragon emblem at the
-       footer's top separates it from the red grounds section
-       above - the two share the same red and blended
-       together. The emblem's own red is the footer's red,
-       so on this background it uses a cream version, like
-       the footer's SNS icons; the user's direction,
-       2026-12-05) -->
   <footer class="footer footer-with-ornament">
     <img class="footer-ornament" src="assets/roof-ornament-cream.webp" alt="">
     <nav class="footer-list" aria-label="フッター">
       <div class="fgroup">
         <h3 class="footer-temple-name">東京媽祖廟</h3>
-        <a href="about.html">東京媽祖廟について</a>
-        <a href="gods.html">神様たち</a>
-        <a href="faq.html">よくある質問</a>
-        <a href="access.html">アクセス</a>
+        <a href="about/">東京媽祖廟について</a>
+        <a href="gods/">神様たち</a>
+        <a href="faq/">よくある質問</a>
+        <a href="access/">アクセス</a>
       </div>
       <div class="fgroup">
         <h3>お参り</h3>
-        <a href="grounds.html">境内案内</a>
-        <a href="steps.html">参拝手順</a>
+        <a href="grounds/">境内案内</a>
+        <a href="steps/">参拝手順</a>
       </div>
       <div class="fgroup">
         <h3>ご祈願</h3>
-        <a href="komyo.html">光明灯</a>
-        <a href="enmusubi.html">縁結び</a>
+        <a href="komyo/">光明灯</a>
+        <a href="enmusubi/">縁結び</a>
       </div>
       <div class="fgroup">
         <h3>年間行事</h3>
@@ -555,7 +432,7 @@ html.entered .card-a-body{
     </footer>
 
 </div>
-<script src="lenis.min.js"></script>
-<script src="script.js"></script>
+<script src="js/lenis.min.js"></script>
+<script src="js/script.js"></script>
 </body>
 </html>

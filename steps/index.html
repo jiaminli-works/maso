@@ -8,103 +8,90 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;500;600;700&family=Noto+Serif+TC:wght@400;600&family=Noto+Serif+KR:wght@400;600&family=Noto+Serif+Myanmar:wght@400;600&family=Yuji+Syuku&family=Zen+Old+Mincho:wght@400;500;600;700;900&display=swap" rel="stylesheet">
-<link rel="icon" type="image/png" sizes="192x192" href="assets/favicon.png">
-<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
-<link rel="stylesheet" href="style.css">
+<link rel="icon" type="image/png" sizes="192x192" href="../assets/favicon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../assets/apple-touch-icon.png">
+<link rel="stylesheet" href="../css/style.css">
 <script>try{var l=sessionStorage.getItem("maso-lang-once");sessionStorage.removeItem("maso-lang-once");if(!l){var n=(navigator.language||"en").toLowerCase();l=n.indexOf("zh")===0?"zh-TW":n.indexOf("ja")===0?"ja":n.indexOf("ko")===0?"ko":n.indexOf("my")===0?"my":"en";}document.documentElement.dataset.lang=l;document.documentElement.lang=l;}catch(e){}</script>
 </head>
 <body>
 <div class="page tab">
 
-  <!-- Navigation: over this page's dark hero photo the bar starts
-       out light (see .nav.on-dark in style.css) -->
   <header class="nav on-dark" id="nav">
     <button type="button" class="menu-btn" id="menuBtn" aria-label="メニューを開く">
       <span></span><span></span><span></span>
     </button>
-    <a class="logo" href="index.html">東京媽祖廟</a>
+    <a class="logo" href="../">東京媽祖廟</a>
     <nav class="nav-links" aria-label="メインメニュー">
       <div class="nav-item">
         <span class="nav-top nav-temple-name">東京媽祖廟</span>
         <div class="nav-drop">
-          <a href="about.html">東京媽祖廟について</a>
-          <a href="gods.html">神様たち</a>
-          <a href="faq.html">よくある質問</a>
-          <a href="access.html">アクセス</a>
+          <a href="../about/">東京媽祖廟について</a>
+          <a href="../gods/">神様たち</a>
+          <a href="../faq/">よくある質問</a>
+          <a href="../access/">アクセス</a>
         </div>
       </div>
       <div class="nav-item">
         <span class="nav-top">お参り</span>
         <div class="nav-drop">
-          <a href="grounds.html">境内案内</a>
-          <a href="steps.html">参拝手順</a>
+          <a href="../grounds/">境内案内</a>
+          <a href="../steps/">参拝手順</a>
         </div>
       </div>
       <div class="nav-item">
         <span class="nav-top">ご祈願</span>
         <div class="nav-drop">
-          <a href="enmusubi.html">縁結び</a>
-          <a href="komyo.html">光明灯</a>
+          <a href="../enmusubi/">縁結び</a>
+          <a href="../komyo/">光明灯</a>
         </div>
       </div>
       <div class="nav-item">
-        <a class="nav-top" href="events.html">年間行事</a>
+        <a class="nav-top" href="../events/">年間行事</a>
       </div>
     </nav>
-    <span class="nav-sns"><a href="https://www.instagram.com/tokyomaso/" target="_blank" rel="noopener" aria-label="Instagram"><img src="assets/sns-menu-instagram.svg" alt=""><img class="sns-alt" src="assets/sns-instagram.svg" alt=""></a><a href="https://www.facebook.com/TokyoMASO/?ref=embed_page" target="_blank" rel="noopener" aria-label="Facebook"><img src="assets/sns-menu-facebook.svg" alt=""><img class="sns-alt" src="assets/sns-facebook.svg" alt=""></a></span>
+    <span class="nav-sns"><a href="https://www.instagram.com/tokyomaso/" target="_blank" rel="noopener" aria-label="Instagram"><img src="../assets/sns-menu-instagram.svg" alt=""><img class="sns-alt" src="../assets/sns-instagram.svg" alt=""></a><a href="https://www.facebook.com/TokyoMASO/?ref=embed_page" target="_blank" rel="noopener" aria-label="Facebook"><img src="../assets/sns-menu-facebook.svg" alt=""><img class="sns-alt" src="../assets/sns-facebook.svg" alt=""></a></span>
   </header>
 
   <div class="menu-dim" id="menuDim"></div>
 
-  <!-- Menu overlay: the user's opened-menu design (Figma
-       692:794) - cream ground, terra text, chevron groups -->
   <div class="menu-overlay" id="menuOverlay" hidden data-lenis-prevent>
     <nav class="menu-list" aria-label="メニュー">
       <div class="menu-group closed">
         <h3><button type="button" aria-expanded="false"><span class="menu-group-name">東京媽祖廟</span><span class="menu-chev" aria-hidden="true"></span></button></h3>
         <div class="menu-links"><div class="menu-links-in">
-          <a href="about.html">東京媽祖廟について</a>
-          <a href="gods.html">神様たち</a>
-          <a href="faq.html">よくある質問</a>
-          <a href="access.html">アクセス</a>
+          <a href="../about/">東京媽祖廟について</a>
+          <a href="../gods/">神様たち</a>
+          <a href="../faq/">よくある質問</a>
+          <a href="../access/">アクセス</a>
         </div></div>
       </div>
       <div class="menu-group closed">
         <h3><button type="button" aria-expanded="false">お参り<span class="menu-chev" aria-hidden="true"></span></button></h3>
         <div class="menu-links"><div class="menu-links-in">
-          <a href="grounds.html">境内案内</a>
-          <a href="steps.html">参拝手順</a>
+          <a href="../grounds/">境内案内</a>
+          <a href="../steps/">参拝手順</a>
         </div></div>
       </div>
       <div class="menu-group g3 closed">
         <h3><button type="button" aria-expanded="false">ご祈願<span class="menu-chev" aria-hidden="true"></span></button></h3>
         <div class="menu-links"><div class="menu-links-in">
-          <a href="enmusubi.html">縁結び</a>
-          <a href="komyo.html">光明灯</a>
+          <a href="../enmusubi/">縁結び</a>
+          <a href="../komyo/">光明灯</a>
         </div></div>
       </div>
       <div class="menu-group solo">
-        <h3><a href="events.html">年間行事</a></h3>
+        <h3><a href="../events/">年間行事</a></h3>
       </div>
     </nav>
-    <div class="menu-sns"><a href="https://www.instagram.com/tokyomaso/" target="_blank" rel="noopener" aria-label="Instagram"><img src="assets/sns-menu-instagram.svg" alt="Instagram"></a><a href="https://www.facebook.com/TokyoMASO/?ref=embed_page" target="_blank" rel="noopener" aria-label="Facebook"><img src="assets/sns-menu-facebook.svg" alt="Facebook"></a></div>
+    <div class="menu-sns"><a href="https://www.instagram.com/tokyomaso/" target="_blank" rel="noopener" aria-label="Instagram"><img src="../assets/sns-menu-instagram.svg" alt="Instagram"></a><a href="https://www.facebook.com/TokyoMASO/?ref=embed_page" target="_blank" rel="noopener" aria-label="Facebook"><img src="../assets/sns-menu-facebook.svg" alt="Facebook"></a></div>
     <button type="button" class="lang-switch lang-switch-menu" aria-label="語言切換 / 言語切替"><span class="lang-zh" data-set-lang="zh-TW">繁體中文</span><span class="lang-sep">|</span><span class="lang-ja" data-set-lang="ja">日本語</span><span class="lang-sep">|</span><span class="lang-en" data-set-lang="en">English</span><span class="lang-sep">|</span><span class="lang-ko" data-set-lang="ko">한국어</span><span class="lang-sep">|</span><span class="lang-my" data-set-lang="my">မြန်မာ</span></button>
   </div>
 
-    <!-- Worship steps page: one tall canvas at the draft's
-       coordinates (402 x 4385), every block at its Figma
-       position. The hero title sits at 284, the height the
-       user settled for the detail pages' hero titles on
-       2026-12-04 (the draft's own sits at 350). The four
-       photo slots are the draft's empty white boxes (no
-       photos placed yet), like the grounds page's map box.
-       The draft's stray copyright text (692:866) is not
-       reproduced; the footer's own is the real one. -->
   <main class="steps">
 
     <div class="split">
     <div class="steps-hero">
-      <img src="assets/IMG_9216.webp" alt="線香の煙">
+      <img src="../assets/IMG_9216.webp" alt="線香の煙">
       <div class="steps-hero-shade"></div>
       <div class="steps-hero-title">
         <p class="steps-hero-sub">お参り</p>
@@ -113,59 +100,59 @@
     </div>
     <div class="split-body">
         <div class="about-scroll" aria-hidden="true">
-      <img class="about-scroll-arrow" src="assets/scroll-arrow.svg" alt="">
+      <img class="about-scroll-arrow" src="../assets/scroll-arrow.svg" alt="">
       <span class="about-scroll-text">SCROLL</span>
     </div>
 
     <p class="steps-lead">はじめてでも、<br>ふらりと立ち寄った<br>だけでも大丈夫。<br>けむりに想いをのせて、<br>四つの階段、三箇所<br>をのぼってみましょう。</p>
 
     <div class="step-theme t1"><span class="step-num">1</span><span class="step-title">線香を受け取る</span></div>
-    <img class="step-photo p1" src="assets/maso0047.webp" alt="線香" loading="lazy" decoding="async">
+    <img class="step-photo p1" src="../assets/maso0047.webp" alt="線香" loading="lazy" decoding="async">
     <p class="step-desc d1">1階の受付で線香を受け取るか、香油料を納めて求めます。一般に一人約7本で、各殿に1本ずつ供えます。</p>
 
     <div class="step-theme t2"><span class="step-num">2</span><span class="step-title">最初に天公炉を拝む</span></div>
-    <img class="step-photo p2" src="assets/IMG_9186.webp" alt="天公炉" loading="lazy" decoding="async">
+    <img class="step-photo p2" src="../assets/IMG_9186.webp" alt="天公炉" loading="lazy" decoding="async">
     <p class="step-desc d2">建物を出て、屋外の天公炉で天の神々に焼香し、氏名と参拝の目的を伝えます。</p>
 
     <div class="step-theme t3"><span class="step-num">3</span><span class="step-title">階順に参拝する</span></div>
-    <img class="step-photo p3" src="assets/Frame%2033.webp" alt="各殿の神々" loading="lazy" decoding="async">
+    <img class="step-photo p3" src="../assets/Frame%2033.webp" alt="各殿の神々" loading="lazy" decoding="async">
     <p class="step-desc d3">2階の関帝殿、3階の媽祖殿、4階の観音殿へ進み、各階で焼香します。</p>
 
     <div class="step-theme t4"><span class="step-num">4</span><span class="step-title">心を込めて祈る</span></div>
-    <img class="step-photo p4" src="assets/maso0009%201.webp" alt="蓮の灯り" loading="lazy" decoding="async">
+    <img class="step-photo p4" src="../assets/maso0009%201.webp" alt="蓮の灯り" loading="lazy" decoding="async">
     <p class="step-desc d4">焼香の際、心の中で氏名、住所、願い事を述べ、神仏へ真心を伝えます。</p>
 
     <nav class="steps-links" aria-label="関連ページ">
-      <a href="grounds.html">境内案内</a>
+      <a href="../grounds/">境内案内</a>
     </nav>
 
     </div>
     </div>
     <footer class="footer">
-      <img class="footer-ornament" src="assets/roof-ornament-cream.webp" alt="">
+      <img class="footer-ornament" src="../assets/roof-ornament-cream.webp" alt="">
       <nav class="footer-list" aria-label="フッター">
         <div class="fgroup">
           <h3 class="footer-temple-name">東京媽祖廟</h3>
-          <a href="about.html">東京媽祖廟について</a>
-          <a href="gods.html">神様たち</a>
-          <a href="faq.html">よくある質問</a>
-          <a href="access.html">アクセス</a>
+          <a href="../about/">東京媽祖廟について</a>
+          <a href="../gods/">神様たち</a>
+          <a href="../faq/">よくある質問</a>
+          <a href="../access/">アクセス</a>
         </div>
         <div class="fgroup">
           <h3>お参り</h3>
-          <a href="grounds.html">境内案内</a>
-          <a href="steps.html">参拝手順</a>
+          <a href="../grounds/">境内案内</a>
+          <a href="../steps/">参拝手順</a>
         </div>
         <div class="fgroup">
           <h3>ご祈願</h3>
-          <a href="komyo.html">光明灯</a>
-          <a href="enmusubi.html">縁結び</a>
+          <a href="../komyo/">光明灯</a>
+          <a href="../enmusubi/">縁結び</a>
         </div>
         <div class="fgroup">
           <h3>年間行事</h3>
         </div>
       </nav>
-      <div class="footer-sns"><a href="https://www.instagram.com/tokyomaso/" target="_blank" rel="noopener" aria-label="Instagram"><img src="assets/sns-instagram.svg" alt="Instagram"></a><a href="https://www.facebook.com/TokyoMASO/?ref=embed_page" target="_blank" rel="noopener" aria-label="Facebook"><img src="assets/sns-facebook.svg" alt="Facebook"></a></div>
+      <div class="footer-sns"><a href="https://www.instagram.com/tokyomaso/" target="_blank" rel="noopener" aria-label="Instagram"><img src="../assets/sns-instagram.svg" alt="Instagram"></a><a href="https://www.facebook.com/TokyoMASO/?ref=embed_page" target="_blank" rel="noopener" aria-label="Facebook"><img src="../assets/sns-facebook.svg" alt="Facebook"></a></div>
       <button class="lang-switch" type="button" aria-label="語言切換 / 言語切替"><span class="lang-zh" data-set-lang="zh-TW">繁體中文</span><span class="lang-sep">|</span><span class="lang-ja" data-set-lang="ja">日本語</span><span class="lang-sep">|</span><span class="lang-en" data-set-lang="en">English</span><span class="lang-sep">|</span><span class="lang-ko" data-set-lang="ko">한국어</span><span class="lang-sep">|</span><span class="lang-my" data-set-lang="my">မြန်မာ</span></button>
     <p class="footer-disclaimer">翻訳は参考用です。内容に相違がある場合は、繁体字中国語版を正とします。</p>
     <p class="footer-copy">© <span class="footer-year">2026</span> 東京媽祖廟</p>
@@ -174,7 +161,7 @@
   </main>
 
 </div>
-<script src="lenis.min.js"></script>
-<script src="script.js"></script>
+<script src="../js/lenis.min.js"></script>
+<script src="../js/script.js"></script>
 </body>
 </html>

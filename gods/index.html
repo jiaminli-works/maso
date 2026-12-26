@@ -8,99 +8,90 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;500;600;700&family=Noto+Serif+TC:wght@400;600&family=Noto+Serif+KR:wght@400;600&family=Noto+Serif+Myanmar:wght@400;600&family=Yuji+Syuku&family=Zen+Old+Mincho:wght@400;500;600;700;900&display=swap" rel="stylesheet">
-<link rel="icon" type="image/png" sizes="192x192" href="assets/favicon.png">
-<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
-<link rel="stylesheet" href="style.css">
+<link rel="icon" type="image/png" sizes="192x192" href="../assets/favicon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../assets/apple-touch-icon.png">
+<link rel="stylesheet" href="../css/style.css">
 <script>try{var l=sessionStorage.getItem("maso-lang-once");sessionStorage.removeItem("maso-lang-once");if(!l){var n=(navigator.language||"en").toLowerCase();l=n.indexOf("zh")===0?"zh-TW":n.indexOf("ja")===0?"ja":n.indexOf("ko")===0?"ko":n.indexOf("my")===0?"my":"en";}document.documentElement.dataset.lang=l;document.documentElement.lang=l;}catch(e){}</script>
 </head>
 <body>
 <div class="page tab">
 
-  <!-- Navigation: over this page's dark hero photo the bar starts
-       out light (see .nav.on-dark in style.css) -->
   <header class="nav on-dark" id="nav">
     <button type="button" class="menu-btn" id="menuBtn" aria-label="メニューを開く">
       <span></span><span></span><span></span>
     </button>
-    <a class="logo" href="index.html">東京媽祖廟</a>
+    <a class="logo" href="../">東京媽祖廟</a>
     <nav class="nav-links" aria-label="メインメニュー">
       <div class="nav-item">
         <span class="nav-top nav-temple-name">東京媽祖廟</span>
         <div class="nav-drop">
-          <a href="about.html">東京媽祖廟について</a>
-          <a href="gods.html">神様たち</a>
-          <a href="faq.html">よくある質問</a>
-          <a href="access.html">アクセス</a>
+          <a href="../about/">東京媽祖廟について</a>
+          <a href="../gods/">神様たち</a>
+          <a href="../faq/">よくある質問</a>
+          <a href="../access/">アクセス</a>
         </div>
       </div>
       <div class="nav-item">
         <span class="nav-top">お参り</span>
         <div class="nav-drop">
-          <a href="grounds.html">境内案内</a>
-          <a href="steps.html">参拝手順</a>
+          <a href="../grounds/">境内案内</a>
+          <a href="../steps/">参拝手順</a>
         </div>
       </div>
       <div class="nav-item">
         <span class="nav-top">ご祈願</span>
         <div class="nav-drop">
-          <a href="enmusubi.html">縁結び</a>
-          <a href="komyo.html">光明灯</a>
+          <a href="../enmusubi/">縁結び</a>
+          <a href="../komyo/">光明灯</a>
         </div>
       </div>
       <div class="nav-item">
-        <a class="nav-top" href="events.html">年間行事</a>
+        <a class="nav-top" href="../events/">年間行事</a>
       </div>
     </nav>
-    <span class="nav-sns"><a href="https://www.instagram.com/tokyomaso/" target="_blank" rel="noopener" aria-label="Instagram"><img src="assets/sns-menu-instagram.svg" alt=""><img class="sns-alt" src="assets/sns-instagram.svg" alt=""></a><a href="https://www.facebook.com/TokyoMASO/?ref=embed_page" target="_blank" rel="noopener" aria-label="Facebook"><img src="assets/sns-menu-facebook.svg" alt=""><img class="sns-alt" src="assets/sns-facebook.svg" alt=""></a></span>
+    <span class="nav-sns"><a href="https://www.instagram.com/tokyomaso/" target="_blank" rel="noopener" aria-label="Instagram"><img src="../assets/sns-menu-instagram.svg" alt=""><img class="sns-alt" src="../assets/sns-instagram.svg" alt=""></a><a href="https://www.facebook.com/TokyoMASO/?ref=embed_page" target="_blank" rel="noopener" aria-label="Facebook"><img src="../assets/sns-menu-facebook.svg" alt=""><img class="sns-alt" src="../assets/sns-facebook.svg" alt=""></a></span>
   </header>
 
   <div class="menu-dim" id="menuDim"></div>
 
-  <!-- Menu overlay: the user's opened-menu design (Figma
-       692:794) - cream ground, terra text, chevron groups -->
   <div class="menu-overlay" id="menuOverlay" hidden data-lenis-prevent>
     <nav class="menu-list" aria-label="メニュー">
       <div class="menu-group closed">
         <h3><button type="button" aria-expanded="false"><span class="menu-group-name">東京媽祖廟</span><span class="menu-chev" aria-hidden="true"></span></button></h3>
         <div class="menu-links"><div class="menu-links-in">
-          <a href="about.html">東京媽祖廟について</a>
-          <a href="gods.html">神様たち</a>
-          <a href="faq.html">よくある質問</a>
-          <a href="access.html">アクセス</a>
+          <a href="../about/">東京媽祖廟について</a>
+          <a href="../gods/">神様たち</a>
+          <a href="../faq/">よくある質問</a>
+          <a href="../access/">アクセス</a>
         </div></div>
       </div>
       <div class="menu-group closed">
         <h3><button type="button" aria-expanded="false">お参り<span class="menu-chev" aria-hidden="true"></span></button></h3>
         <div class="menu-links"><div class="menu-links-in">
-          <a href="grounds.html">境内案内</a>
-          <a href="steps.html">参拝手順</a>
+          <a href="../grounds/">境内案内</a>
+          <a href="../steps/">参拝手順</a>
         </div></div>
       </div>
       <div class="menu-group g3 closed">
         <h3><button type="button" aria-expanded="false">ご祈願<span class="menu-chev" aria-hidden="true"></span></button></h3>
         <div class="menu-links"><div class="menu-links-in">
-          <a href="enmusubi.html">縁結び</a>
-          <a href="komyo.html">光明灯</a>
+          <a href="../enmusubi/">縁結び</a>
+          <a href="../komyo/">光明灯</a>
         </div></div>
       </div>
       <div class="menu-group solo">
-        <h3><a href="events.html">年間行事</a></h3>
+        <h3><a href="../events/">年間行事</a></h3>
       </div>
     </nav>
-    <div class="menu-sns"><a href="https://www.instagram.com/tokyomaso/" target="_blank" rel="noopener" aria-label="Instagram"><img src="assets/sns-menu-instagram.svg" alt="Instagram"></a><a href="https://www.facebook.com/TokyoMASO/?ref=embed_page" target="_blank" rel="noopener" aria-label="Facebook"><img src="assets/sns-menu-facebook.svg" alt="Facebook"></a></div>
+    <div class="menu-sns"><a href="https://www.instagram.com/tokyomaso/" target="_blank" rel="noopener" aria-label="Instagram"><img src="../assets/sns-menu-instagram.svg" alt="Instagram"></a><a href="https://www.facebook.com/TokyoMASO/?ref=embed_page" target="_blank" rel="noopener" aria-label="Facebook"><img src="../assets/sns-menu-facebook.svg" alt="Facebook"></a></div>
     <button type="button" class="lang-switch lang-switch-menu" aria-label="語言切換 / 言語切替"><span class="lang-zh" data-set-lang="zh-TW">繁體中文</span><span class="lang-sep">|</span><span class="lang-ja" data-set-lang="ja">日本語</span><span class="lang-sep">|</span><span class="lang-en" data-set-lang="en">English</span><span class="lang-sep">|</span><span class="lang-ko" data-set-lang="ko">한국어</span><span class="lang-sep">|</span><span class="lang-my" data-set-lang="my">မြန်မာ</span></button>
   </div>
 
-  <!-- Gods page: one tall canvas at the draft's coordinates
-       (402 x 9526); every block sits at its Figma position.
-       (The draft also carries a stray IMG_8952 layer at y122,
-       fully hidden behind the hero photo; it is not
-       reproduced.) -->
   <main class="gods">
 
     <div class="split">
     <div class="gods-hero">
-      <img src="assets/maso0170.webp" alt="神様">
+      <img src="../assets/maso0170.webp" alt="神様">
       <div class="gods-hero-shade"></div>
       <div class="gods-hero-title">
         <p class="gods-hero-sub temple-name">東京媽祖廟</p>
@@ -109,7 +100,7 @@
     </div>
     <div class="split-body">
         <div class="gods-scroll" aria-hidden="true">
-      <img class="gods-scroll-arrow" src="assets/scroll-arrow.svg" alt="">
+      <img class="gods-scroll-arrow" src="../assets/scroll-arrow.svg" alt="">
       <span class="gods-scroll-text">SCROLL</span>
     </div>
 
@@ -124,23 +115,19 @@
       <p>そんな台湾ならではの、懐の深い信仰文化に触れてみませんか？</p>
     </div>
 
-    <!-- Floor header for the list below (2F gods) -->
     <button type="button" class="gods-floor-top" aria-expanded="true">
       <span class="gods-floor-line" aria-hidden="true"></span>
       <span class="gods-floor-name">民間信仰の神々<span class="gods-floor-sub">本館２階</span></span>
       <span class="gods-floor-chev" aria-hidden="true"></span>
     </button>
 
-    <!-- The nine gods of the 2nd floor (in the .gods-list
-         wrapper whose height is the floor header's collapse
-         animation - see style.css) -->
     <div class="gods-list">
     <div class="gods-list-in">
     <div class="god-head gh1">
       <p class="god-catch">三国の武将から忠義の神へ</p>
       <h3 class="god-name">関聖帝君</h3>
     </div>
-    <img class="god-photo gp1" src="assets/maso0015.webp" alt="関聖帝君" loading="lazy" decoding="async">
+    <img class="god-photo gp1" src="../assets/maso0015.webp" alt="関聖帝君" loading="lazy" decoding="async">
     <div class="god-desc gd1">
       <p class="god-lead">関聖帝君（グアンシェンディジュン）は、約束は絶対に守る、ひげがトレードマークの「最強の義理堅い武将」の神様。</p>
       <p class="god-body">三国時代の蜀漢の武将・関羽（字は雲長）が原型。忠義と信義で知られ、武聖として正義と誠実な商いを守ります。</p>
@@ -150,7 +137,7 @@
       <p class="god-catch">形にとらわれない慈悲の僧</p>
       <h3 class="god-name">済公</h3>
     </div>
-    <img class="god-photo gp2" src="assets/maso0017.webp" alt="済公" loading="lazy" decoding="async">
+    <img class="god-photo gp2" src="../assets/maso0017.webp" alt="済公" loading="lazy" decoding="async">
     <div class="god-desc gd2">
       <p class="god-lead">済公（ジーゴン）はボロボロの服で、お酒も肉もOK。でも困っている人は絶対に見捨てない、「ヤバいお坊さん」の神様。</p>
       <p class="god-body">南宋の僧・道済(俗名・李修縁)が原型。杭州の霊隠寺や浄慈寺にゆかりがあり、善を勧め弱者を助けた慈悲の物語が伝わります。</p>
@@ -160,7 +147,7 @@
       <p class="god-catch">五雷を統べ衆生を導く雷祖</p>
       <h3 class="god-name">九天應元雷聲<br>普化天尊</h3>
     </div>
-    <img class="god-photo gp3" src="assets/maso0103.webp" alt="九天應元雷聲普化天尊" loading="lazy" decoding="async">
+    <img class="god-photo gp3" src="../assets/maso0103.webp" alt="九天應元雷聲普化天尊" loading="lazy" decoding="async">
     <div class="god-desc gd3">
       <p class="god-lead">民間で雷祖（レイズー）とも呼ばれ、雷をまとめて操る、道教の「雷のボス」の神様。</p>
       <p class="god-body">道教で雷の神様として仰がれ、神霄雷法という教えで雷霆（らいてい）を率いる重要な天尊です。雷は、威厳・邪気払い・天地の秩序の象徴とされています。</p>
@@ -170,7 +157,7 @@
       <p class="god-catch">土地と暮らしの守護</p>
       <h3 class="god-name">福徳正神</h3>
     </div>
-    <img class="god-photo gp4" src="assets/maso0096.webp" alt="福徳正神" loading="lazy" decoding="async">
+    <img class="god-photo gp4" src="../assets/maso0096.webp" alt="福徳正神" loading="lazy" decoding="async">
     <div class="god-desc gd4">
       <p class="god-lead">福徳正神（フードゥージョンシェン）は、台湾の街角でおなじみ、あなたの町を見守る「ご近所の神様」。</p>
       <p class="god-body">台湾では「土地公（トゥーディーゴン）」の名で親しまれ、地域や家庭、毎日の暮らしを守ってくれます。東京の福徳正神は、台湾・南投県にある竹山紫南宮から分霊されました。</p>
@@ -180,18 +167,18 @@
       <p class="god-catch">赤い糸の縁・<br>台北霞海城隍廟からの分霊</p>
       <h3 class="god-name">月下老人</h3>
     </div>
-    <img class="god-photo gp5" src="assets/maso0016.webp" alt="月下老人" loading="lazy" decoding="async">
+    <img class="god-photo gp5" src="../assets/maso0016.webp" alt="月下老人" loading="lazy" decoding="async">
     <div class="god-desc gd5">
       <p class="god-lead">月下老人（ユエシアラオレン）、略して月老（ユエラオ）は、運命の人と赤い糸で結んでくれる、台湾・中国の「縁結びの神様」。</p>
       <p class="god-body">結婚や人との縁を司り、月老の赤い糸は人と人とのつながりを表します。東京の月下老人は、台湾・台北の霞海城隍廟から分霊されました。</p>
     </div>
-    <a class="god-tag" href="enmusubi.html">東京媽祖廟・縁結び</a>
+    <a class="god-tag" href="../enmusubi/">東京媽祖廟・縁結び</a>
 
     <div class="god-head gh6">
       <p class="god-catch">黒虎に乗る玄壇元帥</p>
       <h3 class="god-name">武財神</h3>
     </div>
-    <img class="god-photo gp6" src="assets/maso0005.webp" alt="武財神" loading="lazy" decoding="async">
+    <img class="god-photo gp6" src="../assets/maso0005.webp" alt="武財神" loading="lazy" decoding="async">
     <div class="god-desc gd6">
       <p class="god-lead">武財神（ウーツァイシェン）は、黒い顔にムチ、さらに黒い虎にまたがる、見た目が最強の「お金の神様」。</p>
       <p class="god-body">一般に趙公明（別名・玄壇元帥）を指します。財運を守り、仕事や取引では勇気・正直さ・信用を大切にする人を応援します。</p>
@@ -201,7 +188,7 @@
       <p class="god-catch">蓮華から蘇った哪吒太子</p>
       <h3 class="god-name">中壇大元帥</h3>
     </div>
-    <img class="god-photo gp7" src="assets/maso0101.webp" alt="中壇大元帥" loading="lazy" decoding="async">
+    <img class="god-photo gp7" src="../assets/maso0101.webp" alt="中壇大元帥" loading="lazy" decoding="async">
     <div class="god-desc gd7">
       <p class="god-lead">中壇大元帥（ジョンタン・ダーユエンシュアイ）こと哪吒太子（ナージャー・タイヅー）は、火の車輪で空を駆ける、大人気の「少年ヒーロー」の神様。</p>
       <p class="god-body">仏教の守護神と民間伝承が重なって生まれた存在です。風火輪（ふうかりん）と火尖槍（かせんそう）を手にした少年の神将で、勇気、行動力、守る力の象徴とされています。</p>
@@ -211,7 +198,7 @@
       <p class="god-catch">神卓の下を守る虎爺</p>
       <h3 class="god-name">地虎将軍</h3>
     </div>
-    <img class="god-photo gp8" src="assets/maso0008.webp" alt="地虎将軍" loading="lazy" decoding="async">
+    <img class="god-photo gp8" src="../assets/maso0008.webp" alt="地虎将軍" loading="lazy" decoding="async">
     <div class="god-desc gd8">
       <p class="god-lead">地虎将軍（ディーフー・ジャンジュン）は、神様の足元で静かに見守る、台湾で大人気の「トラの神様」。</p>
       <p class="god-body">台湾で広く信仰されている虎爺（フーイエ）の一つの姿で、神卓の下に祀られることから「下壇将軍」とも呼ばれます。トラの強さで邪気を追い払い、参拝者とお寺の敷地を守ってくれます。</p>
@@ -221,7 +208,7 @@
       <p class="god-catch">六十年で巡る年の神</p>
       <h3 class="god-name">太歳星君</h3>
     </div>
-    <img class="god-photo gp9" src="assets/maso0104.webp" alt="太歳星君" loading="lazy" decoding="async">
+    <img class="god-photo gp9" src="../assets/maso0104.webp" alt="太歳星君" loading="lazy" decoding="async">
     <div class="god-desc gd9">
       <p class="god-lead">太歳星君（タイスイ・シンジュン）は、1年ごとに担当が入れ替わる、60人チームの「その年の守り神」。</p>
       <p class="god-body">特定の1柱ではなく、60年で一巡する干支（六十干支）に合わせて、毎年別の神様が当番になります。年ごとの巡りを見守り、無事を祈るとともに、毎日を慎重に過ごす心も促してくれます。</p>
@@ -230,10 +217,6 @@
     </div>
     </div>
 
-    <!-- Floor menu: each floor is a 60-unit header row; the
-         媽祖殿 (Figma 692:1123), 仏教諸尊 (692:1161),
-         道教諸神・天公廟 (692:1211) and 済公道場 (692:1243)
-         headers open their god lists underneath them -->
     <div class="gods-floors">
       <div class="gfloor" id="floor3f">
         <button type="button" class="gfloor-head" id="floor3fHead" aria-expanded="false">
@@ -255,7 +238,7 @@
               <p class="god-catch">台湾・南方澳南天宮からの分霊</p>
               <h3 class="god-name">金面の媽祖</h3>
             </div>
-            <img class="f3-photo fp2" src="assets/maso0027.webp" alt="金面の媽祖" loading="lazy" decoding="async">
+            <img class="f3-photo fp2" src="../assets/maso0027.webp" alt="金面の媽祖" loading="lazy" decoding="async">
             <div class="f3-desc fd2">
               <p>東京の金面媽祖（ジンミエマソ）は台湾の宜蘭・南方澳南天宮から分霊されました。金色は聖なる光、尊さ、不変性を表します。</p>
               <p>金面媽祖の金色の顔は神聖さと荘厳さを表します。ここで紹介する分霊の系譜は南方澳南天宮につながります</p>
@@ -265,7 +248,7 @@
               <p class="god-catch">湄洲・泉州天后宮からの分霊</p>
               <h3 class="god-name">粉面の媽祖</h3>
             </div>
-            <img class="f3-photo fp3" src="assets/maso0044.webp" alt="粉面の媽祖" loading="lazy" decoding="async">
+            <img class="f3-photo fp3" src="../assets/maso0044.webp" alt="粉面の媽祖" loading="lazy" decoding="async">
             <div class="f3-desc fd3">
               <p>人の肌に近い色で林黙娘の穏やかさを表します。東京の粉面媽祖（フェンミエマソ）は中国の湄洲と泉州天后宮の香脈を受け継ぎます。</p>
               <p>粉面媽祖の柔和な顔は人々に寄り添う姿を示し、ここで紹介する系譜は湄洲と泉州につながります。</p>
@@ -275,7 +258,7 @@
               <p class="god-catch">台湾・北港朝天宮からの分霊</p>
               <h3 class="god-name">黒面の媽祖</h3>
             </div>
-            <img class="f3-photo fp4" src="assets/maso0038.webp" alt="黒面の媽祖" loading="lazy" decoding="async">
+            <img class="f3-photo fp4" src="../assets/maso0038.webp" alt="黒面の媽祖" loading="lazy" decoding="async">
             <div class="f3-desc fd4">
               <p>東京の黒面媽祖（ヘイミエンマソ）は台湾の北港朝天宮から分霊されました。黒い顔は長年の香煙と荘厳な威徳を思わせます。</p>
               <p>黒面媽祖は香煙や巡行の守護と結びつき、ここで紹介する系譜は北港朝天宮につながります。</p>
@@ -285,7 +268,7 @@
               <p class="god-catch">東西南北と中央を守る神軍</p>
               <h3 class="god-name">五営将軍</h3>
             </div>
-            <img class="f3-photo fp5" src="assets/maso0034.webp" alt="五営将軍" loading="lazy" decoding="async">
+            <img class="f3-photo fp5" src="../assets/maso0034.webp" alt="五営将軍" loading="lazy" decoding="async">
             <div class="f3-desc fd5">
               <p>五営将軍（ウーインジャンジュン）は五営神将、五営兵馬とも呼ばれ、廟と集落の五方を守る護衛体系です。</p>
               <p>五営の神将は東西南北と中央を分担し、廟と地域の平安を守ります。</p>
@@ -296,8 +279,8 @@
               <h3 class="god-name">千里眼・順風耳</h3>
             </div>
             <div class="f3-photo fp-switch fp6a">
-              <div class="fp-viewport"><div class="fp-track"><img class="fp-slide on" src="assets/maso0036.webp" alt="千里眼" loading="lazy" decoding="async">
-              <img class="fp-slide" src="assets/maso0023.webp" alt="順風耳" loading="lazy" decoding="async">
+              <div class="fp-viewport"><div class="fp-track"><img class="fp-slide on" src="../assets/maso0036.webp" alt="千里眼" loading="lazy" decoding="async">
+              <img class="fp-slide" src="../assets/maso0023.webp" alt="順風耳" loading="lazy" decoding="async">
               </div></div>
               <button type="button" class="fp-prev" aria-label="前の写真"></button>
               <button type="button" class="fp-next" aria-label="次の写真"></button>
@@ -325,7 +308,7 @@
               <p class="god-catch">世の苦しみを聴く慈悲</p>
               <h3 class="god-name">観世音菩薩</h3>
             </div>
-            <img class="f4-photo p41" src="assets/maso0081.webp" alt="観世音菩薩" loading="lazy" decoding="async">
+            <img class="f4-photo p41" src="../assets/maso0081.webp" alt="観世音菩薩" loading="lazy" decoding="async">
             <div class="f4-desc d41">
               <p>観世音はサンスクリット Avalokiteśvara の漢訳名の一つで、大乗仏教の深い慈悲を表します。</p>
               <p>観世音菩薩は人々の苦しみを聴き、必要に応じて救う慈悲の象徴です。</p>
@@ -335,7 +318,7 @@
               <p class="god-catch">清浄無垢の仏母</p>
               <h3 class="god-name">準提仏母菩薩</h3>
             </div>
-            <img class="f4-photo p42" src="assets/maso0075.webp" alt="準提仏母菩薩" loading="lazy" decoding="async">
+            <img class="f4-photo p42" src="../assets/maso0075.webp" alt="準提仏母菩薩" loading="lazy" decoding="async">
             <div class="f4-desc d42">
               <p>準提の梵名は Cundī。清浄無垢を意味するとされ、準提仏母、七倶胝仏母とも呼ばれます。</p>
               <p>準提仏母は密教の尊格で、多くの腕はさまざまな智慧と方法で人々を助けることを表します。</p>
@@ -345,7 +328,7 @@
               <p class="god-catch">毒を守護の力へ変える明王</p>
               <h3 class="god-name">孔雀明王菩薩</h3>
             </div>
-            <img class="f4-photo p43" src="assets/maso0064.webp" alt="孔雀明王菩薩" loading="lazy" decoding="async">
+            <img class="f4-photo p43" src="../assets/maso0064.webp" alt="孔雀明王菩薩" loading="lazy" decoding="async">
             <div class="f4-desc d43">
               <p>孔雀明王、梵名 Mahāmāyūrī は、忿怒相ではなく慈悲相を示す珍しい明王です。</p>
               <p>孔雀明王は孔雀が毒を食べる姿にちなみ、毒や病、災いを鎮める願いを表します。</p>
@@ -355,7 +338,7 @@
               <p class="god-catch">最も苦しい場所へ赴く大願</p>
               <h3 class="god-name">地蔵王菩薩</h3>
             </div>
-            <img class="f4-photo p44" src="assets/maso0080.webp" alt="地蔵王菩薩" loading="lazy" decoding="async">
+            <img class="f4-photo p44" src="../assets/maso0080.webp" alt="地蔵王菩薩" loading="lazy" decoding="async">
             <div class="f4-desc d44">
               <p>地蔵、梵名 Kṣitigarbha は、大地のように受け止め、宝蔵のように功徳を宿す意味を持ちます。</p>
               <p>地蔵王菩薩は苦しむ人々を救う大願で知られ、親への思いと亡き人の供養にも結びつきます。</p>
@@ -365,7 +348,7 @@
               <p class="god-catch">寺院と仏法を守る将軍</p>
               <h3 class="god-name">韋駄菩薩</h3>
             </div>
-            <img class="f4-photo p45" src="assets/maso0072.webp" alt="韋駄菩薩" loading="lazy" decoding="async">
+            <img class="f4-photo p45" src="../assets/maso0072.webp" alt="韋駄菩薩" loading="lazy" decoding="async">
             <div class="f4-desc d45">
               <p>韋駄菩薩、または韋駄天は、漢伝仏教寺院で甲冑を着け金剛杵を持つ護法として表されます。</p>
               <p>韋駄菩薩は甲冑をまとった仏教の護法で、寺院、僧団、仏法を守ります。</p>
@@ -375,7 +358,7 @@
               <p class="god-catch">僧団の園を守る護法</p>
               <h3 class="god-name">伽藍菩薩</h3>
             </div>
-            <img class="f4-photo p46" src="assets/maso0069.webp" alt="伽藍菩薩" loading="lazy" decoding="async">
+            <img class="f4-photo p46" src="../assets/maso0069.webp" alt="伽藍菩薩" loading="lazy" decoding="async">
             <div class="f4-desc d46">
               <p>「伽藍」は梵語 saṃghārāma に由来し、僧団が暮らし修行する園を意味します。伽藍菩薩は寺院を守る護法の総称です。</p>
               <p>伽藍菩薩は寺院と僧団を守り、漢伝仏教では関羽もこの護法として祀られます。</p>
@@ -385,7 +368,7 @@
               <p class="god-catch">十二大願で身心を癒やす仏</p>
               <h3 class="god-name">薬師瑠璃光如来</h3>
             </div>
-            <img class="f4-photo p47" src="assets/maso0065.webp" alt="薬師瑠璃光如来" loading="lazy" decoding="async">
+            <img class="f4-photo p47" src="../assets/maso0065.webp" alt="薬師瑠璃光如来" loading="lazy" decoding="async">
             <div class="f4-desc d47">
               <p>薬師如来は東方浄瑠璃世界の教主で、大医王仏、十二願王とも呼ばれます。</p>
               <p>薬師如来は十二の大願で人々の病苦に寄り添い、身心の癒やしと澄んだ智慧を表します。</p>
@@ -395,7 +378,7 @@
               <p class="god-catch">陽光の前を進む護法</p>
               <h3 class="god-name">摩利支天菩薩</h3>
             </div>
-            <img class="f4-photo p48" src="assets/maso0077.webp" alt="摩利支天菩薩" loading="lazy" decoding="async">
+            <img class="f4-photo p48" src="../assets/maso0077.webp" alt="摩利支天菩薩" loading="lazy" decoding="async">
             <div class="f4-desc d48">
               <p>摩利支天、梵名 Mārīcī は、光線や陽炎を意味する密教の光明守護尊です。</p>
               <p>摩利支天は陽光に結びつく守護尊で、旅の安全、危難からの保護、障害の克服を願います。</p>
@@ -418,7 +401,7 @@
               <p class="god-catch">天公廟の主神</p>
               <h3 class="god-name">玉皇大帝</h3>
             </div>
-            <img class="tg-photo pt1" src="assets/maso0143.webp" alt="玉皇大帝" loading="lazy" decoding="async">
+            <img class="tg-photo pt1" src="../assets/maso0143.webp" alt="玉皇大帝" loading="lazy" decoding="async">
             <div class="tg-desc dt1">
               <p>玉皇上帝とも呼ばれ、台湾では「天公」と尊称される、天界と天地の秩序を統べる最高神です。</p>
               <p>2019年4月、東京媽祖廟代表が台南開基玉皇宮の玉帝前で五つの聖筊を得て、玉皇大帝、玉皇四殿下、玉皇三公主、南斗星君、北斗星君の五尊を東京へ分霊する許しを受けました。感染症流行で迎駕と建殿は遅れましたが、2022年に祖廟から台湾ヒノキの扁額「玉皇光澤」を受け、その後、凌霄宝殿への奉迎と安座が行われました。同宮初の五尊の海外分霊です。</p>
@@ -428,7 +411,7 @@
               <p class="god-catch">善悪を巡察し、邪を退け民を守る</p>
               <h3 class="god-name">玉皇四殿下</h3>
             </div>
-            <img class="tg-photo pt2" src="assets/maso0144.webp" alt="玉皇四殿下" loading="lazy" decoding="async">
+            <img class="tg-photo pt2" src="../assets/maso0144.webp" alt="玉皇四殿下" loading="lazy" decoding="async">
             <div class="tg-desc dt2">
               <p>玉皇四太子とも呼ばれ、台南開基玉皇宮の地域伝承では巡察と護民を担う重要な神です。</p>
               <p>同宮沿革では、1624年頃、福建泉州からの移民が玉皇上帝と玉皇三公主の香火、玉皇四太子の木像を台湾へ携えました。1670年に台南で正式に建廟した時は「玉皇太子宮」と称し、四太子が信仰の中心でした。1800年の修廟後に開基玉皇宮へ改称し、「玉皇四殿下」と尊称されます。2019年、他の四尊とともに東京への分霊が認められました。これは地域宮廟の伝承で、道教全体に共通する系譜ではありません。</p>
@@ -438,7 +421,7 @@
               <p class="god-catch">天女信仰・衆生の守護</p>
               <h3 class="god-name">玉皇三公主</h3>
             </div>
-            <img class="tg-photo pt3" src="assets/maso0142.webp" alt="玉皇三公主" loading="lazy" decoding="async">
+            <img class="tg-photo pt3" src="../assets/maso0142.webp" alt="玉皇三公主" loading="lazy" decoding="async">
             <div class="tg-desc dt3">
               <p>三公主娘、玉皇天女とも尊称され、開基玉皇宮で重要な陪祀神として祀られます。</p>
               <p>同宮の地域沿革では、三公主の香火は玉皇上帝の香火と玉皇四太子像とともに、17世紀初頭に泉州移民によって台南へ迎えられました。1800年の修廟後に像が造られ、同宮の系譜となりました。台湾各地では異なる霊験譚や神格が発展しており、混同はできません。東京の三公主は台南開基玉皇宮の香脈を受け、2019年に五尊の一柱として分霊を認められました。</p>
@@ -448,7 +431,7 @@
               <p class="god-catch">南斗注生・福寿延長</p>
               <h3 class="god-name">南斗星君</h3>
             </div>
-            <img class="tg-photo pt4" src="assets/maso0145.webp" alt="南斗星君" loading="lazy" decoding="async">
+            <img class="tg-photo pt4" src="../assets/maso0145.webp" alt="南斗星君" loading="lazy" decoding="async">
             <div class="tg-desc dt4">
               <p>北斗星君と対をなし、道教の星辰信仰で生命を司るとされる重要な神です。</p>
               <p>南斗は六星からなり、道教儀礼では生命力、福禄、寿命と結びつきます。「南斗は生を記し、北斗は死を記す」という伝承は、両者が人の命籍を司ることを表します。天体観察にとどまらず、生命と善行を省みる宗教的象徴です。東京の南斗星君は玉皇大帝らとともに台南開基玉皇宮から分霊されました。</p>
@@ -458,7 +441,7 @@
               <p class="god-catch">災厄除け・命の守護</p>
               <h3 class="god-name">北斗星君</h3>
             </div>
-            <img class="tg-photo pt5" src="assets/maso0150.webp" alt="北斗星君" loading="lazy" decoding="async">
+            <img class="tg-photo pt5" src="../assets/maso0150.webp" alt="北斗星君" loading="lazy" decoding="async">
             <div class="tg-desc dt5">
               <p>北斗七星を神格の基礎とし、道教では命籍、災厄、延命祈願と深く結びつく神です。</p>
               <p>古代には北斗で方角と季節を知り、道教では七星を生命秩序を守る聖なる力と捉えました。「北斗は死を記し、南斗は生を記す」と対で語られますが、礼斗は単なる不死の祈願ではありません。星を礼拝し、経を誦し、善行を重ねて消災と延生を願います。東京の北斗星君も2019年に台南開基玉皇宮から分霊を認められた五尊の一柱です。</p>
@@ -481,7 +464,7 @@
               <p class="god-catch">濟公道場 · 東京濟佛慈悲道場主神</p>
               <h3 class="god-name jg-name">濟公活佛</h3>
             </div>
-            <img class="jg-photo pj1" src="assets/maso0184.webp" alt="濟公活佛" loading="lazy" decoding="async">
+            <img class="jg-photo pj1" src="../assets/maso0184.webp" alt="濟公活佛" loading="lazy" decoding="async">
             <div class="jg-desc dj1">
               <p>東京慈府慈悲寺は本堂の隣に位置し、活仏・慈公を祀っています。本堂2階にある慈公神社とは別のガイドツアー会場となります。</p>
               <p>​</p>
@@ -492,7 +475,7 @@
               <p class="god-catch">濟公道場 · 濟公道場陪祀神</p>
               <h3 class="god-name jg-name">玉皇四殿下</h3>
             </div>
-            <img class="jg-photo pj2" src="assets/maso0176.webp" alt="玉皇四殿下" loading="lazy" decoding="async">
+            <img class="jg-photo pj2" src="../assets/maso0176.webp" alt="玉皇四殿下" loading="lazy" decoding="async">
             <div class="jg-desc dj2">
               <p>東京にある済公慈悲寺では、玉皇大帝の四皇子が生き仏である済公の傍らに祀られており、天帝信仰と済公寺を結びつけている。</p>
               <p>​</p>
@@ -503,7 +486,7 @@
               <p class="god-catch">濟公道場 · 濟公道場陪祀神</p>
               <h3 class="god-name">天上聖母・媽祖</h3>
             </div>
-            <img class="jg-photo pj3" src="assets/maso0178.webp" alt="天上聖母・媽祖" loading="lazy" decoding="async">
+            <img class="jg-photo pj3" src="../assets/maso0178.webp" alt="天上聖母・媽祖" loading="lazy" decoding="async">
             <div class="jg-desc dj3">
               <p>媽祖は慈公寺において副神として祀られており、同寺と東京媽祖寺の信仰の中核を結びつける役割を果たしていた。</p>
               <p>​</p>
@@ -516,39 +499,38 @@
     </div>
 
     <nav class="gods-links" aria-label="関連ページ">
-      <a href="about.html">東京媽祖廟について</a>
-      <a href="faq.html">よくある質問</a>
-      <a href="access.html">アクセス</a>
+      <a href="../about/">東京媽祖廟について</a>
+      <a href="../faq/">よくある質問</a>
+      <a href="../access/">アクセス</a>
     </nav>
 
-    <!-- Footer (same as the homepage's, at the draft's position) -->
     </div>
     </div>
     <footer class="footer">
-      <img class="footer-ornament" src="assets/roof-ornament-cream.webp" alt="">
+      <img class="footer-ornament" src="../assets/roof-ornament-cream.webp" alt="">
       <nav class="footer-list" aria-label="フッター">
         <div class="fgroup">
           <h3 class="footer-temple-name">東京媽祖廟</h3>
-          <a href="about.html">東京媽祖廟について</a>
-          <a href="gods.html">神様たち</a>
-          <a href="faq.html">よくある質問</a>
-          <a href="access.html">アクセス</a>
+          <a href="../about/">東京媽祖廟について</a>
+          <a href="../gods/">神様たち</a>
+          <a href="../faq/">よくある質問</a>
+          <a href="../access/">アクセス</a>
         </div>
         <div class="fgroup">
           <h3>お参り</h3>
-          <a href="grounds.html">境内案内</a>
-          <a href="steps.html">参拝手順</a>
+          <a href="../grounds/">境内案内</a>
+          <a href="../steps/">参拝手順</a>
         </div>
         <div class="fgroup">
           <h3>ご祈願</h3>
-          <a href="komyo.html">光明灯</a>
-          <a href="enmusubi.html">縁結び</a>
+          <a href="../komyo/">光明灯</a>
+          <a href="../enmusubi/">縁結び</a>
         </div>
         <div class="fgroup">
           <h3>年間行事</h3>
         </div>
       </nav>
-      <div class="footer-sns"><a href="https://www.instagram.com/tokyomaso/" target="_blank" rel="noopener" aria-label="Instagram"><img src="assets/sns-instagram.svg" alt="Instagram"></a><a href="https://www.facebook.com/TokyoMASO/?ref=embed_page" target="_blank" rel="noopener" aria-label="Facebook"><img src="assets/sns-facebook.svg" alt="Facebook"></a></div>
+      <div class="footer-sns"><a href="https://www.instagram.com/tokyomaso/" target="_blank" rel="noopener" aria-label="Instagram"><img src="../assets/sns-instagram.svg" alt="Instagram"></a><a href="https://www.facebook.com/TokyoMASO/?ref=embed_page" target="_blank" rel="noopener" aria-label="Facebook"><img src="../assets/sns-facebook.svg" alt="Facebook"></a></div>
       <button class="lang-switch" type="button" aria-label="語言切換 / 言語切替"><span class="lang-zh" data-set-lang="zh-TW">繁體中文</span><span class="lang-sep">|</span><span class="lang-ja" data-set-lang="ja">日本語</span><span class="lang-sep">|</span><span class="lang-en" data-set-lang="en">English</span><span class="lang-sep">|</span><span class="lang-ko" data-set-lang="ko">한국어</span><span class="lang-sep">|</span><span class="lang-my" data-set-lang="my">မြန်မာ</span></button>
     <p class="footer-disclaimer">翻訳は参考用です。内容に相違がある場合は、繁体字中国語版を正とします。</p>
     <p class="footer-copy">© <span class="footer-year">2026</span> 東京媽祖廟</p>
@@ -557,11 +539,11 @@
   </main>
 
 </div>
-<script src="lenis.min.js"></script>
-<script src="script.js"></script>
+<script src="../js/lenis.min.js"></script>
+<script src="../js/script.js"></script>
 <script>
 var GOD_AUDIO=["god01-guansheng", "god02-jigong", "god03-puhua", "god04-fude", "god05-yuelao", "god06-wucaishen", "god07-zhongtan", "god08-dihu", "god09-taisui", "god10-jinmian", "god11-fenmian", "god12-heimian", "god13-wuying", "god14-qianli", "god15-guanyin", "god16-zhunti", "god17-kongque", "god18-dizang", "god19-weituo", "god20-qielan", "god21-yaoshi", "god22-molizhi", "god23-yuhuang", "god24-sidianxia", "god25-sangongzhu", "god26-nandou", "god27-beidou", "god28-jigonghuofo", "god29-yuhuang4", "god30-mazu"];
-document.addEventListener('click',function(e){var b=e.target.closest('.god-audio');if(!b)return;var bs=[].slice.call(document.querySelectorAll('.god-audio'));var i=bs.indexOf(b);if(i<0||i>=GOD_AUDIO.length)return;e.stopImmediatePropagation();bs.forEach(function(o){if(o!==b&&o._a&&!o._a.paused){o._a.pause();o.classList.remove('playing')}});if(!b._a){b._a=document.createElement('audio');b._a.src='assets/audio/'+GOD_AUDIO[i]+'.mp3';document.body.appendChild(b._a);b._a.addEventListener('timeupdate',function(){if(b._a.duration)b.style.setProperty('--p',(b._a.currentTime/b._a.duration*100)+'%')});b._a.addEventListener('ended',function(){b.classList.remove('playing');b.style.setProperty('--p','0%')})}if(b._a.paused){b._a.play();b.classList.add('playing')}else{b._a.pause();b.classList.remove('playing')}},true);
+document.addEventListener('click',function(e){var b=e.target.closest('.god-audio');if(!b)return;var bs=[].slice.call(document.querySelectorAll('.god-audio'));var i=bs.indexOf(b);if(i<0||i>=GOD_AUDIO.length)return;e.stopImmediatePropagation();bs.forEach(function(o){if(o!==b&&o._a&&!o._a.paused){o._a.pause();o.classList.remove('playing')}});if(!b._a){b._a=document.createElement('audio');b._a.src='../assets/audio/'+GOD_AUDIO[i]+'.mp3';document.body.appendChild(b._a);b._a.addEventListener('timeupdate',function(){if(b._a.duration)b.style.setProperty('--p',(b._a.currentTime/b._a.duration*100)+'%')});b._a.addEventListener('ended',function(){b.classList.remove('playing');b.style.setProperty('--p','0%')})}if(b._a.paused){b._a.play();b.classList.add('playing')}else{b._a.pause();b.classList.remove('playing')}},true);
 </script>
 </body>
 </html>

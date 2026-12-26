@@ -1,16 +1,5 @@
-// Full-screen height, published as the CSS length --app-h on
-// the root element. Cards B-D size their frames and their type
-// from this height (via --uy in style.css), and the design
-// reference - the desktop emulator - has no browser toolbars,
-// so the basis is the LARGE viewport height (toolbars hidden),
-// not the visible one: measured from the visible height, the
-// type came out about 10% small on the user's iPhone 16e,
-// where Safari's URL bar eats into the view. The measure uses
-// a 100lvh probe element, with screen.height as the fallback
-// for browsers without lvh units. Re-measured only when the
-// width changes (rotation, a real resize); browser toolbars
-// showing/hiding change only the visible height, and
-// re-measuring then would resize the cards mid-scroll.
+
+
 (function () {
   var root = document.documentElement;
   var probe = document.createElement('div');
@@ -36,23 +25,13 @@
   }
 })();
 
-// Nav: hide on scroll down, show on scroll up. The bar carries
-// its opaque background only while it is shown over scrolled
-// content: scrolling down never adds it - with the old rule
-// (background past 40px, hide past 140px) every downward scroll
-// flashed the background on for the stretch just before the
-// bar started hiding, which is what the user flagged - while
-// scrolling up brings the bar back with its background on, and
-// at the top of the page the background fades out (the .at-top
-// state in style.css) instead of popping off. The 2px anchor
-// keeps tiny direction jitters from toggling anything.
 (function () {
   var nav = document.getElementById('nav');
   var anchorY = window.scrollY;
   window.addEventListener('scroll', function () {
     var y = window.scrollY;
-    // While the menu is open the bar stays put - its button is
-    // the menu's close button for the duration.
+    
+    
     if (document.body.classList.contains('menu-open')) return;
     if (y <= 40) {
       nav.classList.add('at-top');
@@ -73,41 +52,27 @@
   }, { passive: true });
 })();
 
-// Desktop nav colour scheme by background (the user's
-// direction, 2026-12-08): the bar is transparent, so its
-// text stays readable only if its scheme follows whatever
-// is sliding underneath. The script samples the page just
-// below the bar at its left end (under the title) and its
-// right end (under the link row) and flags the bar
-// .logo-on-dark / .links-on-dark while a dark surface - a
-// photo, a red section, the footer - is under that end;
-// the desktop block in style.css gives those states the
-// cream scheme. The ends are sampled separately because
-// they travel over different backgrounds (the detail
-// pages' photo rail on the left, the reading column on
-// the right). Desktop sizes only; phones and tablets
-// keep the scroll-state scheme above.
 (function () {
   var mq = window.matchMedia('(min-width:900px) and (min-height:600px) and (hover:hover) and (pointer:fine)');
   var nav = document.getElementById('nav');
   var logo = nav ? nav.querySelector('.logo') : null;
   var links = nav ? nav.querySelector('.nav-links') : null;
   if (!nav || !logo || !links) return;
-  // Homepage only (the user's direction, 2026-12-08):
-  // the detail pages keep their earlier scheme - cream
-  // at the top, terra once scrolled - and never take
-  // these classes.
+  
+  
+  
+  
   if (!document.querySelector('.page.home')) return;
   var DARK = 'img,picture,video,.footer,.section-red,.zh-panel';
-  // The first opaque surface at the point decides: the
-  // walk down the point's element stack stops at a dark
-  // surface (a photo, a red section, the footer) or at
-  // the first element with a fully opaque background of
-  // its own. Translucent overlays - the hero photos
-  // carry a full-cover shade div at black 10% - are
-  // walked through, and the bar's own elements (an open
-  // dropdown) are skipped: the dropdown has no panel, so
-  // what shows through it is the page underneath.
+  
+  
+  
+  
+  
+  
+  
+  
+  
   function overDark(x, y) {
     var stack = document.elementsFromPoint(x, y);
     for (var i = 0; i < stack.length; i++) {
@@ -126,12 +91,12 @@
   var queued = false;
   function sample() {
     queued = false;
-    // While the bar is mid-slide (its show/hide transition
-    // runs after the scroll that triggered it) its bottom
-    // can sit above the viewport: clamp the probe to the
-    // top edge, where it reads the surface the bar is
-    // about to cover, and sample again when the slide
-    // ends (below) so the resting state is exact.
+    
+    
+    
+    
+    
+    
     var y = Math.max(0, nav.getBoundingClientRect().bottom + 2);
     var lb = logo.getBoundingClientRect();
     var kb = links.getBoundingClientRect();
@@ -155,13 +120,6 @@
   request();
 })();
 
-// Menu overlay: opens with a top-to-bottom unfold (the .open
-// class in style.css) and folds back up on close; the hidden
-// attribute is only restored once the fold has finished. One
-// button does both jobs: while the menu is open the hamburger
-// stays on top of the overlay and its lines morph into the
-// close x (the body.menu-open rules in style.css), so opening
-// and closing are one smooth switch.
 (function () {
   var overlay = document.getElementById('menuOverlay');
   var dim = document.getElementById('menuDim');
@@ -171,9 +129,9 @@
     if (closeTimer) { clearTimeout(closeTimer); closeTimer = null; }
     dim.classList.add('on');
     overlay.hidden = false;
-    // A reflow between unhiding and adding .open, so the unfold
-    // transition starts from the folded state instead of
-    // jumping straight to open.
+    
+    
+    
     void overlay.offsetWidth;
     overlay.classList.add('open');
     document.body.classList.add('menu-open');
@@ -198,12 +156,12 @@
     if (overlay.classList.contains('open')) closeMenu();
     else openMenu();
   });
-  // The chevron groups are accordions: tapping the heading
-  // (its chevron included) folds its link list away or brings
-  // it back; they start open (the user's choice, 2026-12-04),
-  // and the chevron turns right when closed.
-  // The lone heading has no chevron and no list, so it is
-  // skipped - its own link takes the tap instead.
+  
+  
+  
+  
+  
+  
   overlay.querySelectorAll('.menu-group').forEach(function (group) {
     var head = group.querySelector('h3 button');
     if (!head || !group.querySelector('.menu-chev')) return;
@@ -215,17 +173,6 @@
   });
 })();
 
-// Card C's photo switch: the card sits in a pin wrapper (the
-// card plus one screen of scroll per photo transition) and
-// sticks at the top while the wrapper scrolls through; the
-// scroll progress through the pin drives the switch directly -
-// each photo in turn erases bottom-up (its bottom edge rises),
-// revealing the next one underneath, and the captions
-// cross-fade alongside. This is the scroll scrub the switch
-// used before the script-driven paging, restored when the
-// cards went back to native CSS scroll snapping (2026-12-04)
-// and generalised the same day when the user appended four
-// photos of their own to the original two.
 (function () {
   var pin = document.querySelector('.card-c-pin');
   var card = document.querySelector('.card-c');
@@ -239,14 +186,14 @@
     var vh = measured || window.innerHeight;
     var total = pin.offsetHeight - vh;
     if (total <= 0) return;
-    // A card taller than the screen first scrolls naturally
-    // until it sticks (see .card-c in style.css); the scrub
-    // runs over the stuck stretch only.
+    
+    
+    
     var lead = Math.max(0, card.offsetHeight - vh);
     var p = clamp01((-pin.getBoundingClientRect().top - lead) / (total - lead));
-    // The scrub is divided into one segment per transition:
-    // within segment i, photo i erases and caption i + 1 fades
-    // in over caption i.
+    
+    
+    
     var seg = p * (n - 1);
     for (var i = 0; i < n - 1; i++) {
       photos[i].style.clipPath = 'inset(0 0 ' + (clamp01(seg - i) * 100) + '% 0)';
@@ -263,21 +210,8 @@
   update();
 })();
 
-// Soft settle (2026-12-04): replaces CSS scroll snapping, which
-// ate the flick momentum on iOS Safari and made scrolling feel
-// dry/sticky (the user's report). Nothing here touches the
-// gesture itself: scrolling is fully native, and only once it
-// has come to a complete stop does this check whether the page
-// stopped near a card edge - within 50% of a screen - and, if
-// so, glide the remaining distance with a native smooth
-// scroll. The effect starts at card B (the user's direction):
-// the targets are the tops of card B, card C's pin wrapper and
-// card D, and while the viewport top is still inside card A
-// (above card B's top) nothing ever settles - card A stays
-// completely free. A touch cancels a pending settle, and the
-// settle never runs while the menu is open.
 (function () {
-  if (!document.querySelector('.card-b')) return; // homepage only
+  if (!document.querySelector('.card-b')) return; 
   var timer = null;
   var settling = false;
   var watch = null;
@@ -306,15 +240,15 @@
     timer = null;
     if (settling) return;
     if (document.body.classList.contains('menu-open')) return;
-    // Desktop sizes are out (see the desktop layer in
-    // style.css): a wide, mouse-driven screen keeps plain
-    // native scrolling, with no gliding into card edges
-    // and no page numbers.
+    
+    
+    
+    
     if (window.matchMedia('(min-width:900px) and (min-height:600px) and (hover:hover) and (pointer:fine)').matches) return;
     var list = targets();
     if (!list.length) return;
     var y = window.scrollY;
-    if (y < list[0] - 1) return; // still in card A: free scroll
+    if (y < list[0] - 1) return; 
     var best = null;
     var bestIdx = -1;
     var bestDist = Infinity;
@@ -339,11 +273,6 @@
   }, { passive: true });
 })();
 
-// Gods page: the floor header （民間信仰の神々 本館２階, with the
-// chevron at its right) is an accordion button for the gods
-// list under it. Tapping it folds the list away; the blocks
-// below slide up and the canvas shrinks (the .list-closed
-// rules in style.css). It starts open, as designed.
 (function () {
   var main = document.querySelector('.gods');
   var head = document.querySelector('.gods-floor-top');
@@ -353,16 +282,16 @@
     var closed = main.classList.toggle('list-closed');
     head.setAttribute('aria-expanded', String(!closed));
   });
-  // The floor headers with a body （媽祖殿 3F, Figma 692:1123;
-  // 仏教諸尊 4F, Figma 692:1161; 道教諸神・天公廟, Figma
-  // 692:1211; 済公道場, Figma 692:1243) open their floors'
-  // god lists:
-  // the .open class unfolds the grid body inside the floor
-  // menu, and the matching .fN-open class on the page sets
-  // the shift variable that slides the links and footer down
-  // and grows the canvas (see the .gods rule in style.css).
-  // They start closed, and each works in any combination
-  // with the others and with the 2F collapse above.
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
   var floorCfgs = [['floor3f', 'floor3fHead', 'f3-open'],
    ['floor4f', 'floor4fHead', 'f4-open'],
    ['floorTg', 'floorTgHead', 'tg-open'],
@@ -377,12 +306,12 @@
       fHead.setAttribute('aria-expanded', String(open));
     });
   });
-  // Arriving with a floor's hash (the homepage's 媽祖について
-  // link points at gods.html#floor3f) opens that floor: the
-  // floors start closed, so without this the jump would land
-  // on a collapsed row instead of the floor's gods. Opening a
-  // floor never moves its own top - only what is below it
-  // slides - so the browser's hash jump stays on target.
+  
+  
+  
+  
+  
+  
   if (window.location.hash.length > 1) {
     var target = document.getElementById(window.location.hash.slice(1));
     var targetFloor = target && target.closest('.gfloor');
@@ -399,16 +328,6 @@
   }
 })();
 
-// FAQ page: each question row toggles its answer. The motion
-// is pure CSS - the answer wrapper unfolds on a grid row
-// (0fr/1fr, the gods page's floor-body mechanism; see
-// .faq-a-wrap in style.css) so the items, links and footer
-// below slide in step, and the chevron rotates to point
-// right while the item is closed. This script only toggles
-// the class: an earlier version drove the height from JS
-// with measured px values, which fought the class rule and
-// jittered on open (the user's report, 2026-12-04). Items
-// start closed and open on tap (the user's direction).
 (function () {
   var items = document.querySelectorAll('.faq-item');
   if (!items.length) return;
@@ -421,21 +340,6 @@
   });
 })();
 
-// Homepage, tablet sizes only: align the three sections'
-// links. Section 1 (Mazu) is the reference and is never
-// touched - its links keep the position the centred
-// layout gives them. Sections 2 and 3 carry one link
-// each, which the centred layout leaves higher up; they
-// get extra top margin on their links until their link's
-// bottom matches section 1's bottom link's bottom (the
-// user's direction, 2026-12-05). CSS cannot express
-// "where another element's content landed", so the
-// margin is measured: in the centred column an added
-// margin moves the link by half its size (the stack
-// re-centres around it), hence the doubled adjustment,
-// with a second pass to top up any residue. Below the
-// tablet range the margins are cleared and the phone
-// design's own positions rule.
 (function () {
   var bodies = document.querySelectorAll('.home .section-body');
   if (bodies.length < 3) return;
@@ -476,22 +380,6 @@
   queue();
 })();
 
-// Desktop smooth scroll (2026-12-06, the user's reference:
-// enkouji.jp): at desktop sizes the wheel no longer drives
-// the page directly - Lenis (lenis.min.js, loaded before
-// this file) keeps a target scroll position and eases the
-// real scroll towards it every frame (its lerp), so the
-// page glides and settles like it is on ice. That lag plus
-// easing is the whole effect; the scroll position itself
-// stays real, so the sticky hero choreography and card C's
-// scroll scrub read it exactly as before. Desktop only:
-// phones and tablets keep their native scrolling (and the
-// soft settle above). While the menu is open the page is
-// stopped (the overlay scrolls itself - it carries
-// data-lenis-prevent in the markup), and a reduced-motion
-// preference skips the effect entirely. Leaving the
-// desktop size range destroys the instance; entering it
-// creates one.
 (function () {
   if (!window.Lenis) return;
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -526,16 +414,6 @@
   apply();
 })();
 
-// Language switch (2026-12-14): the footer button toggles
-// Japanese / Traditional Chinese. The choice is stored and
-// restored before first paint by the inline script in each
-// page's head; CSS keys the zh-TW homepage panels off
-// html[data-lang]. Homepage text is translated in place
-// from the table below - written for Taiwan usage, not
-// word-for-word (媽祖娘娘, 拜拜, 求姻緣, 點光明燈) - and
-// restored from the stored originals when switching back.
-// Detail-page body text is not translated yet; their nav,
-// menu and footer terms are, via the shared entries.
 (function () {
   var ZH = {
     '東京媽祖廟について': '關於東京媽祖廟',
@@ -549,7 +427,7 @@
     '縁結び': '求姻緣',
     '光明灯': '光明燈',
     '年間行事': '年度祭典',
-    // Card A
+    
     '線香の香りが': '線香香氣裊裊',
     '神様と人の距離を': '人與神明間的距離',
     'そっと近づけてくれる': '於無聲無息間緩緩拉近',
@@ -557,7 +435,7 @@
     '海の守り神の媽祖様も': '守護著海洋的媽祖娘娘',
     'さまざまな神様が集う': '眾多神明齊聚在這一堂',
     '台湾式の祈りの場所': '',
-    // Card B
+    
     '代表としての媽祖様は、': '身為代表的媽祖娘娘，',
     '遠い昔、福建から来ました。': '很久以前，自福建而來。',
     '海を渡る人々が、': '渡海的人們，',
@@ -567,14 +445,14 @@
     '家族の健康、仕事、恋、受験。': '家人健康、工作、愛情、考試——',
     '願いごとの数だけ、': '有多少心願，',
     '寄り添ってくれる神様がいます。': '就有多少位神明陪伴守護。',
-    // Card D
+    
     '線香の煙のなかで、': '在線香的煙霧之中，',
     '人々は静かに手を合わせます。': '人們靜靜地合掌。',
     'そこにあるのは、': '那裡有的，',
     'むずかしい教えより、': '不是什麼艱深的教義，',
     '海の向こうから受けついだ、': '而是自海的另一端傳承而來、',
     'あたたかい祈りの心です。': '溫暖的祈願之心。',
-    // Japanese sections (tablet/desktop zh-TW still shows them)
+    
     '神様:': '神明：',
     '湄洲の女性から': '從湄洲的女子，',
     '海の守護神へ': '成為海洋的守護神',
@@ -603,12 +481,12 @@
     'お堂ごとに、飾られているものも、流れる空気も少しずつ違います。': '殿內的陳設與流動的空氣，都各有特色。',
     '朱色の柱、龍の彫刻、ゆらめく灯り。細部まで作り込まれた空間で、台湾の廟の空気にふれてみてください。': '朱紅的柱子、龍的雕刻、搖曳的燈火——來感受台灣廟宇的氛圍吧。'
   };
-  // The zh-TW text card (2026-12-14): below the KV, card B
-  // carries a short conceptual introduction written for a
-  // Taiwan audience - Mazu culture needs no explaining
-  // there, so the copy introduces this temple in Tokyo
-  // instead. Card D is hidden in zh-TW (style.css), leaving
-  // KV, the text card and the photo-switch card.
+  
+  
+  
+  
+  
+  
   var ZH_CARD_B_TEXT =
     '在東京也有一座媽祖廟<br>' +
     '媽祖信仰對台灣人並不陌生<br>' +
@@ -1633,8 +1511,7 @@
       if (!cardBText.dataset.jaHtml) cardBText.dataset.jaHtml = cardBText.innerHTML;
       cardBText.innerHTML = lang === 'zh-TW' ? ZH_CARD_B_TEXT : cardBText.dataset.jaHtml;
     }
-    /* The logo title stays in kanji in every language;
-       only the opened menu's group heading translates. */
+    
     document.querySelectorAll('.menu-group-name, .nav-temple-name, .footer-temple-name, .temple-name')
       .forEach(function (el) {
         el.textContent = lang === 'en' ? 'Tokyo Mazu Temple' : (lang === 'ko' ? '도쿄 마조묘' : (lang === 'my' ? 'တိုကျို မာဇူကျောင်း' : '東京媽祖廟'));
@@ -1665,10 +1542,7 @@
     "事務員からティーバッグを受け取り、お供え済みの喜糖をお茶請けにいただきます。健康と婚姻について、神仏の加護を祈ります。": "向工作人員領取茶包，配著供過的喜糖一起享用，祈求神佛保佑健康與姻緣。",
     "婚姻が成就したら、花束と5種類の果物、喜糖か喜餅を一箱持参して、月下老人にお礼参りをしましょう。": "姻緣成就後，記得帶花束、五種水果，以及一盒喜糖或喜餅，回來向月下老人答謝還願。"
   });
-  /* English edition (2026-12-16): same design as the
-     Japanese edition; established English terms for
-     Mazu culture (Mazu, Guanyin, Yue Lao, Tudigong,
-     Guangming Lamp, jiaobei...). */
+  
   var EN = {
     "東京媽祖廟について": "About Tokyo Mazu Temple",
     "神様たち": "The Deities",
@@ -2052,6 +1926,10 @@ EN["翻訳は参考用です。内容に相違がある場合は、繁体字中�
   KO["体験をご希望の方は、廟のスタッフへ直接お声がけください。"]="체험을 원하시면 사묘 직원에게 직접 문의해 주세요.";
   MY["体験をご希望の方は、廟のスタッフへ直接お声がけください。"]="ကိုယ်တိုင် ပါဝင်လိုပါက ကျောင်းဝန်ထမ်းများထံ တိုက်ရိုက် မေးမြန်းနိုင်ပါသည်။";
   EN["体験をご希望の方は、廟のスタッフへ直接お声がけください。"]="If you would like to take part, please ask a member of the temple staff.";
+  ZH["東京媽祖廟のご紹介"]="東京媽祖廟介紹";
+  KO["東京媽祖廟のご紹介"]="도쿄 마조묘 소개";
+  MY["東京媽祖廟のご紹介"]="တိုကျို မာဇူကျောင်း မိတ်ဆက်";
+  EN["東京媽祖廟のご紹介"]="About Tokyo Mazu Temple";
   apply(document.documentElement.dataset.lang);
   var btns = document.querySelectorAll('.lang-switch');
   btns.forEach(function (btn) {
@@ -2063,9 +1941,7 @@ EN["翻訳は参考用です。内容に相違がある場合は、繁体字中�
     document.documentElement.dataset.lang = next;
     document.documentElement.lang = next;
     try { sessionStorage.setItem('maso-lang-once', next); } catch (e) {}
-    /* The menu switch reloads the page in the new
-       language (the user, 2026-12-16); the footer
-       switch swaps in place. */
+    
     if (btn.classList.contains('lang-switch-menu')) {
       location.reload();
       return;
@@ -2081,9 +1957,6 @@ document.querySelectorAll('.fp-switch').forEach(function(box){
   box.querySelector('.fp-next').addEventListener('click',function(){show(i+1)});
 });
 
-/* Audio play buttons (zh-TW gods page): one per deity,
-   injected beside the name; audio files to be wired later
-   via data-audio. */
 document.querySelectorAll('.god-name').forEach(function(name,idx){
   var head=name.parentElement;
   if(!head||head.querySelector('.god-audio'))return;
@@ -2101,7 +1974,7 @@ document.querySelectorAll('.god-name').forEach(function(name,idx){
   head.appendChild(btn);
 });
 (function(){var t=document.querySelector('.god-tag'),d=document.querySelector('.gd5');if(t&&d){d.appendChild(t);t.style.position='static';t.style.display='inline-block';t.style.marginTop='18px';}})();
-(function(){var b=document.querySelectorAll('.god-audio')[0];if(!b)return;var a=new Audio('assets/audio/god01-guansheng.mp3');a.preload='none';
+(function(){var b=document.querySelectorAll('.god-audio')[0];if(!b)return;var a=new Audio('../assets/audio/god01-guansheng.mp3');a.preload='none';
 b.addEventListener('click',function(){if(a.paused){a.play();b.classList.add('playing')}else{a.pause();b.classList.remove('playing')}});
 a.addEventListener('timeupdate',function(){if(a.duration)b.style.setProperty('--p',(a.currentTime/a.duration*100)+'%')});
 a.addEventListener('ended',function(){b.classList.remove('playing');b.style.setProperty('--p','0%')});})();

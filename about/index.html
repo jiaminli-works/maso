@@ -8,102 +8,93 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;500;600;700&family=Noto+Serif+TC:wght@400;600&family=Noto+Serif+KR:wght@400;600&family=Noto+Serif+Myanmar:wght@400;600&family=Yuji+Syuku&family=Zen+Old+Mincho:wght@400;500;600;700;900&display=swap" rel="stylesheet">
-<link rel="icon" type="image/png" sizes="192x192" href="assets/favicon.png">
-<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
-<link rel="stylesheet" href="style.css">
+<link rel="icon" type="image/png" sizes="192x192" href="../assets/favicon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../assets/apple-touch-icon.png">
+<link rel="stylesheet" href="../css/style.css">
 <script>try{var l=sessionStorage.getItem("maso-lang-once");sessionStorage.removeItem("maso-lang-once");if(!l){var n=(navigator.language||"en").toLowerCase();l=n.indexOf("zh")===0?"zh-TW":n.indexOf("ja")===0?"ja":n.indexOf("ko")===0?"ko":n.indexOf("my")===0?"my":"en";}document.documentElement.dataset.lang=l;document.documentElement.lang=l;}catch(e){}</script>
 </head>
 <body>
 <div class="page about tab">
 
-  <!-- Navigation: over this page's dark hero photo the bar starts
-       out light (see .nav.on-dark in style.css) -->
   <header class="nav on-dark" id="nav">
     <button type="button" class="menu-btn" id="menuBtn" aria-label="メニューを開く">
       <span></span><span></span><span></span>
     </button>
-    <a class="logo" href="index.html">東京媽祖廟</a>
+    <a class="logo" href="../">東京媽祖廟</a>
     <nav class="nav-links" aria-label="メインメニュー">
       <div class="nav-item">
         <span class="nav-top nav-temple-name">東京媽祖廟</span>
         <div class="nav-drop">
-          <a href="about.html">東京媽祖廟について</a>
-          <a href="gods.html">神様たち</a>
-          <a href="faq.html">よくある質問</a>
-          <a href="access.html">アクセス</a>
+          <a href="../about/">東京媽祖廟について</a>
+          <a href="../gods/">神様たち</a>
+          <a href="../faq/">よくある質問</a>
+          <a href="../access/">アクセス</a>
         </div>
       </div>
       <div class="nav-item">
         <span class="nav-top">お参り</span>
         <div class="nav-drop">
-          <a href="grounds.html">境内案内</a>
-          <a href="steps.html">参拝手順</a>
+          <a href="../grounds/">境内案内</a>
+          <a href="../steps/">参拝手順</a>
         </div>
       </div>
       <div class="nav-item">
         <span class="nav-top">ご祈願</span>
         <div class="nav-drop">
-          <a href="enmusubi.html">縁結び</a>
-          <a href="komyo.html">光明灯</a>
+          <a href="../enmusubi/">縁結び</a>
+          <a href="../komyo/">光明灯</a>
         </div>
       </div>
       <div class="nav-item">
-        <a class="nav-top" href="events.html">年間行事</a>
+        <a class="nav-top" href="../events/">年間行事</a>
       </div>
     </nav>
-    <span class="nav-sns"><a href="https://www.instagram.com/tokyomaso/" target="_blank" rel="noopener" aria-label="Instagram"><img src="assets/sns-menu-instagram.svg" alt=""><img class="sns-alt" src="assets/sns-instagram.svg" alt=""></a><a href="https://www.facebook.com/TokyoMASO/?ref=embed_page" target="_blank" rel="noopener" aria-label="Facebook"><img src="assets/sns-menu-facebook.svg" alt=""><img class="sns-alt" src="assets/sns-facebook.svg" alt=""></a></span>
+    <span class="nav-sns"><a href="https://www.instagram.com/tokyomaso/" target="_blank" rel="noopener" aria-label="Instagram"><img src="../assets/sns-menu-instagram.svg" alt=""><img class="sns-alt" src="../assets/sns-instagram.svg" alt=""></a><a href="https://www.facebook.com/TokyoMASO/?ref=embed_page" target="_blank" rel="noopener" aria-label="Facebook"><img src="../assets/sns-menu-facebook.svg" alt=""><img class="sns-alt" src="../assets/sns-facebook.svg" alt=""></a></span>
   </header>
 
   <div class="menu-dim" id="menuDim"></div>
 
-  <!-- Menu overlay: the user's opened-menu design (Figma
-       692:794) - cream ground, terra text, chevron groups -->
   <div class="menu-overlay" id="menuOverlay" hidden data-lenis-prevent>
     <nav class="menu-list" aria-label="メニュー">
       <div class="menu-group closed">
         <h3><button type="button" aria-expanded="false"><span class="menu-group-name">東京媽祖廟</span><span class="menu-chev" aria-hidden="true"></span></button></h3>
         <div class="menu-links"><div class="menu-links-in">
-          <a href="about.html">東京媽祖廟について</a>
-          <a href="gods.html">神様たち</a>
-          <a href="faq.html">よくある質問</a>
-          <a href="access.html">アクセス</a>
+          <a href="../about/">東京媽祖廟について</a>
+          <a href="../gods/">神様たち</a>
+          <a href="../faq/">よくある質問</a>
+          <a href="../access/">アクセス</a>
         </div></div>
       </div>
       <div class="menu-group closed">
         <h3><button type="button" aria-expanded="false">お参り<span class="menu-chev" aria-hidden="true"></span></button></h3>
         <div class="menu-links"><div class="menu-links-in">
-          <a href="grounds.html">境内案内</a>
-          <a href="steps.html">参拝手順</a>
+          <a href="../grounds/">境内案内</a>
+          <a href="../steps/">参拝手順</a>
         </div></div>
       </div>
       <div class="menu-group g3 closed">
         <h3><button type="button" aria-expanded="false">ご祈願<span class="menu-chev" aria-hidden="true"></span></button></h3>
         <div class="menu-links"><div class="menu-links-in">
-          <a href="enmusubi.html">縁結び</a>
-          <a href="komyo.html">光明灯</a>
+          <a href="../enmusubi/">縁結び</a>
+          <a href="../komyo/">光明灯</a>
         </div></div>
       </div>
       <div class="menu-group solo">
-        <h3><a href="events.html">年間行事</a></h3>
+        <h3><a href="../events/">年間行事</a></h3>
       </div>
     </nav>
-    <div class="menu-sns"><a href="https://www.instagram.com/tokyomaso/" target="_blank" rel="noopener" aria-label="Instagram"><img src="assets/sns-menu-instagram.svg" alt="Instagram"></a><a href="https://www.facebook.com/TokyoMASO/?ref=embed_page" target="_blank" rel="noopener" aria-label="Facebook"><img src="assets/sns-menu-facebook.svg" alt="Facebook"></a></div>
+    <div class="menu-sns"><a href="https://www.instagram.com/tokyomaso/" target="_blank" rel="noopener" aria-label="Instagram"><img src="../assets/sns-menu-instagram.svg" alt="Instagram"></a><a href="https://www.facebook.com/TokyoMASO/?ref=embed_page" target="_blank" rel="noopener" aria-label="Facebook"><img src="../assets/sns-menu-facebook.svg" alt="Facebook"></a></div>
     <button type="button" class="lang-switch lang-switch-menu" aria-label="語言切換 / 言語切替"><span class="lang-zh" data-set-lang="zh-TW">繁體中文</span><span class="lang-sep">|</span><span class="lang-ja" data-set-lang="ja">日本語</span><span class="lang-sep">|</span><span class="lang-en" data-set-lang="en">English</span><span class="lang-sep">|</span><span class="lang-ko" data-set-lang="ko">한국어</span><span class="lang-sep">|</span><span class="lang-my" data-set-lang="my">မြန်မာ</span></button>
   </div>
 
-  <!-- About page: one tall canvas at the draft's coordinates
-       (402 x 4731); every block sits at its Figma position. -->
   <main class="about">
 
     <div class="split">
     <div class="about-hero">
-      <!-- Tablet sizes take the user's own square crop
-           (maso0119 2) through this picture source: the
-           phone's tall hero photo cannot fill the wide
-           tablet hero without distorting. -->
+      
       <picture>
-        <source media="(min-width:600px) and (min-height:600px)" srcset="assets/maso0119%202.webp">
-        <img src="assets/maso0119-hero.webp" alt="屋根の彫刻">
+        <source media="(min-width:600px) and (min-height:600px)" srcset="../assets/maso0119%202.webp">
+        <img src="../assets/maso0119-hero.webp" alt="屋根の彫刻">
       </picture>
       <div class="about-hero-shade"></div>
       <div class="about-hero-title">
@@ -113,7 +104,7 @@
     </div>
     <div class="split-body">
         <div class="about-scroll" aria-hidden="true">
-      <img class="about-scroll-arrow" src="assets/scroll-arrow.svg" alt="">
+      <img class="about-scroll-arrow" src="../assets/scroll-arrow.svg" alt="">
       <span class="about-scroll-text">SCROLL</span>
     </div>
 
@@ -129,7 +120,7 @@
       <p class="strong">ここは、誰にとっても「ただいま」と言える場所でありたい。そんな思いで、今日も扉を開けています。</p>
     </div>
 
-    <img class="about-img-full" src="assets/img8960.webp" alt="東京媽祖廟" loading="lazy" decoding="async">
+    <img class="about-img-full" src="../assets/img8960.webp" alt="東京媽祖廟" loading="lazy" decoding="async">
 
     <div class="about-greeting">
       <h2 class="about-greeting-title">ご挨拶</h2>
@@ -139,7 +130,7 @@
       <p class="w500">その媽祖信仰 が最も篤い台湾では、900余りの媽祖廟が存在し、 信徒数は1500万人以上います。このように媽祖信 仰が篤いのは、媽祖様の究極の慈悲の心と、優美 な伝統的文化が融合した結果と言えましょう。</p>
     </div>
 
-    <img class="about-img-square" src="assets/img8952.webp" alt="東京媽祖廟" loading="lazy" decoding="async">
+    <img class="about-img-square" src="../assets/img8952.webp" alt="東京媽祖廟" loading="lazy" decoding="async">
 
     <div class="about-chairman">
       <p>日本における台湾の華僑は、ここ30数年来ずっと 媽祖廟建設を願ってきましたが、このたび多くの ご縁をいただき、皆様のお陰で念願の東京媽祖廟 が誕生いたしました。</p>
@@ -155,39 +146,38 @@
     </div>
 
     <nav class="about-links" aria-label="関連ページ">
-      <a href="gods.html">神様たち</a>
-      <a href="faq.html">よくある質問</a>
-      <a href="access.html">アクセス</a>
+      <a href="../gods/">神様たち</a>
+      <a href="../faq/">よくある質問</a>
+      <a href="../access/">アクセス</a>
     </nav>
 
-    <!-- Footer (same as the homepage's, at the draft's position) -->
     </div>
     </div>
     <footer class="footer">
-      <img class="footer-ornament" src="assets/roof-ornament-cream.webp" alt="">
+      <img class="footer-ornament" src="../assets/roof-ornament-cream.webp" alt="">
       <nav class="footer-list" aria-label="フッター">
         <div class="fgroup">
           <h3 class="footer-temple-name">東京媽祖廟</h3>
-          <a href="about.html">東京媽祖廟について</a>
-          <a href="gods.html">神様たち</a>
-          <a href="faq.html">よくある質問</a>
-          <a href="access.html">アクセス</a>
+          <a href="../about/">東京媽祖廟について</a>
+          <a href="../gods/">神様たち</a>
+          <a href="../faq/">よくある質問</a>
+          <a href="../access/">アクセス</a>
         </div>
         <div class="fgroup">
           <h3>お参り</h3>
-          <a href="grounds.html">境内案内</a>
-          <a href="steps.html">参拝手順</a>
+          <a href="../grounds/">境内案内</a>
+          <a href="../steps/">参拝手順</a>
         </div>
         <div class="fgroup">
           <h3>ご祈願</h3>
-          <a href="komyo.html">光明灯</a>
-          <a href="enmusubi.html">縁結び</a>
+          <a href="../komyo/">光明灯</a>
+          <a href="../enmusubi/">縁結び</a>
         </div>
         <div class="fgroup">
           <h3>年間行事</h3>
         </div>
       </nav>
-      <div class="footer-sns"><a href="https://www.instagram.com/tokyomaso/" target="_blank" rel="noopener" aria-label="Instagram"><img src="assets/sns-instagram.svg" alt="Instagram"></a><a href="https://www.facebook.com/TokyoMASO/?ref=embed_page" target="_blank" rel="noopener" aria-label="Facebook"><img src="assets/sns-facebook.svg" alt="Facebook"></a></div>
+      <div class="footer-sns"><a href="https://www.instagram.com/tokyomaso/" target="_blank" rel="noopener" aria-label="Instagram"><img src="../assets/sns-instagram.svg" alt="Instagram"></a><a href="https://www.facebook.com/TokyoMASO/?ref=embed_page" target="_blank" rel="noopener" aria-label="Facebook"><img src="../assets/sns-facebook.svg" alt="Facebook"></a></div>
       <button class="lang-switch" type="button" aria-label="語言切換 / 言語切替"><span class="lang-zh" data-set-lang="zh-TW">繁體中文</span><span class="lang-sep">|</span><span class="lang-ja" data-set-lang="ja">日本語</span><span class="lang-sep">|</span><span class="lang-en" data-set-lang="en">English</span><span class="lang-sep">|</span><span class="lang-ko" data-set-lang="ko">한국어</span><span class="lang-sep">|</span><span class="lang-my" data-set-lang="my">မြန်မာ</span></button>
     <p class="footer-disclaimer">翻訳は参考用です。内容に相違がある場合は、繁体字中国語版を正とします。</p>
     <p class="footer-copy">© <span class="footer-year">2026</span> 東京媽祖廟</p>
@@ -196,7 +186,7 @@
   </main>
 
 </div>
-<script src="lenis.min.js"></script>
-<script src="script.js"></script>
+<script src="../js/lenis.min.js"></script>
+<script src="../js/script.js"></script>
 </body>
 </html>
