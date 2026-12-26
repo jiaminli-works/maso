@@ -1940,9 +1940,10 @@ EN["翻訳は参考用です。内容に相違がある場合は、繁体字中�
     if (next === document.documentElement.dataset.lang) return;
     document.documentElement.dataset.lang = next;
     document.documentElement.lang = next;
-    try { sessionStorage.setItem('maso-lang-once', next); } catch (e) {}
+    try { sessionStorage.setItem('maso-lang-manual', next); } catch (e) {}
     
     if (btn.classList.contains('lang-switch-menu')) {
+      try { sessionStorage.setItem('maso-lang-switching', '1'); } catch (e) {}
       location.reload();
       return;
     }
