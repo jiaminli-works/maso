@@ -1962,6 +1962,30 @@ EN["翻訳は参考用です。内容に相違がある場合は、繁体字中�
   KO['お礼参り']='감사 참배';
   MY['お礼参り']='ကျေးဇူးတင် ပြန်လာရှိခိုးပါ';
   EN['お礼参り']='Give thanks';
+  ZH['本館を参拝する']='參拜本館';
+  KO['本館を参拝する']='본관을 참배하기';
+  MY['本館を参拝する']='အဓိကအဆောက်အအုံတွင် ရှိခိုးပါ';
+  EN['本館を参拝する']='Visit the Main Hall';
+  ZH['天公廟を参拝する']='參拜天公廟';
+  KO['天公廟を参拝する']='천공묘를 참배하기';
+  MY['天公廟を参拝する']='ကောင်းကင်ကျောင်းတွင် ရှိခိုးပါ';
+  EN['天公廟を参拝する']='Visit the Heavenly Temple';
+  ZH['済公道場を参拝する']='參拜濟公道場';
+  KO['済公道場を参拝する']='제전도장을 참배하기';
+  MY['済公道場を参拝する']='ကျီကုန်းကျောင်းတွင် ရှိခိုးပါ';
+  EN['済公道場を参拝する']='Visit the Jigong Hall';
+  ZH['本館の隣にある天公廟で、玉皇大帝をはじめ天の神々に焼香します。']='在本館旁的天公廟，向玉皇大帝等天界神明上香。';
+  KO['本館の隣にある天公廟で、玉皇大帝をはじめ天の神々に焼香します。']='본관 옆 천공묘에서 옥황상제를 비롯한 하늘의 신들께 향을 올립니다.';
+  MY['本館の隣にある天公廟で、玉皇大帝をはじめ天の神々に焼香します。']='အဓိကအဆောက်အအုံဘေးရှိ ကောင်းကင်ကျောင်းတွင် ကောင်းကင်ဧကရာဇ်နှင့် ကောင်းကင်နတ်များအား အမွှေးတိုင် ပူဇော်ပါ။';
+  EN['本館の隣にある天公廟で、玉皇大帝をはじめ天の神々に焼香します。']='At the Heavenly Temple beside the Main Hall, offer incense to the Jade Emperor and the heavenly deities.';
+  ZH['別館の済公道場で済公に焼香し、日々の感謝と願いを伝えます。']='在別館的濟公道場向濟公上香，表達日常的感謝與心願。';
+  KO['別館の済公道場で済公に焼香し、日々の感謝と願いを伝えます。']='별관의 제전도장에서 제전께 향을 올리고 일상적인 감사와 소원을 전합니다.';
+  MY['別館の済公道場で済公に焼香し、日々の感謝と願いを伝えます。']='အဆောက်အအုံခွဲရှိ ကျီကုန်းကျောင်းတွင် ကျီကုန်းအား အမွှေးတိုင် ပူဇော်၍ ကျေးဇူးတင်စိတ်နှင့် ဆန္ဒများကို ပြောပြပါ။';
+  EN['別館の済公道場で済公に焼香し、日々の感謝と願いを伝えます。']='At the Jigong Hall in the annex, offer incense to Jigong and share your gratitude and wishes.';
+  ZH['2階の関帝殿で、関聖帝君をはじめ民間信仰の神々に焼香します。']='在二樓關帝殿，向關聖帝君等民間信仰神明上香。';
+  KO['2階の関帝殿で、関聖帝君をはじめ民間信仰の神々に焼香します。']='2층 관제전에서 관성제군을 비롯한 민간신앙의 신들께 향을 올립니다.';
+  MY['2階の関帝殿で、関聖帝君をはじめ民間信仰の神々に焼香します。']='ဒုတိယထပ် ကွမ်တီခန်းမတွင် ကွမ်ဆန်တိကျွမ်းနှင့် ရိုးရာနတ်များအား အမွှေးတိုင် ပူဇော်ပါ။';
+  EN['2階の関帝殿で、関聖帝君をはじめ民間信仰の神々に焼香します。']='On the 2nd floor, in the Guandi Hall, offer incense to Guansheng Dijun and the folk deities.';
   apply(document.documentElement.dataset.lang);
   var btns = document.querySelectorAll('.lang-switch');
   btns.forEach(function (btn) {
@@ -2002,6 +2026,11 @@ document.querySelectorAll('.fp-switch').forEach(function(box){
       place(false);busy=false;
     },1150);
   }
+  var dots=document.createElement('div');dots.className='switch-dots';
+  slides.forEach(function(_,k){var d=document.createElement('button');d.type='button';d.className='switch-dot';d.setAttribute('aria-label','写真'+(k+1));d.addEventListener('click',function(){var cur=(i-1+slides.length)%slides.length;var diff=k-cur;if(diff)move(diff);});dots.appendChild(d);});
+  box.appendChild(dots);
+  function syncDots(){var cur=(i-1+slides.length)%slides.length;Array.prototype.forEach.call(dots.children,function(d,k){d.classList.toggle('on',k===cur);});}
+  var origPlace=place;place=function(a){origPlace(a);syncDots();};
   place(false);
   box.querySelector('.fp-prev').addEventListener('click',function(){move(-1);});
   box.querySelector('.fp-next').addEventListener('click',function(){move(1);});
@@ -2031,3 +2060,50 @@ document.querySelectorAll('.god-name').forEach(function(name,idx){
 b.addEventListener('click',function(){if(a.paused){a.play();b.classList.add('playing')}else{a.pause();b.classList.remove('playing')}});
 a.addEventListener('timeupdate',function(){if(a.duration)b.style.setProperty('--p',(a.currentTime/a.duration*100)+'%')});
 a.addEventListener('ended',function(){b.classList.remove('playing');b.style.setProperty('--p','0%')});})();
+
+document.querySelectorAll('.step-switch').forEach(function(box){
+  var track=box.querySelector('.step-switch-track');
+  var desc=document.querySelector('.step-switch-desc');
+  var slides=Array.prototype.slice.call(track.querySelectorAll('.step-switch-slide'));
+  var texts={
+    'ja':['2階の関帝殿で、関聖帝君をはじめ民間信仰の神々に焼香します。','3階の媽祖殿で、媽祖をはじめ海の守護神に焼香します。','4階の観音殿で、観音菩薩をはじめ仏教の諸尊に焼香します。'],
+    'zh-TW':['在二樓關帝殿，向關聖帝君等民間信仰神明上香。','在三樓媽祖殿，向媽祖等海洋守護神上香。','在四樓觀音殿，向觀音菩薩等佛教諸尊上香。'],
+    'en':['On the 2nd floor, in the Guandi Hall, offer incense to Guansheng Dijun and the folk deities.','On the 3rd floor, in the Mazu Hall, offer incense to Mazu, guardian of the seas.','On the 4th floor, in the Guanyin Hall, offer incense to Guanyin and the Buddhist deities.'],
+    'ko':['2층 관제전에서 관성제군을 비롯한 민간신앙의 신들께 향을 올립니다.','3층 마조전에서 바다의 수호신 마조께 향을 올립니다.','4층 관음전에서 관음보살을 비롯한 불교의 여러 존상께 향을 올립니다.'],
+    'my':['ဒုတိယထပ် ကွမ်တီခန်းမတွင် ကွမ်ဆန်တိကျွမ်းနှင့် ရိုးရာနတ်များအား အမွှေးတိုင် ပူဇော်ပါ။','တတိယထပ် မာဇူခန်းမတွင် ပင်လယ်၏ စောင့်ရှောက်သူ မာဇူအား အမွှေးတိုင် ပူဇော်ပါ။','စတုတ္ထထပ် ကွမ်ရင်ခန်းမတွင် ကွမ်ရင်ဘုရားလောင်းနှင့် ဗုဒ္ဓဘာသာနတ်များအား အမွှေးတိုင် ပူဇော်ပါ။']
+  };
+  track.insertBefore(slides[slides.length-1].cloneNode(true),slides[0]);
+  track.appendChild(slides[0].cloneNode(true));
+  var i=1,busy=false;
+  function cur(){return (i-1+slides.length)%slides.length;}
+  function setDesc(){
+    if(!desc)return;
+    var lang=document.documentElement.dataset.lang||'ja';
+    desc.style.opacity='0';
+    setTimeout(function(){desc.textContent=(texts[lang]||texts.ja)[cur()];desc.style.opacity='1';},200);
+  }
+  function place(animate){
+    track.style.transition=animate?'':'none';
+    track.style.transform='translateX('+(-100*i)+'%)';
+  }
+  function move(d){
+    if(busy)return;busy=true;i+=d;place(true);setDesc();
+    setTimeout(function(){
+      if(i<1)i+=slides.length;
+      if(i>slides.length)i-=slides.length;
+      place(false);busy=false;
+    },1150);
+  }
+  var dots=document.createElement('div');dots.className='switch-dots';
+  slides.forEach(function(_,k){var d=document.createElement('button');d.type='button';d.className='switch-dot';d.setAttribute('aria-label','写真'+(k+1));d.addEventListener('click',function(){var diff=k-cur();if(diff)move(diff);});dots.appendChild(d);});
+  box.appendChild(dots);
+  function syncDots(){Array.prototype.forEach.call(dots.children,function(d,k){d.classList.toggle('on',k===cur());});}
+  var origPlace=place;place=function(a){origPlace(a);syncDots();};
+  place(false);
+  box.querySelector('.step-switch-prev').addEventListener('click',function(){move(-1);});
+  box.querySelector('.step-switch-next').addEventListener('click',function(){move(1);});
+  var view=box.querySelector('.step-switch-viewport'),sx=0,sy=0;
+  view.addEventListener('touchstart',function(e){sx=e.changedTouches[0].clientX;sy=e.changedTouches[0].clientY;},{passive:true});
+  view.addEventListener('touchend',function(e){var dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)){move(dx<0?1:-1);}},{passive:true});
+  new MutationObserver(function(){setDesc();}).observe(document.documentElement,{attributes:true,attributeFilter:['data-lang']});
+});
