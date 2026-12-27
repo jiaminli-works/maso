@@ -1956,6 +1956,9 @@ document.querySelectorAll('.fp-switch').forEach(function(box){
   function show(n){i=(n+slides.length)%slides.length;box.querySelector('.fp-track').style.transform='translateX('+(-100*i)+'%)';if(cap)cap.textContent=slides[i].alt;}
   box.querySelector('.fp-prev').addEventListener('click',function(){show(i-1)});
   box.querySelector('.fp-next').addEventListener('click',function(){show(i+1)});
+  var view=box.querySelector('.fp-viewport'),sx=0,sy=0;
+  view.addEventListener('touchstart',function(e){sx=e.changedTouches[0].clientX;sy=e.changedTouches[0].clientY;},{passive:true});
+  view.addEventListener('touchend',function(e){var dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)){show(dx<0?i+1:i-1);}},{passive:true});
 });
 
 document.querySelectorAll('.god-name').forEach(function(name,idx){
