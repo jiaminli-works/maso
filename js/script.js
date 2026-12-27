@@ -196,7 +196,7 @@
     
     var seg = p * (n - 1);
     for (var i = 0; i < n - 1; i++) {
-      photos[i].style.clipPath = 'inset(0 0 ' + (clamp01(seg - i) * 100) + '% 0)';
+      photos[i].style.clipPath = 'inset(0 ' + (clamp01(seg - i) * 100) + '% 0 0)';
     }
     for (var k = 0; k < n; k++) {
       if (!caps[k]) continue;
@@ -1930,6 +1930,38 @@ EN["翻訳は参考用です。内容に相違がある場合は、繁体字中�
   KO["東京媽祖廟のご紹介"]="도쿄 마조묘 소개";
   MY["東京媽祖廟のご紹介"]="တိုကျို မာဇူကျောင်း မိတ်ဆက်";
   EN["東京媽祖廟のご紹介"]="About Tokyo Mazu Temple";
+  ZH['受付']='櫃檯報到';
+  KO['受付']='접수';
+  MY['受付']='စာရင်းသွင်းပါ';
+  EN['受付']='Check in';
+  ZH['天公炉で参拝']='天公爐參拜';
+  KO['天公炉で参拝']='천공로에서 참배';
+  MY['天公炉で参拝']='ကောင်းကင်မီးဖိုတွင် ရှိခိုးပါ';
+  EN['天公炉で参拝']='Pray at the Heavenly Censer';
+  ZH['月下老人に参拝']='向月下老人參拜';
+  KO['月下老人に参拝']='월하노인께 참배';
+  MY['月下老人に参拝']='လနတ်မင်းအား ရှိခိုးပါ';
+  EN['月下老人に参拝']='Pray to Yue Lao';
+  ZH['擲筊']='擲筊';
+  KO['擲筊']='성배 던지기';
+  MY['擲筊']='သစ်သားတုံးနှစ်ခု ပစ်ပါ';
+  EN['擲筊']='Jiaobei divination';
+  ZH['鉛銭と紅線']='鉛錢與紅線';
+  KO['鉛銭と紅線']='납전과 붉은 실';
+  MY['鉛銭と紅線']='ခဲဒင်္ဂါးနှင့် အနီရောင်ကြိုး';
+  EN['鉛銭と紅線']='Lead coin and red thread';
+  ZH['金紙']='金紙';
+  KO['金紙']='금지';
+  MY['金紙']='ရွှေစက္ကူ';
+  EN['金紙']='Gold paper';
+  ZH['喜糖']='喜糖';
+  KO['喜糖']='희탕';
+  MY['喜糖']='မင်္ဂလာသကြားလုံး';
+  EN['喜糖']='Wedding candies';
+  ZH['お礼参り']='還願';
+  KO['お礼参り']='감사 참배';
+  MY['お礼参り']='ကျေးဇူးတင် ပြန်လာရှိခိုးပါ';
+  EN['お礼参り']='Give thanks';
   apply(document.documentElement.dataset.lang);
   var btns = document.querySelectorAll('.lang-switch');
   btns.forEach(function (btn) {
@@ -1952,13 +1984,30 @@ EN["翻訳は参考用です。内容に相違がある場合は、繁体字中�
   });
 })();
 document.querySelectorAll('.fp-switch').forEach(function(box){
-  var slides=box.querySelectorAll('.fp-slide'),cap=box.querySelector('.fp-caption'),i=0;
-  function show(n){i=(n+slides.length)%slides.length;box.querySelector('.fp-track').style.transform='translateX('+(-100*i)+'%)';if(cap)cap.textContent=slides[i].alt;}
-  box.querySelector('.fp-prev').addEventListener('click',function(){show(i-1)});
-  box.querySelector('.fp-next').addEventListener('click',function(){show(i+1)});
+  var track=box.querySelector('.fp-track'),cap=box.querySelector('.fp-caption');
+  var slides=Array.prototype.slice.call(track.querySelectorAll('.fp-slide'));
+  track.insertBefore(slides[slides.length-1].cloneNode(true),slides[0]);
+  track.appendChild(slides[0].cloneNode(true));
+  var i=1,busy=false;
+  function place(animate){
+    track.style.transition=animate?'':'none';
+    track.style.transform='translateX('+(-100*i)+'%)';
+    if(cap)cap.textContent=slides[(i-1+slides.length)%slides.length].alt;
+  }
+  function move(d){
+    if(busy)return;busy=true;i+=d;place(true);
+    setTimeout(function(){
+      if(i<1)i+=slides.length;
+      if(i>slides.length)i-=slides.length;
+      place(false);busy=false;
+    },1150);
+  }
+  place(false);
+  box.querySelector('.fp-prev').addEventListener('click',function(){move(-1);});
+  box.querySelector('.fp-next').addEventListener('click',function(){move(1);});
   var view=box.querySelector('.fp-viewport'),sx=0,sy=0;
   view.addEventListener('touchstart',function(e){sx=e.changedTouches[0].clientX;sy=e.changedTouches[0].clientY;},{passive:true});
-  view.addEventListener('touchend',function(e){var dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)){show(dx<0?i+1:i-1);}},{passive:true});
+  view.addEventListener('touchend',function(e){var dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)){move(dx<0?1:-1);}},{passive:true});
 });
 
 document.querySelectorAll('.god-name').forEach(function(name,idx){
